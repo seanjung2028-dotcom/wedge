@@ -264,10 +264,11 @@ def market_play(game, key, R, r):
             'ladder': [], 'value': RV.value(x_), 'path': 'R', 'sig_low': None, 'research': {'notes': R.get('notes', []), 'src': R.get('src', [])}, 'market_only': True}
 from datetime import datetime as _dt
 # games already played keep the card as it was posted before kickoff, graded (Thu Nov 12 6:44 PM CT card for WSH @ NYG)
-PRIOR = {}   # games played this week, graded from the card as posted (none yet)
+PRIOR = FRI   # games played this week, graded from the card as posted before kickoff (Tuesday's, W12_PREV)
+RESD = os.environ.get('W12_RES')   # a fresh nflverse folder (games.csv, stats) with this week's played games; default dl18
 SUNB = {'games': {}, 'plays': {}}
-ST10 = pd.read_csv(W + 'dl18/stats_player_week_2026.csv', low_memory=False); ST10 = ST10[(ST10.week == 12) & (ST10.season_type == 'REG')]
-G10 = pd.read_csv(W + 'dl18/games.csv'); G10 = G10[(G10.season == 2026) & (G10.week == 12) & G10.home_score.notna()]
+ST10 = pd.read_csv(W + (RESD or 'dl18') + '/stats_player_week_2026.csv', low_memory=False); ST10 = ST10[(ST10.week == 12) & (ST10.season_type == 'REG')]
+G10 = pd.read_csv(W + (RESD or 'dl18') + '/games.csv'); G10 = G10[(G10.season == 2026) & (G10.week == 12) & G10.home_score.notna()]
 DONE = {f"{fx(x.away_team)} @ {fx(x.home_team)}": x for x in G10.itertuples(index=False)}
 def grade(c, x):
     c = json.loads(json.dumps(c)); a, h = c['game'].split(' @ ')
@@ -295,7 +296,7 @@ for r in g.sort_values(['gameday', 'gametime']).itertuples(index=False):
         continue
     if game in DONE:
         gc = grade(PRIOR[game], DONE[game]); CARDS.append(gc); RES = {p['line']: p['result'] for p in gc['plays']}
-        for row in []:
+        for row in (csv.DictReader(open(W + PREV + '/final_w12.csv')) if PREV else []):
             if row['game'] == game:
                 rr = RES.get(row['line']); row['result'] = f"{rr['outcome']} ({rr['text']}, {rr['profit_c']:+d}¢)" if rr else row['result']; CSV.append(row)
         continue

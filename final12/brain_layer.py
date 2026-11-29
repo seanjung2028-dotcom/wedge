@@ -473,3 +473,130 @@ RESEARCH_PLAYER.update({
         'San Francisco beat Minnesota with quick throws to the middle of the field, and Atlanta comes off a bye with its coach saying there was plenty to learn from that game. Pitts has 4+ catches in four of his last six.'],
         [AP_ATLMIN, NFLV], 'Pass', 'Research pass: Minnesota’s known weakness (quick throws to the middle) is where Pitts lives, and Atlanta had a bye to plan for it.'),
 })
+
+# ==== Saturday update (Sat Nov 28, 6:42 PM CT): Friday's final injury designations, Saturday's moves, a fresh kickoff forecast ====
+ESPN = {'t': 'ESPN NFL injuries, Sat Nov 28 6:42 PM CT (Friday’s final designations and Saturday’s moves)', 'u': INJ_URL}
+WX2 = {'t': 'Open-Meteo kickoff forecast, Sat Nov 28', 'u': 'https://open-meteo.com/'}
+CINWX = 'Kickoff forecast in Cincinnati: 50°F, showers possible (89%), wind 14 mph with gusts near 40 (Open-Meteo, Sat Nov 28).'
+CLEWX = 'Kickoff forecast in Cleveland: 48°F, drizzle (100%), wind 20 mph with gusts near 38 (Open-Meteo, Sat Nov 28).'
+SFWX = 'Kickoff forecast in Santa Clara: 58°F, showers possible (37%), wind 11 mph with gusts near 23 (Open-Meteo, Sat Nov 28).'
+QB.update({
+    'NE @ LAC': (True, 'Tommy DeVito starts for New England (Drake Maye, fibula, is out). Justin Herbert (concussion) is out, so DJ Uiagalelei makes his first NFL start.'),
+    'WSH @ ARI': (True, 'Jayden Daniels (WAS) starts. Carson Beck (back) is out, so Josh Johnson starts for Arizona for the second straight week.'),
+    'SEA @ SF': (True, 'Sam Darnold (SEA) starts. Brock Purdy (ankle) is out; Mac Jones starts for San Francisco, his first start this season.'),
+})
+BACKUP.update({'SF': {'name': 'Mac Jones', 'recent': 0}})
+RESEARCH.update({
+    ('NO @ CIN', 'Chase Brown 15+ receiving yards (Yes)'): _r([
+        '15+ in 8 of 10 games. The Saints’ edge pair (Granderson 8.5 sacks, Young 8) is the reason to expect quick throws, and backs are Burrow’s outlet under pressure.',
+        CINWX + ' Wind favors short throws over deep ones.', 'Against it: a Bengals lead of 10+ shifts the second half to the run.'], [AP_NOCIN, NFLV, WX2]),
+    ('NO @ CIN', 'Ja\'Marr Chase under 120 receiving yards (No)'): _r([
+        'Under 120 in 7 of 10. He went 141, 155 and 231 before Washington held him to 31 on Monday, a sign defenses are keying on him.',
+        CINWX + ' Gusts near 40 mph cut into the deep shots that produce 120-yard games, and a big Bengals lead shortens the passing game.',
+        'Against it: he has 120+ in three of his last four games, and Tee Higgins (hamstring) is questionable, which could concentrate targets.'], [AP_NOCIN, ESPN, NFLV, WX2]),
+    ('NO @ CIN', 'Tee Higgins under 7 receptions (No)'): _r([
+        'Under 7 in 8 of 10 games (5 a game). He is questionable with a hamstring injury, which also caps his snaps if he plays. ' + CINWX], [AP_NOCIN, ESPN, NFLV, WX2]),
+    ('BAL @ HOU', 'Tank Dell 20+ receiving yards (Yes)'): _r([
+        '20+ in all four games since his return. Kayshon Boutte (hip) and tight end Brevin Jordan (finger) are out, which concentrates Houston’s targets on him, Collins and Schultz.'], [AP_BALHOU, ESPN, NFLV]),
+    ('TEN @ JAX', 'Travis Hunter under 20 receiving yards (No)'): _r([
+        'Under 20 in 9 of 10 games. But Parker Washington (shoulder), Jacksonville’s leading receiver, is out, and Hunter is one of the players his targets go to.'],
+        [JAXSCOUT, ESPN, NFLV], 'Pass', 'Research pass: Parker Washington is out, and his targets (about 7 a game) have to go somewhere; Hunter’s small role can grow.'),
+    ('TEN @ JAX', 'Brenton Strange under 50 receiving yards (No)'): _r([
+        'His role had shrunk to 2–3 targets a game for four weeks, but Parker Washington (shoulder) is now out, and the Jaguars’ scout expects Strange to find room between the numbers against the league’s most generous pass defense.'],
+        [JAXSCOUT, ESPN, NFLV], 'Pass', 'Research pass: Parker Washington is out, and Tennessee allows the most passing yards in the league; the reason for the under (a shrinking role) no longer holds.'),
+    ('ATL @ MIN', 'Justin Jefferson under 110 receiving yards (No)'): _r([
+        'Under 110 in all 9 of his games, including 74 and 86 in Cousins’ two starts.',
+        'Against it: Jordan Addison (thumb) is out, and Cousins fed Jefferson some of the biggest seasons of his career.'], [AP_ATLMIN, ESPN, NFLV]),
+    ('WSH @ ARI', 'Josh Johnson under 25 rushing yards (No)'): _r([
+        'Carson Beck (back) is out, so Johnson starts again. He ran for 5 yards in his Week 11 start, at 40.', 'Against it: one start is a thin sample, and a trailing script adds dropbacks.'], [AP_WSHARI, ESPN, NFLV]),
+    ('SEA @ SF', 'George Kittle 30+ receiving yards (Yes)'): _r([
+        'Brock Purdy (ankle) is out. Mac Jones makes his first start of the season, and backup-quarterback receiving lines stay leans until the backup has started 2 of the last 3.'],
+        [ESPN, NFLV], 'Pass', 'Research pass: Purdy is out, and the read on Kittle was built on Purdy’s targets.'),
+    ('LV @ CLE', 'Quinshon Judkins 40+ rushing yards (Yes)'): _r([
+        'Raheim Sanders is on injured reserve, so the carries are his. Cleveland is favored, and ' + CLEWX[0].lower() + CLEWX[1:] + ' Wind and rain push the game to the ground.',
+        'Against it: 40+ in only 5 of 9, and Watson has thrown for 300+ in three straight.'], [AP_LVCLE, ESPN, NFLV, WX2]),
+})
+# Saturday's board moved to new lines; the research below covers them. Player-level passes apply to every line on that player and side.
+RESEARCH_PLAYER.update({
+    ('TEN @ JAX', 'Brenton Strange', 'No'): _r(['Parker Washington (shoulder), Jacksonville’s leading receiver, is out, and Tennessee allows the most passing yards in the league (272.7 a game).'],
+        [JAXSCOUT, ESPN, NFLV], 'Pass', 'Research pass: with Parker Washington out against the league’s most generous pass defense, the reason for a Strange under (a shrinking role) no longer holds.'),
+    ('TEN @ JAX', 'Travis Hunter', 'No'): _r(['Parker Washington (shoulder) is out; his targets (about 7 a game) have to go somewhere, and Hunter is one of the receivers in line for them.'],
+        [ESPN, NFLV], 'Pass', 'Research pass: Parker Washington is out, so Hunter’s small receiving role can grow.'),
+    ('TEN @ JAX', 'Tony Pollard', 'No'): _r(['Over 95 rush + rec yards in each of his last four games; in the first meeting the trailing script moved his yards to catches (33 rushing + 66 receiving).'],
+        [AP_TENJAX, TITANSWIRE, NFLV], 'Pass', 'Research pass: the trailing script that cuts his carries adds his catches.'),
+    ('ATL @ MIN', 'Drake London', 'No'): _r(['Atlanta’s other wide receivers, Zachariah Branch and Jahan Dotson (both hamstring), are out, which pushes more of the targets to London.'],
+        [ESPN, NFLV], 'Pass', 'Research pass: Branch and Dotson are both out, so London’s targets go up.'),
+    ('ATL @ MIN', 'Justin Jefferson', 'No'): _r(['Jordan Addison (thumb) is out. In Cousins’ two starts Jefferson caught 9 and 7 passes, and Cousins fed him some of the biggest seasons of his career.'],
+        [AP_ATLMIN, ESPN, NFLV], 'Pass', 'Research pass: Addison is out and Cousins is back; every catalyst points up.'),
+    ('ATL @ MIN', 'T.J. Hockenson', 'No'): _r(['Addison is out, and Cousins and Hockenson were a high-volume pair.'], [AP_ATLMIN, ESPN, NFLV], 'Pass', 'Research pass: Addison out and Cousins back push his targets up.'),
+    ('ATL @ MIN', 'Jauan Jennings', 'No'): _r(['With Jordan Addison out, Jennings moves up to Minnesota’s second receiver.'], [ESPN, NFLV], 'Pass', 'Research pass: Addison’s absence promotes him.'),
+    ('NYJ @ MIA', 'Greg Dulcich', 'Yes'): _r(['In Kyle McCord’s two starts he caught 0 and 2 passes (2 and 7 targets).'], [AP_NYJMIA, NFLV], 'Pass', 'Research pass: his production fell with the quarterback change to McCord.'),
+    ('NE @ LAC', 'DeMario Douglas', 'No'): _r(['A.J. Brown is on injured reserve and Romeo Doubs is out, which leaves Douglas as New England’s top receiver; he has 76 and 102 in two of his last three.'],
+        [ESPN, NFLV], 'Pass', 'Research pass: with Brown and Doubs out, Douglas is the top target.'),
+    ('NE @ LAC', 'Mack Hollins', 'No'): _r(['With A.J. Brown on injured reserve and Doubs out, Hollins is among New England’s top two receivers.'], [ESPN, NFLV], 'Pass', 'Research pass: his targets go up.'),
+    ('BAL @ HOU', 'Justice Hill', 'No'): _r(['In Brissett’s two starts he caught 5 and 4; Brissett throws 37–49 times a game and Baltimore is a 6.5-point underdog.'],
+        [AP_BALHOU, NFLV], 'Pass', 'Research pass: the quarterback change raised his catches (5 and 4 with Brissett).'),
+    ('NYG @ IND', 'Cam Skattebo', 'No'): _r(['The AP preview’s matchup to watch is the Giants’ run game against one of the league’s worst run defenses, with the Giants favored by 6.'],
+        [AP_NYGIND, NFLV], 'Pass', 'Research pass: the matchup and the script both favor his carries.'),
+    ('NYJ @ MIA', 'Mason Taylor', 'No'): _r(['The preview’s matchup to watch is Taylor against Miami’s secondary, and receiver Omar Cooper Jr. (ankle) is out.'],
+        [AP_NYJMIA, ESPN, NFLV], 'Pass', 'Research pass: Omar Cooper Jr. is out and Taylor is the Jets’ featured matchup.'),
+    ('NO @ CIN', 'Jordyn Tyson', 'No'): _r(['Three games of data only, and Juwan Johnson (hamstring) is out with New Orleans likely trailing by 10.'],
+        [ESPN, NFLV], 'Pass', 'Research pass: a three-game sample, with Johnson out and a trailing script pushing his targets up.'),
+})
+RESEARCH.update({
+    ('NO @ CIN', 'Ja\'Marr Chase 6+ receptions (Yes)'): _r([
+        '6+ in 6 of 10, and 10+ in three of his last four. Tee Higgins (hamstring) is questionable. ' + CINWX + ' Wind favors the short, high-percentage throws that add catches, not yards.',
+        'Against it: Washington held him to 5 catches on Monday, and a big lead turns the game to the run.'], [AP_NOCIN, ESPN, NFLV, WX2]),
+    ('NO @ CIN', 'Joe Burrow under 15 rushing yards (No)'): _r(['Under 15 in 9 of 10.', 'Against it: the AP preview notes he has been scrambling more in the last two games.'], [AP_NOCIN, NFLV]),
+    ('BAL @ HOU', 'Josh Cuevas under 20 receiving yards (No)'): _r(['Under 20 in only 5 of 9, and 37 in Brissett’s first start.'], [NFLV], 'Pass', 'Research pass: a coin-flip log, and Brissett has looked his way.'),
+    ('NYG @ IND', 'Jonathan Taylor under 115 rush + rec yards (No)'): _r([
+        'Under 115 in 8 of 11. Indianapolis is a 6-point underdog, and with Anthony Richardson in his first start in nearly two years, the short passes to backs are the question.',
+        'Against it: a running quarterback can open lanes for him, and he has 121–151 in three games.'], [AP_NYGIND, NFLV]),
+    ('TEN @ JAX', 'Daniel Bellinger under 15 receiving yards (No)'): _r(['Under 15 in 8 of 10.', 'Against it: Tennessee trailing adds throws.'], [NFLV]),
+    ('NYJ @ MIA', 'Caleb Douglas 25+ receiving yards (Yes)'): _r(['25+ in 6 of 7, including 71 and 30 in McCord’s two starts.', 'Against it: Jared Wayne’s absence (quadriceps) leaves a thin room that defenses can roll toward.'], [ESPN, NFLV]),
+    ('NYJ @ MIA', 'Ollie Gordon II 50+ rushing yards (Yes)'): _r(['50+ in 7 of 9, 76 and 69 in McCord’s two starts: Miami leans on the run with its young quarterback.', 'Against it: Miami is a 5.5-point underdog, and trailing cuts carries.'], [AP_NYJMIA, NFLV]),
+    ('NE @ LAC', 'Tre\' Harris under 40 receiving yards (No)'): _r(['Under 40 in only 5 of 9, and Brenen Thompson (hamstring, doubtful) frees targets.'], [ESPN, NFLV], 'Pass', 'Research pass: a coin-flip log with targets freed up by Thompson’s injury.'),
+    ('NE @ LAC', 'Kimani Vidal 10+ rushing yards (Yes)'): _r([
+        'DJ Uiagalelei makes his first NFL start (Herbert is out), which usually means a heavier run plan, and Keaton Mitchell (knee) is out, which leaves Vidal as the second back. 20+ in 6 of his last 7.',
+        'Against it: Omarion Hampton leads the backfield, and Vidal had 0 rushing yards in two games.'], [AP_NELAC, ESPN, NFLV]),
+    ('WSH @ ARI', 'Chig Okonkwo 3+ receptions (Yes)'): _r(['3+ in 5 of 8 and in each of his last three. Arizona has allowed a league-high 25 passing touchdowns and has a new defensive coordinator.', 'Against it: 2 catches in three of his eight games.'], [AP_WSHARI, NFLV]),
+    ('WSH @ ARI', 'Austin Ekeler 25+ rush + rec yards (Yes)'): _r(['25+ in 5 of 7, and 34–52 in each of his last four. Washington is a 7-point favorite against a defense that has allowed 30+ in 8 of 11.'], [AP_WSHARI, NFLV]),
+    ('SEA @ SF', 'Jadarian Price under 40 rushing yards (No)'): _r(['Under 40 in each of his last four (15–36). Emanuel Wilson leads Seattle’s backfield, and San Francisco is favored at home.'], [AP_SEASF, NFLV]),
+    ('SEA @ SF', 'Mac Jones under 15 rushing yards (No)'): _r(['A pocket passer making his first start of the season (Purdy is out); negative rushing yards in his three appearances.', 'Against it: three appearances is a thin sample.'], [ESPN, NFLV]),
+    ('SEA @ SF', 'Zach Charbonnet under 3 receptions (No)'): _r(['Under 3 in 2 of his 3 games; Emanuel Wilson takes most of the backfield work.', 'Against it: a three-game sample.'], [NFLV]),
+    ('LV @ CLE', 'Jack Bech under 4 receptions (No)'): _r(['Under 4 in 4 of 5. ' + CLEWX + ' Wind and rain cut the passing game.', 'Against it: he caught 8 in his last game, and a Raiders deficit adds throws.'], [NFLV, WX2]),
+    ('LV @ CLE', 'Harold Fannin Jr. 4+ receptions (Yes)'): _r(['4+ in only 5 of 10. ' + CLEWX], [NFLV, WX2], 'Pass', 'Research pass: a coin-flip log, and 20 mph wind with rain cuts the passing game.'),
+    ('LV @ CLE', 'Jalen Nailor under 30 receiving yards (No)'): _r(['Under 30 in 8 of 9. ' + CLEWX + ' Wind and rain cut the passing game.'], [NFLV, WX2]),
+    ('CAR @ TB', 'Cade Otton under 40 receiving yards (No)'): _r(['Under 40 in 8 of 9, and 0–25 in his last four. The AP preview’s theme is Tampa Bay’s struggling passing game.', 'Against it: Tampa Bay needs more from the pass, and Jalen McMillan is on injured reserve.'], [AP_CARTB, NFLV]),
+})
+RESEARCH.update({
+    ('ATL @ MIN', 'Drake London under 7 receptions (No)'): RESEARCH_PLAYER[('ATL @ MIN', 'Drake London', 'No')],
+    ('ATL @ MIN', 'Justin Jefferson under 110 receiving yards (No)'): RESEARCH_PLAYER[('ATL @ MIN', 'Justin Jefferson', 'No')],
+    ('NO @ CIN', 'Tee Higgins under 90 receiving yards (No)'): _r(['He is questionable with a hamstring injury, which caps his snaps if he plays. ' + CINWX, 'Against it: under 90 in only 5 of 10 when healthy.'], [ESPN, NFLV, WX2]),
+    ('LV @ CLE', 'Tre Tucker under 50 receiving yards (No)'): _r([CLEWX + ' Sustained wind and rain cut the deep throws that produce his 100-yard games.',
+        'Against it: under 50 in only 6 of 11, and Brock Bowers (ankle) is questionable, which could push targets to him.'], [ESPN, NFLV, WX2]),
+    ('NYG @ IND', 'Laquon Treadwell under 3 receptions (No)'): _r(['Under 3 in 8 of 11, and Anthony Richardson’s accuracy is the open question in his first start.', 'Against it: Alec Pierce is on injured reserve.'], [AP_NYGIND, NFLV]),
+    ('NYG @ IND', 'Isaiah Likely under 70 receiving yards (No)'): _r(['The Giants’ plan should lean on the run against one of the worst run defenses.', 'Against it: under 70 in only 6 of 10.'], [AP_NYGIND, NFLV]),
+    ('NO @ CIN', 'Chase Brown 15+ receiving yards (Yes)'): RESEARCH[('NO @ CIN', 'Chase Brown 15+ receiving yards (Yes)')],
+})
+RESEARCH_PLAYER.update({
+    ('BAL @ HOU', 'Zay Flowers', 'No'): _r(['With Brissett he caught 6 and 8 for 74 and 97 yards: Brissett throws 37–49 times a game, and Baltimore is a 6.5-point underdog.'],
+        [AP_BALHOU, NFLV], 'Pass', 'Research pass: the quarterback change raised his volume, and trailing adds throws.'),
+    ('BAL @ HOU', 'Xavier Hutchinson', 'No'): _r(['Kayshon Boutte (hip) and tight end Brevin Jordan (finger) are out, which pushes more targets to Houston’s other receivers.'],
+        [ESPN, NFLV], 'Pass', 'Research pass: two Houston pass catchers are out, so his targets go up.'),
+    ('TEN @ JAX', 'Xavier Restrepo', 'No'): _r(['Three games of data only.'], [NFLV], 'Pass', 'Research pass: a three-game sample.'),
+    ('TEN @ JAX', 'Brian Thomas Jr.', 'No'): _r(['Parker Washington (shoulder) is out, and his targets go to the receivers left, Thomas among them.'], [ESPN, NFLV], 'Pass', 'Research pass: Parker Washington’s absence pushes his targets up.'),
+    ('NYJ @ MIA', 'Chris Bell', 'No'): _r(['A receiver on his team is out this week (Omar Cooper Jr. for the Jets, Jared Wayne for Miami), which frees targets.'], [ESPN, NFLV], 'Pass', 'Research pass: an injury in his receiver room frees targets.'),
+    ('NYJ @ MIA', 'Kenyon Sadiq', 'Yes'): _r(['2+ catches in only 6 of 11.'], [NFLV], 'Pass', 'Research pass: a coin-flip log.'),
+})
+RESEARCH.update({
+    ('BAL @ HOU', 'Derrick Henry under 90 rush + rec yards (No)'): _r(['Back from the concussion protocol (full practice Thursday). Houston held Indianapolis to 38 rushing yards last week and is a 6.5-point favorite.', 'Against it: two of the three best games of his career came against Houston.'], [AP_BALHOU, HENRY, NFLV]),
+    ('BAL @ HOU', 'David Montgomery under 60 rushing yards (No)'): _r(['Woody Marks is back from his concussion, which splits the carries.', 'Against it: 107 in his last game.'], [ESPN, NFLV]),
+    ('NYG @ IND', 'J.J. McCarthy 10+ rushing yards (Yes)'): _r(['22–34 rushing yards in four of his last five.', 'Against it: a run-heavy plan with a lead needs fewer scrambles.'], [NFLV]),
+    ('TEN @ JAX', 'Carnell Tate under 70 receiving yards (No)'): _r(['Under 70 in 6 of 8.', 'Against it: Tennessee trailing by two scores adds throws to its leading rookie receiver.'], [AP_TENJAX, NFLV]),
+    ('NE @ LAC', 'Eli Raridon 10+ receiving yards (Yes)'): _r(['With A.J. Brown on injured reserve and Doubs out, the tight end’s targets go up.', 'A lean: Tommy DeVito hasn’t started 2 of New England’s last 3 games.'], [ESPN, NFLV]),
+    ('WSH @ ARI', 'Bam Knight under 15 receiving yards (No)'): _r(['Under 15 in 5 of 7.', 'A lean: Josh Johnson hasn’t started 2 of Arizona’s last 3 games.'], [ESPN, NFLV]),
+    ('SEA @ SF', 'Jaxon Smith-Njigba under 130 receiving yards (No)'): _r(['Under 130 in 6 of 10 and active after Thursday’s ankle limitation; San Francisco’s defense held him to 51 in October.', 'Against it: 130+ in four of his games; he leads the league in receiving yards.'], [AP_SEASF, ESPN, NFLV]),
+    ('CAR @ TB', 'Tommy Tremble 10+ receiving yards (Yes)'): _r(['10+ in 8 of 10; Carolina is the underdog.'], [NFLV]),
+    ('CAR @ TB', 'Darren Waller 2+ receptions (Yes)'): _r(['2+ in 7 of 10, cleared after Thursday’s knee listing.', 'Against it: 0–1 catches in three straight games mid-season.'], [ESPN, NFLV]),
+})

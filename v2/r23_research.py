@@ -8,8 +8,8 @@ import sys
 sys.path.insert(0, '/home/claude/wedger/brain'); import rules as R
 T = R.TEXT
 q = lambda t: t.replace("\\", "\\\\").replace("'", "\\'")
-CHK = 'Fri Nov 27 at 2:58 AM CT'
-INJ = 'Fri Nov 27 at 3:01 AM CT'
+CHK = 'Sat Nov 28 at 6:41 PM CT'   # Sunday and Monday prices (re-checked Sat evening; first pull Fri Nov 27, 2:58 AM CT)
+INJ = 'Sat Nov 28 at 6:42 PM CT'
 OLD_HELPER = "function v2Rules() { return ((typeof window !== 'undefined' && window.WZ_FINAL) || {}).rules === 'v2'; }\n"
 NEW_HELPER = ("function v2Rules() { const r = ((typeof window !== 'undefined' && window.WZ_FINAL) || {}).rules; return r === 'v2' || r === 'v3'; }\n"
               "function v3Rules() { return ((typeof window !== 'undefined' && window.WZ_FINAL) || {}).rules === 'v3'; }\n")
@@ -43,5 +43,5 @@ def apply(s, js):
     sr("Kalshi prices checked Tue Nov 24 at 2:39 PM CT: player ladders are open for Wednesday’s, Thursday’s and Friday’s five games; Sunday and Monday ladders post later in the week.",
        f"Kalshi prices checked {CHK} for Sunday’s and Monday’s games; Wednesday’s through Friday’s five games keep Tuesday’s card (prices checked Tue Nov 24 at 2:39 PM CT).")
     sr("Injury designations: ESPN, Tue Nov 24 at 2:42 PM CT (Monday’s and Tuesday’s estimated practice reports; Wednesday’s game has its final designations); lines for players ruled out are off the board.",
-       f"Injury designations: ESPN, {INJ} (Thursday’s practice reports; final designations post Friday afternoon); lines for players ruled out are off the board.")
+       f"Injury designations: ESPN, {INJ} (Friday’s final designations and Saturday’s moves); lines for players ruled out are off the board.")
     return s, js

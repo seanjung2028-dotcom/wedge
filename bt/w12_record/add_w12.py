@@ -4,7 +4,7 @@ shown as not counted). Idempotent: drops any Week 12 card rows, then appends eve
 (bt/w12_tue_board), and later the Sunday/Monday card's finals once graded.
 Grading: nflverse player stats (Wed/Thu games, pulled Fri Nov 27 evening) and, for DEN @ PIT (Fri, PIT 27-5) before nflverse
 posts it, news box scores: Bo Nix 1 carry for 7 yards (Bleacher Report box score), Germie Bernard 1 catch for 58 yards (Steelers
-Now, Post-Gazette, ESPN game leaders). Marvin Mims Jr.'s line wasn't in any final box score found, so it stays pending.
+Now, Post-Gazette, ESPN game leaders). Marvin Mims Jr. was graded once nflverse posted Friday's game (Sat Nov 28 evening: 0 catches); the box-score entries matched nflverse.
 Re-run after nflverse posts Friday's game: MANUAL entries are then checked against it."""
 import json, re, sys, pandas as pd
 W = '/home/claude/wedger/'
@@ -37,7 +37,7 @@ lab = f"1–{thru}" if not SKIP else '1–' + ', '.join(str(w) for w in range(1,
 lab = '1–10, 12' if SKIP == [11] and thru == 12 else lab
 n = len(REC); w_ = int((REC.outcome == 'Won').sum()); cost = float(REC.price.sum()); prof = float(REC.profit_c.sum())
 note = 'Backtested, brainstormed, and settled. Week 11 is not counted.' + (f" {len(pending)} Week 12 line{'s' if len(pending) > 1 else ''} still to be graded." if pending else '')
-SUM = pd.read_csv(W + 'rh/card_bt_sum.csv')
+SUM = pd.read_csv(W + 'rh/card_bt_sum.csv', dtype={'skip': str, 'weeks': str, 'note': str, 'label': str}).astype(object)
 for c_ in ('weeks', 'skip', 'note'):
     if c_ not in SUM.columns: SUM[c_] = ''
 i = SUM.index[SUM.key == 'final_record'][0]
