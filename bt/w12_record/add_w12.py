@@ -12,18 +12,34 @@ sys.path.insert(0, W + 'lens'); import core
 STATS = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/-home-claude/7b7587cd-449e-5d94-986d-7a2d5c82d9a5/scratchpad/nfl1128/stats.csv'
 MANUAL = {'Bo Nix under 20 rushing yards (No)': (7, 'DEN'), 'Germie Bernard under 40 receiving yards (No)': (58, 'PIT')}
 SKIP = [11]
-COL = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec')}
+# Sunday's games (Sun Nov 29), graded from ESPN's final box scores before nflverse posts them; re-run with fresh nflverse stats to check
+MANUAL.update({"Chase Brown 15+ receiving yards (Yes)": (3, 'CIN'), "Ja'Marr Chase 6+ receptions (Yes)": (1, 'CIN'),
+    'Jacoby Brissett under 10 rushing yards (No)': (4, 'BAL'), 'Tank Dell 20+ receiving yards (Yes)': (64, 'HOU'), 'Nico Collins 40+ receiving yards (Yes)': (102, 'HOU'),
+    'Malachi Fields 15+ receiving yards (Yes)': (140, 'NYG'), 'Jonathan Taylor under 115 rush + rec yards (No)': (179, 'IND'),
+    'Daniel Bellinger under 15 receiving yards (No)': (-1, 'TEN'),
+    'Caleb Douglas 25+ receiving yards (Yes)': (49, 'MIA'), 'Ollie Gordon II 50+ rushing yards (Yes)': (65, 'MIA'), 'Breece Hall 10+ receiving yards (Yes)': (0, 'NYJ'),
+    'Bijan Robinson under 100 rushing yards (No)': (151, 'ATL'), 'Jordan Mason under 17 rushing attempts (No)': (12, 'MIN'),
+    'Kimani Vidal 10+ rushing yards (Yes)': (19, 'LAC'),
+    'Josh Johnson under 25 rushing yards (No)': (2, 'ARI'), 'Chig Okonkwo 3+ receptions (Yes)': (4, 'WAS'), 'Antonio Williams 3+ receptions (Yes)': (4, 'WAS'), 'Austin Ekeler 25+ rush + rec yards (Yes)': (39, 'WAS'),
+    'Jadarian Price under 40 rushing yards (No)': (27, 'SEA'), 'Mac Jones under 15 rushing yards (No)': (18, 'SF'), 'Zach Charbonnet under 3 receptions (No)': (3, 'SEA'), 'Rashid Shaheed under 30 receiving yards (No)': (0, 'SEA')})
+CARDS = [W + 'bt/w12_tue_board/final_w12.json', W + 'bt/w12_sat_board/final_w12.json']   # Wed-Fri as posted Tuesday; Sun-Mon as posted Saturday
+COL = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'),
+       'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries')}
 s = pd.read_csv(STATS, low_memory=False); s = s[(s.week == 12) & (s.season_type == 'REG')]
-card = json.load(open(W + 'bt/w12_tue_board/final_w12.json'))
+cards = []
+for f in CARDS:
+    for c in json.load(open(f))['cards']:
+        if f.endswith('w12_sat_board/final_w12.json') and (c.get('locked') or c.get('status') == 'Final'): continue   # Wed-Fri come from Tuesday's card
+        cards.append(c)
 REC = pd.read_csv(W + 'rh/final_record.csv'); REC = REC[~((REC.week == 12) & (REC.source == 'Week 12 card'))]
 rows, pending = [], []
-for c in card['cards']:
+for c in cards:
     for p in c.get('plays', []):
         if p['decision'] != 'Final line': continue
-        m = re.search(r'(under )?(\d+)\+? (rushing yards|receiving yards|receptions)', p['thr']); k = int(m.group(2)); col, unit = COL[m.group(3)]
+        m = re.search(r'(under )?(\d+)\+? (rush \+ rec yards|rushing attempts|rushing yards|receiving yards|receptions)', p['thr']); k = int(m.group(2)); col, unit = COL[m.group(3)]
         r = s[s.player_display_name == p['player']]
-        if len(r): v, team = float(r.iloc[0][col] or 0), core.fx(r.iloc[0].team)
-        elif p['line'] in MANUAL: v, team = MANUAL[p['line']]
+        if len(r): v, team = float((r.iloc[0].rushing_yards or 0) + (r.iloc[0].receiving_yards or 0) if col == 'rr' else (r.iloc[0][col] or 0)), core.fx(r.iloc[0].team)
+        elif p['line'] in MANUAL: v, team = MANUAL[p['line']][0], core.fx(MANUAL[p['line']][1])
         else: pending.append(p['line']); continue
         if p['line'] in MANUAL and len(r): assert v == MANUAL[p['line']][0], ('box score differs from nflverse', p['line'], v)
         won = v >= k if p['side'] == 'Yes' else v < k
