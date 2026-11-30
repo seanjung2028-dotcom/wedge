@@ -1,0 +1,1 @@
+Week 12 as posted before each kickoff: Wednesday-Friday games from Tuesday's card (bt/w12_tue_board, rules v2), Sunday and Monday games from Saturday's card (bt/w12_sat_board, rules v3). The build grades played games from here (W12_PREV).

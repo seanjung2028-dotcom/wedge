@@ -189,7 +189,8 @@ def kicked(r):   # kickoff at or before this price check (plus 5 minutes): the c
     ko = _dt.fromisoformat(f"{r.gameday}T{r.gametime}").replace(tzinfo=_ZI('America/New_York'))
     return ko.timestamp() <= NOW.timestamp() + 300
 LOCKED = set()
-LOCK = {x.strip() for x in os.environ.get('W12_LOCK', '').split(',') if x.strip()}   # games that keep the posted card even before kickoff
+LOCK = {x.strip() for x in os.environ.get('W12_LOCK', '').split(',') if x.strip()}
+SATLOCK = {x.strip() for x in os.environ.get('W12_SATLOCK', '').split(',') if x.strip()}   # locked games that keep Saturday's card   # games that keep the posted card even before kickoff
 CODE = {f'{a_} @ {h_}': c_ for c_, (a_, h_) in GAMES.items()}
 FAMN = {'KXNFLRECYDS': 'receiving yards', 'KXNFLREC': 'receptions', 'KXNFLRSHYDS': 'rushing yards', 'KXNFLRRYDS': 'rush + rec yards', 'KXNFLPASSYDS': 'passing yards', 'KXNFLPASSTDS': 'passing TDs', 'KXNFLTD': 'anytime TD'}
 def coverage(game, nprops):
@@ -273,13 +274,13 @@ DONE = {f"{fx(x.away_team)} @ {fx(x.home_team)}": x for x in G10.itertuples(inde
 def grade(c, x):
     c = json.loads(json.dumps(c)); a, h = c['game'].split(' @ ')
     c['status'] = 'Final'; c['score'] = f"{a} {int(x.away_score)}, {h} {int(x.home_score)}"
-    COLS = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'), 'rush + rec yards': ('rr', 'rush + rec yds')}
+    COLS = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'), 'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries'), 'passing attempts': ('attempts', 'pass att')}
     for p in c['plays']:
-        m = re.search(r'(\d+)\+? (rushing yards|receiving yards|receptions|rush \+ rec yards)', p['thr']) or re.search(r'under (\d+) (rushing yards|receiving yards|receptions|rush \+ rec yards)', p['thr'])
+        m = re.search(r'(\d+)\+? (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr']) or re.search(r'under (\d+) (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr'])
         k = int(m.group(1)); col, unit = COLS[m.group(2)]
         s_ = ST10[ST10.player_display_name == p['player']]
-        if not len(s_): p['result'] = {'outcome': 'Void', 'actual': None, 'text': 'did not play', 'profit_c': 0}; continue
-        s_ = s_.iloc[0]; v = float(s_.rushing_yards) + float(s_.receiving_yards) if col == 'rr' else float(s_[col])
+        if not len(s_): p['result'] = {'outcome': 'Void', 'actual': None, 'text': 'no stats recorded (did not play, or no touches)', 'profit_c': 0}; continue
+        s_ = s_.iloc[0].fillna(0); v = float(s_.rushing_yards) + float(s_.receiving_yards) if col == 'rr' else float(s_[col])
         yes = v >= k; won = yes if p['side'] == 'Yes' else not yes
         p['result'] = {'outcome': 'Won' if won else 'Lost', 'actual': v, 'text': f'{v:g} {unit}', 'profit_c': (100 - p['price']) if won else -p['price']}
     return c
@@ -288,7 +289,8 @@ for r in g.sort_values(['gameday', 'gametime']).itertuples(index=False):
     if game not in DONE and (kicked(r) or game in LOCK) and game in FRI:
         c0 = json.loads(json.dumps(FRI[game]))
         c0['locked'] = ('Kicked off before this price check: the card stays as published before kickoff.' if kicked(r) else
-                        'Picked Tuesday under the earlier pick rules; it stays as posted. The new research method starts with Sunday’s games.')
+                        ('Picked Saturday (Kalshi prices Sat Nov 28, 6:41 PM CT) under the current rules; it stays as posted until kickoff.' if game in SATLOCK else
+                         'Picked Tuesday under the earlier pick rules; it stays as posted. The new research method starts with Sunday’s games.'))
         c0['market'] = c0['locked'] + ' ' + c0.get('market', '')
         CARDS.append(c0); LOCKED.add(game)
         for row in (csv.DictReader(open(W + PREV + '/final_w12.csv')) if PREV else []):
@@ -537,6 +539,12 @@ BRAIN['rank'] = [{'game': c['game'], 'line': p['line'], 'decision': p['decision'
                  for c in CARDS if c.get('status') != 'Final' for p in c['plays']]
 BRAIN['rank'].sort(key=lambda r: -r['mid'])
 BRAIN['bt'] = BT; BRAIN['mix'] = MIX
+# played and locked games keep the research behind each posted line (from the posted cards' own brain files)
+for _f in ('bt/w12_tue_board/brain_w12.json', 'bt/w12_sat_board/brain_w12.json'):
+    if os.path.exists(W + _f):
+        _shown = {c['game'] + '|' + p['line'] for c in CARDS for p in c.get('plays', [])}
+        for _k, _v in json.load(open(W + _f)).get('plays', {}).items():
+            if _k in _shown and _k not in BRAIN['plays']: BRAIN['plays'][_k] = _v
 json.dump(BRAIN, open(OUTD + 'brain_w12.json', 'w'), ensure_ascii=False, default=float, separators=(',', ':'))
 json.dump(F, open(OUTD + 'final_w12.json', 'w'), ensure_ascii=False, default=float, separators=(',', ':'))
 with open(OUTD + 'final_w12.csv', 'w', newline='') as f:
