@@ -22,7 +22,7 @@ MANUAL.update({"Chase Brown 15+ receiving yards (Yes)": (3, 'CIN'), "Ja'Marr Cha
     'Kimani Vidal 10+ rushing yards (Yes)': (19, 'LAC'),
     'Josh Johnson under 25 rushing yards (No)': (2, 'ARI'), 'Chig Okonkwo 3+ receptions (Yes)': (4, 'WAS'), 'Antonio Williams 3+ receptions (Yes)': (4, 'WAS'), 'Austin Ekeler 25+ rush + rec yards (Yes)': (39, 'WAS'),
     'Jadarian Price under 40 rushing yards (No)': (27, 'SEA'), 'Mac Jones under 15 rushing yards (No)': (18, 'SF'), 'Zach Charbonnet under 3 receptions (No)': (3, 'SEA'), 'Rashid Shaheed under 30 receiving yards (No)': (0, 'SEA')})
-CARDS = [W + 'bt/w12_tue_board/final_w12.json', W + 'bt/w12_sat_board/final_w12.json']   # Wed-Fri as posted Tuesday; Sun-Mon as posted Saturday
+CARDS = [W + 'bt/w12_tue_board/final_w12.json', W + 'bt/w12_sat_board/final_w12.json', W + 'bt/w12_mon_board/final_w12.json']   # Wed-Fri as posted Tuesday; Sunday as posted Saturday; Monday's CAR @ TB as re-priced Mon Nov 30, 7:08 PM CT
 COL = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'),
        'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries')}
 s = pd.read_csv(STATS, low_memory=False); s = s[(s.week == 12) & (s.season_type == 'REG')]
@@ -30,7 +30,13 @@ cards = []
 for f in CARDS:
     for c in json.load(open(f))['cards']:
         if f.endswith('w12_sat_board/final_w12.json') and (c.get('locked') or c.get('status') == 'Final'): continue   # Wed-Fri come from Tuesday's card
+        if f.endswith('w12_sat_board/final_w12.json') and c['game'] == 'CAR @ TB': continue   # Monday's game comes from Monday's re-priced card
+        if f.endswith('w12_mon_board/final_w12.json') and c['game'] != 'CAR @ TB': continue
         cards.append(c)
+# snap counts beside the stats file (Mon Nov 30): a player who took offensive snaps but has no stat row had no touches, so his value is 0
+import os
+_SN = os.path.join(os.path.dirname(STATS), 'snap_counts_2026.csv')
+PLAYED = {r.player: r.team for r in pd.read_csv(_SN).query('week == 12 and offense_snaps > 0').itertuples(index=False)} if os.path.exists(_SN) else {}
 REC = pd.read_csv(W + 'rh/final_record.csv'); REC = REC[~((REC.week == 12) & (REC.source == 'Week 12 card'))]
 rows, pending = [], []
 for c in cards:
@@ -40,6 +46,7 @@ for c in cards:
         r = s[s.player_display_name == p['player']]
         if len(r): v, team = float((r.iloc[0].rushing_yards or 0) + (r.iloc[0].receiving_yards or 0) if col == 'rr' else (r.iloc[0][col] or 0)), core.fx(r.iloc[0].team)
         elif p['line'] in MANUAL: v, team = MANUAL[p['line']][0], core.fx(MANUAL[p['line']][1])
+        elif p['player'] in PLAYED: v, team = 0.0, core.fx(PLAYED[p['player']])   # played (snap counts) with no stat row: no touches
         else: pending.append(p['line']); continue
         if p['line'] in MANUAL and len(r): assert v == MANUAL[p['line']][0], ('box score differs from nflverse', p['line'], v)
         won = v >= k if p['side'] == 'Yes' else v < k

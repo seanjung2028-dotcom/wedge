@@ -1,0 +1,1 @@
+Monday Nov 30 card (rules v3): CAR @ TB re-priced before kickoff from pull1130 (Saturday's pull with CAR @ TB re-pulled from Kalshi at 6:49 PM CT; ESPN inactives at 6:55 PM CT). Posted to wedgepicks.com at 7:08 PM CT (commit ee4c861). Other games on this board are as graded or posted earlier; only CAR @ TB is taken from here.
