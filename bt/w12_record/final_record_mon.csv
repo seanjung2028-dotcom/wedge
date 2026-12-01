@@ -1,0 +1,74 @@
+id,week,source,game,team,line,price,mid,outcome,result,profit_c
+FR001,2,Backtest,LV @ LAC,LAC,Justin Herbert under 30 rushing yards (No),47,57.4,Won,W2: 2 rush yds,53
+FR002,3,Backtest,NYJ @ DET,NYJ,Breece Hall under 25 receiving yards (No),55,62.9,Won,W3: 23 rec yds,45
+FR003,4,Backtest,DAL @ HOU,DAL,Javonte Williams under 70 rush + rec yards (No),52,60.3,Lost,W4: 83 rush + rec yds,-52
+FR004,4,Backtest,DET @ CAR,DET,Jahmyr Gibbs 90+ rushing yards (Yes),50,62.0,Lost,W4: 46 rush yds,-50
+FR005,5,Added,NYG @ WSH,NYG,Malik Nabers 5+ receptions (Yes),67,,Won,W5: 11 rec,33
+FR006,5,Backtest,HOU @ TEN,TEN,Tyjae Spears under 25 rushing yards (No),52,61.2,Won,W5: 0 rush yds,48
+FR007,5,Backtest,MIN @ NO,MIN,Aaron Jones 70+ rushing yards (Yes),49,58.5,Won,W5: 113 rush yds,51
+FR008,6,Added,BUF @ LV,LV,Ashton Jeanty 4+ receptions (Yes),51,,Won,W6: 4 rec,49
+FR009,6,Added,HOU @ JAX,HOU,Xavier Hutchinson 2+ receptions (Yes),52,,Won,W6: 2 rec,48
+FR010,6,Added,LAC @ KC,KC,Kenneth Walker 90+ rushing yards (Yes),53,,Won,W6: 128 rush yds,47
+FR011,6,Added,WSH @ SF,SF,Brock Purdy 20+ rushing yards (Yes),47,,Won,W6: 28 rush yds,53
+FR012,6,Added,WSH @ SF,SF,Christian McCaffrey 6+ receptions (Yes),36,,Won,W6: 9 rec,64
+FR013,6,Backtest,HOU @ JAX,HOU,C.J. Stroud under 20 rushing yards (No),49,59.7,Won,W6: 5 rush yds,51
+FR014,7,Added,CIN @ BAL,CIN,Chase Brown 40+ rushing yards (Yes),54,,Lost,W7: 39 rush yds,-54
+FR015,7,Added,NE @ CHI,CHI,D'Andre Swift 3+ receptions (Yes),55,,Won,W7: 4 rec,45
+FR016,7,Added,NE @ CHI,NE,Rhamondre Stevenson 3+ receptions (Yes),50,,Won,W7: 5 rec,50
+FR017,7,Added,PIT @ NO,PIT,Jaylen Warren 15+ receiving yards (Yes),72,,Won,W7: 36 rec yds,28
+FR018,7,Backtest,KC @ SEA,SEA,Velus Jones Jr. under 10 rushing yards (No),51,63.8,Won,W7: 8 rush yds,49
+FR019,7,Backtest,LAR @ LV,LAR,Kyren Williams 70+ rushing yards (Yes),49,66.3,Won,W7: 99 rush yds,51
+FR020,8,Backtest,CHI @ SEA,CHI,Caleb Williams under 25 rushing yards (No),51,58.6,Won,W8: 1 rush yds,49
+FR021,8,Backtest,KC @ DEN,KC,Kenneth Walker III 90+ rushing yards (Yes),48,52.8,Lost,W8: 69 rush yds,-48
+FR022,9,Added,CIN @ ATL,CIN,Tee Higgins 5+ receptions (Yes),67,,Won,W9: 5 rec,33
+FR023,9,Added,CLE @ NO,NO,Chris Olave 6+ receptions (Yes),54,,Won,W9: 7 rec,46
+FR024,10,Week 10 card,CAR @ NO,CAR,Chuba Hubbard 80+ rushing yards (Yes),52,,Won,W10: 92 rush yds,48
+FR025,10,Week 10 card,CAR @ NO,NO,Tyler Shough 20+ rushing yards (Yes),43,50.1,Won,W10: 25 rush yds,57
+FR026,10,Week 10 card,HOU @ CLE,HOU,Woody Marks 40+ rushing yards (Yes),75,81.1,Won,W10: 50 rush yds,25
+FR027,10,Week 10 card,PIT @ CIN,CIN,Chase Brown under 60 rushing yards (No),68,74.6,Won,W10: 44 rush yds,32
+FR028,10,Week 10 card,PIT @ CIN,PIT,Jaylen Warren 70+ rushing yards (Yes),43,48.5,Lost,W10: 15 rush yds,-43
+FR029,10,Week 10 card,PIT @ CIN,PIT,Rico Dowdle 30+ rushing yards (Yes),51,56.5,Lost,W10: 26 rush yds,-51
+FR030,10,Week 10 card,PIT @ CIN,CIN,Samaje Perine under 20 rushing yards (No),54,61.9,Won,W10: 14 rush yds,46
+FR031,10,Week 10 card,SF @ DAL,SF,Brock Purdy 20+ rushing yards (Yes),55,,Won,W10: 21 rush yds,45
+FR032,10,Week 10 card,SF @ DAL,SF,Christian McCaffrey 60+ rushing yards (Yes),54,62.2,Won,W10: 62 rush yds,46
+FR033,12,Week 12 card,ATL @ MIN,ATL,Bijan Robinson under 100 rushing yards (No),73,71.4,Lost,W12: 151 rush yds,-73
+FR034,12,Week 12 card,ATL @ MIN,MIN,Jordan Mason under 17 rushing attempts (No),75,74.0,Won,W12: 12 carries,25
+FR035,12,Week 12 card,BAL @ HOU,BAL,Jacoby Brissett under 10 rushing yards (No),72,77.3,Won,W12: 4 rush yds,28
+FR036,12,Week 12 card,BAL @ HOU,HOU,Nico Collins 40+ receiving yards (Yes),73,74.2,Won,W12: 102 rec yds,27
+FR037,12,Week 12 card,BAL @ HOU,HOU,Tank Dell 20+ receiving yards (Yes),72,74.5,Won,W12: 64 rec yds,28
+FR038,12,Week 12 card,CHI @ DET,DET,Amon-Ra St. Brown 60+ receiving yards (Yes),75,75.7,Won,W12: 146 rec yds,25
+FR039,12,Week 12 card,CHI @ DET,DET,Jameson Williams 3+ receptions (Yes),75,77.0,Won,W12: 6 rec,25
+FR040,12,Week 12 card,CHI @ DET,CHI,Kalif Raymond under 40 receiving yards (No),74,76.7,Won,W12: 20 rec yds,26
+FR041,12,Week 12 card,CHI @ DET,CHI,Kyle Monangai under 50 rushing yards (No),73,76.7,Won,W12: 15 rush yds,27
+FR042,12,Week 12 card,DEN @ PIT,DEN,Bo Nix under 20 rushing yards (No),71,76.6,Won,W12: 7 rush yds,29
+FR043,12,Week 12 card,DEN @ PIT,PIT,Germie Bernard under 40 receiving yards (No),74,75.5,Lost,W12: 58 rec yds,-74
+FR044,12,Week 12 card,DEN @ PIT,DEN,Marvin Mims Jr. under 20 receiving yards (No),75,76.4,Won,W12: 0 rec yds,25
+FR045,12,Week 12 card,GB @ LAR,GB,Jordan Love under 10 rushing yards (No),71,76.5,Won,W12: 7 rush yds,29
+FR046,12,Week 12 card,KC @ BUF,BUF,Josh Allen under 50 rushing yards (No),71,73.9,Won,W12: 43 rush yds,29
+FR047,12,Week 12 card,KC @ BUF,KC,Josh Downs under 60 receiving yards (No),73,79.0,Won,W12: 13 rec yds,27
+FR048,12,Week 12 card,KC @ BUF,BUF,Keon Coleman under 40 receiving yards (No),74,74.6,Won,W12: 0 rec yds,26
+FR049,12,Week 12 card,KC @ BUF,KC,Travis Kelce under 6 receptions (No),75,77.3,Won,W12: 4 rec,25
+FR050,12,Week 12 card,LV @ CLE,LV,Jack Bech under 4 receptions (No),74,73.9,Won,W12: 1 rec,26
+FR051,12,Week 12 card,LV @ CLE,LV,Jalen Nailor under 30 receiving yards (No),74,72.8,Won,W12: 0 rec yds,26
+FR052,12,Week 12 card,LV @ CLE,LV,Mike Washington Jr. 20+ rushing yards (Yes),71,77.0,Lost,W12: 19 rush yds,-71
+FR053,12,Week 12 card,LV @ CLE,CLE,Quinshon Judkins 40+ rushing yards (Yes),74,81.6,Won,W12: 42 rush yds,26
+FR054,12,Week 12 card,LV @ CLE,LV,Tre Tucker under 50 receiving yards (No),73,72.5,Won,W12: 24 rec yds,27
+FR055,12,Week 12 card,NE @ LAC,LAC,Kimani Vidal 10+ rushing yards (Yes),75,74.2,Won,W12: 19 rush yds,25
+FR056,12,Week 12 card,NO @ CIN,CIN,Chase Brown 15+ receiving yards (Yes),74,78.1,Lost,W12: 3 rec yds,-74
+FR057,12,Week 12 card,NO @ CIN,CIN,Ja'Marr Chase 6+ receptions (Yes),74,74.3,Lost,W12: 1 rec,-74
+FR058,12,Week 12 card,NYG @ IND,IND,Jonathan Taylor under 115 rush + rec yards (No),72,72.0,Lost,W12: 179 rush + rec yds,-72
+FR059,12,Week 12 card,NYG @ IND,NYG,Malachi Fields 15+ receiving yards (Yes),73,76.5,Won,W12: 140 rec yds,27
+FR060,12,Week 12 card,NYJ @ MIA,NYJ,Breece Hall 10+ receiving yards (Yes),74,73.2,Lost,W12: 0 rec yds,-74
+FR061,12,Week 12 card,NYJ @ MIA,MIA,Caleb Douglas 25+ receiving yards (Yes),75,74.9,Won,W12: 49 rec yds,25
+FR062,12,Week 12 card,NYJ @ MIA,MIA,Ollie Gordon II 50+ rushing yards (Yes),73,74.3,Won,W12: 65 rush yds,27
+FR063,12,Week 12 card,PHI @ DAL,DAL,CeeDee Lamb 6+ receptions (Yes),75,73.0,Won,W12: 7 rec,25
+FR064,12,Week 12 card,PHI @ DAL,DAL,KaVontae Turpin under 2 receptions (No),75,75.0,Won,W12: 1 rec,25
+FR065,12,Week 12 card,SEA @ SF,SEA,Jadarian Price under 40 rushing yards (No),75,78.0,Won,W12: 27 rush yds,25
+FR066,12,Week 12 card,SEA @ SF,SF,Mac Jones under 15 rushing yards (No),74,77.9,Lost,W12: 18 rush yds,-74
+FR067,12,Week 12 card,SEA @ SF,SEA,Rashid Shaheed under 30 receiving yards (No),70,72.0,Won,W12: 0 rec yds,30
+FR068,12,Week 12 card,SEA @ SF,SEA,Zach Charbonnet under 3 receptions (No),75,76.3,Lost,W12: 3 rec,-75
+FR069,12,Week 12 card,TEN @ JAX,TEN,Daniel Bellinger under 15 receiving yards (No),73,74.1,Won,W12: -1 rec yds,27
+FR070,12,Week 12 card,WSH @ ARI,WSH,Antonio Williams 3+ receptions (Yes),74,76.3,Won,W12: 4 rec,26
+FR071,12,Week 12 card,WSH @ ARI,WSH,Austin Ekeler 25+ rush + rec yards (Yes),73,72.3,Won,W12: 39 rush + rec yds,27
+FR072,12,Week 12 card,WSH @ ARI,WSH,Chig Okonkwo 3+ receptions (Yes),75,77.2,Won,W12: 4 rec,25
+FR073,12,Week 12 card,WSH @ ARI,ARI,Josh Johnson under 25 rushing yards (No),75,78.4,Won,W12: 2 rush yds,25
