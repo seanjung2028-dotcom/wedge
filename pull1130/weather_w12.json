@@ -1,0 +1,8 @@
+{"at": "2026-11-28T18:45 CT", "src": "Open-Meteo hourly forecast, kickoff hour and the two after (max precipitation chance and gusts over the three)",
+ "NO@CIN": {"temp": 50, "precip_prob": 89, "precip_in": 0, "wind": 14, "gust": 39, "code": 3},
+ "NYJ@MIA": {"temp": 76, "precip_prob": 6, "precip_in": 0, "wind": 2, "gust": 9, "code": 3},
+ "TEN@JAX": {"temp": 66, "precip_prob": 2, "precip_in": 0, "wind": 7, "gust": 22, "code": 3},
+ "SEA@SF": {"temp": 58, "precip_prob": 37, "precip_in": 0, "wind": 11, "gust": 23, "code": 3},
+ "LV@CLE": {"temp": 48, "precip_prob": 100, "precip_in": 0.143, "wind": 20, "gust": 38, "code": 53},
+ "CAR@TB": {"temp": 65, "precip_prob": 20, "precip_in": 0, "wind": 9, "gust": 12, "code": 3},
+ "indoor": ["NYG@IND", "ATL@MIN", "BAL@HOU", "WSH@ARI", "NE@LAC (SoFi, covered)"]}
