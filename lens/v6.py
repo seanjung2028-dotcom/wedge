@@ -7,7 +7,7 @@ import json, sys, math
 import numpy as np
 sys.path.insert(0, '/home/claude/wedger/lens'); import core
 W = '/home/claude/wedger/'
-WEEK = 12   # the week being priced; tables use every game before it (was 11 through Tuesday of Week 12, which left Week 11 out of that card: fixed Fri Nov 27)
+WEEK = 13   # Week 13 (Wed Dec 2): price with every game through Week 12
 CAL = json.load(open(W + 'bt/cal_v6.json'))
 COLS = CAL['cols']; GL = CAL['group_levels']; B = np.array(CAL['boot'])
 COEF = np.array([CAL['coef'][f'grp.{g}'] for g in GL] + [CAL['coef'][c] for c in COLS])

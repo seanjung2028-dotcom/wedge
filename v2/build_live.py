@@ -34,7 +34,7 @@ def main():
         games[CODE(a) + CODE(h)] = {'g': f'{a} @ {h}', 'a': a, 'h': h, 'ko': ko, 'wk': int(r.week), 'dc': dc}
     # injury designations at the time of the card
     inj = {}
-    p_inj = W + 'w11/espn_inj_1117.csv'
+    p_inj = W + 'w13/espn_inj_1202.csv'   # Week 13 (Wed Dec 2)
     if os.path.exists(p_inj):
         for r in pd.read_csv(p_inj).itertuples(index=False):
             inj[(core.nn(r.full_name), fx(r.team))] = r.report_status

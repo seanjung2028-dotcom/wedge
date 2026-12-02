@@ -522,6 +522,9 @@ s, js = _r23.apply(s, js)
 # round 24 (Fri Nov 27 evening): Week 12's finals in the final-line record; Week 11 not counted, labels from the data
 _sp24 = _ilu.spec_from_file_location('r24_record', V + 'r24_record.py'); _r24 = _ilu.module_from_spec(_sp24); _sp24.loader.exec_module(_r24)
 s, js = _r24.apply(s, js)
+# round 25 (Wed Dec 2): the site moves to Week 13
+_sp25 = _ilu.spec_from_file_location('r25_week13', V + 'r25_week13.py'); _r25 = _ilu.module_from_spec(_sp25); _sp25.loader.exec_module(_r25)
+s, js = _r25.apply(s, js)
 s = s.replace('@@JS@@', '<script>' + js + '</script>')
 s = s.replace('<title>Wedge', '<title>Wedge')
 open(V + 'index_full.html', 'w').write(s)
