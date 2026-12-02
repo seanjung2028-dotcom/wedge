@@ -44,22 +44,43 @@ This is a working snapshot from Week 10 of the 2026 season, exported from the se
 
 `site/` is the public website: the same pages as the dashboard artifact, served by Cloudflare Pages with a small server in `functions/` for sign-in and paid access.
 
-- **Who sees what:**
-  - Everyone: Home, the Subscribe and Sign-in pages, and the headline record.
-  - Research (Tier 1, $19.99 a month): Research, Charts & Trends, Analysts and Results, for the NFL and NBA.
-  - Inner Circle (Tier 2, $119.99 for the season): everything in Research, plus The Winning Edge (final lines and leans) and the Thesis.
-  - Analysts: everything.
-  - Locked pages show a blurred picture of the page (`site/assets/locked/`) with a way to subscribe or sign in. The paid data itself never reaches a visitor without access.
+- **Who sees what** (one membership since Dec 2):
+  - Everyone: Home (with two free final lines and recent hits), Results (every final line we post, wins and losses), Line Shopping prices, About, How to read Wedge, Membership and Sign in.
+  - Members (level 2): everything else: Lines, The Winning Edge, Research, Charts & Trends, Analysts, Wedge's number in Line Shopping, NFL and NBA. Weekly, monthly, annual and lifetime billing all give the same access.
+  - Analysts (level 3): everything, plus the email-list export.
+  - Anyone who bought the old Research subscription or Inner Circle pass counts as a member.
+  - Locked pages show a blurred picture of the page (`site/assets/locked/`) with a way to join or sign in. The paid data itself never reaches a visitor without access.
 - **Files:**
   - `site/index.html`, `wg.js`, `wg.css`: the page. `runtime.js` asks `/api/me` who is signed in, then loads what that visitor may see.
   - `site/data/public.json`, `final-public.js`, `brain-public.js`: what everyone gets (the settled certified record; this week's games and scores, no picks).
   - `lib/protected/`: the paid files (all datasets, the full card), gzipped. They are bundled into the `/p/` function, not served as static files.
-  - `functions/api/`: `me`, `login` (emails a 6-digit code), `verify`, `logout`, `stripe` (webhook). `functions/p/[[path]].js` checks the visitor's level before serving a paid file. Shared code: `lib/wedge.js`.
+  - `functions/api/`: `me`, `login` (emails a 6-digit code), `verify`, `logout`, `stripe` (webhook), `signup` (the free-picks email list: POST adds an address to KV `sub:<email>` with where on the site it came from and when; GET returns the list as CSV to signed-in analysts). `functions/p/[[path]].js` checks the visitor's level before serving a paid file. Shared code: `lib/wedge.js`.
   - Versioned `?v=<hash>` URLs let browsers cache everything; a new build shows up on the next visit.
-- **Settings** (Cloudflare: Workers & Pages > wedgepicks > Settings): `WEDGE_GATING` (`on` locks paid pages; anything else keeps the site open), `SESSION_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `STRIPE_WEBHOOK_SECRET`, `CHECKOUT_RESEARCH`, `CHECKOUT_INNER`, `BILLING_PORTAL`, `SEASON_END`, `ANALYST_EMAILS`, `INNER_EMAILS`, `RESEARCH_EMAILS`, and the KV binding `WEDGE`. Each is described at the top of `lib/wedge.js`.
+- **Settings** (Cloudflare: Workers & Pages > wedgepicks > Settings): `WEDGE_GATING` (`on` locks paid pages; anything else keeps the site open), `SESSION_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_TIERS`, `CHECKOUT_WEEKLY`, `CHECKOUT_MONTHLY`, `CHECKOUT_ANNUAL`, `CHECKOUT_LIFETIME`, `PRICE_WEEKLY`, `PRICE_MONTHLY`, `PRICE_ANNUAL`, `PRICE_LIFETIME`, `BILLING_PORTAL`, `ANALYST_EMAILS`, `MEMBER_EMAILS`, and the KV binding `WEDGE`. Each is described at the top of `lib/wedge.js`. The old `CHECKOUT_RESEARCH`, `CHECKOUT_INNER`, `INNER_EMAILS` and `RESEARCH_EMAILS` still work (as the monthly checkout and as member comps).
+  - Prices: until `PRICE_*` are set, each plan shows "Price soon". Until a `CHECKOUT_*` link is set, its button opens a "Notify me" form that adds the email to the list, tagged with the plan.
+  - Stripe: weekly, monthly and annual are subscriptions, lifetime a one-time payment. Put `plan` = `weekly`/`monthly`/`annual`/`lifetime` in each Payment Link's metadata (or map link ids in `STRIPE_TIERS`) so member records say which billing they chose.
 - **Rebuild:** `python3 v2/build_v2.py && python3 v2/split_v2.py && python3 v2/build_site.py`, then sync. `--fast` skips re-rendering the blurred previews.
 - **Test locally:** `npm i wrangler@4` in a scratch folder, then from the repo root run `wrangler pages dev site --kv WEDGE --binding WEDGE_GATING=on --binding SESSION_SECRET=test --binding ANALYST_EMAILS=you@example.com`. Without an email key, sign-in shows the code on the page (local only).
 - **Host:** Cloudflare Pages project `wedgepicks`, branch `main`, no build command, output directory `site`. Pages builds `functions/` automatically. Each push to `main` redeploys.
+
+## Design (round 26, Wed Dec 2)
+
+The site follows the design brief ("Beyond the game.") and Jason's notes. The source is `v2/r26_brief.py` (page markup, the home page, About, How to read Wedge, the membership grid), `v2/src/brief.css` (the design system) and `v2/src/brief.js` (header, menu, sign-ups, plans, Winning Edge and Research layouts, Results by week, the Analyst button). Round 26 runs last in `build_v2.py`.
+
+- **Look:** white below the hero, black type and 1px black rules, Helvetica Neue with IBM Plex Mono for labels (`brand/fonts/`), square corners, no shadows, gradients, grain, glass or cursor spotlight. Green (#009A44) only on checkout and the most important buttons. The hero is the one dark moment.
+- **Header:** fixed; transparent with white type over the home hero, white with black type once you scroll and on every other page. Menu: Lines (the old Research page), Research (the old Thesis), Results, About, Log in and a green Membership button. Phones get a menu button.
+- **Home:** hero, recent hits (the latest week's games where every final line won, 3 or more lines), two free final lines (this week's top two, games with a research pass first), the email sign-up, Why Wedge, our approach, a sample research file (Jadarian Price under 40, Week 12) and the membership grid.
+- **Hero photo:** a placeholder dark field for now. Put the photo at `brand/hero.jpg` and rebuild; `build_site.py` publishes it as `assets/img/hero.jpg`.
+- **The Winning Edge:** small boxes grouped by game in kickoff order; games share rows. Games without their research pass carry an "Early draft" tag.
+- **Research:** the game's lines side by side, each with a "Dive deeper" button into its file, then each category (the game, the matchup lens, players) as a dropdown.
+- **Results:** open to everyone; the record sits on the right, the newest week on top and each week is a dropdown.
+- **Rankings:** only the number turns green, for ranks 1–5 and 27–32 (`BX_RANK_TOP`, `BX_RANK_BOTTOM` in `brief.js`).
+- **Line Shopping and Research:** arrow buttons at both ends of the game strip.
+- **Helmets:** one per team in its own shell and facemask colors (`helm/recolor.py` → `helm/out/`).
+- **Analyst:** a button at the bottom right of every page with help for that page and a box that asks the Analyst.
+- **How to read Wedge** (`#guide`): reading a line, final lines and leans, researching a game, the Lines page, Charts & Trends, what Line Shopping is for, Results and the Analyst. Every page strip links to it.
+- **Email list:** the home form and the plan "Notify me" forms post to `/api/signup`. Nothing is emailed yet; the copy promises free picks by email, not a daily schedule.
+- **About** (`#about`): what Wedge is, how it works, the philosophy, responsible play, plain-language Terms and Privacy drafts (for the owner to review) and contact.
 
 ## Live tools: Line Shopping and Analyst (Nov 17)
 
@@ -69,12 +90,12 @@ Two pages under NFL > Live. Both are open to every visitor; the server decides w
   - Every open Kalshi receptions, receiving-yards, rushing-yards and rush + rec yards line in a game, both sides, read live from Kalshi's public API (Cloudflare caches prices for 10 seconds and price history for 2 minutes).
   - Each line shows what one contract costs after fees on Kalshi (taker fee, rounded up on the order) and on Robinhood (which trades NFL props on Kalshi's book: commission up to 1¢ plus up to 1¢ exchange fee), the depth at the ask and the average fill for the chosen number of contracts, the ladder of thresholds, 72 hours of Kalshi prices and Kalshi's settlement rules.
   - DraftKings, FanDuel, BetMGM, Fanatics and Caesars are listed as "No feed". Their prices need a licensed odds feed; none is connected.
-  - Inner Circle and up (or everyone while `WEDGE_GATING` is off) also get Wedge's number on the live price: the card build's lens moves applied to the live Kalshi middle, with the 10th–90th percentile range, the gap to the best price, the estimated value per contract and the card's call. Others see prices only.
+  - Members (or everyone while `WEDGE_GATING` is off) also get Wedge's number on the live price: the card build's lens moves applied to the live Kalshi middle, with the 10th–90th percentile range, the gap to the best price, the estimated value per contract and the card's call. Others see prices only.
   - Watched lines are kept in the visitor's browser only.
 - **Analyst** (`#ask`):
   - Questions go to `/api/v1/ask`, which runs Claude (`claude-sonnet-5-5` by default) with seven tools: `find_lines`, `get_line`, `get_player_games`, `get_card`, `get_record`, `explain_method` and `answer`.
   - Every number in an answer must appear in a tool result or the visitor's question. If one doesn't, the model gets one retry; after that the answer is replaced with a "couldn't verify" message.
-  - It won't price in-game situations or two outcomes together, never quotes sportsbooks, and treats tool text as data. Wedge's numbers and the card need Inner Circle; recent graded lines need Research.
+  - It won't price in-game situations or two outcomes together, never quotes sportsbooks, and treats tool text as data. Wedge's numbers and the card need a membership.
   - The conversation lives in the visitor's tab (sessionStorage). Nothing is stored on the server except the daily rate-limit counters in KV.
 - **Files:**
   - `v2/src/shop.js`, `v2/src/ask.js`, `v2/src/tools.css`, added to the page by `v2/r16_tools.py`.

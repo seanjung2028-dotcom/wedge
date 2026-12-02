@@ -42,6 +42,10 @@ def assets():
     for v, f in (('cb3e379850ce2f3eab2050b2876e9f7f', 'kodchasan-500'), ('28e26ef48c0a46a1b873963434da73e9', 'kodchasan-600'), ('97527b50379fa5df66d261f6a12986a4', 'handlee')):
         m[v] = (W + 'brand/fonts/' + f + '.woff2', 'assets/fonts/' + f + '.woff2')
     m['8fed206d21c4646deccb0619517a2658'] = (W + 'brand/bake/metal.webp', 'assets/img/metal.webp')
+    # round 26 (Wed Dec 2): IBM Plex Mono for metadata, and the hero photo once it is supplied (brand/hero.jpg)
+    m['b7e1c0a4d5f611ee9a3c0242ac120002'] = (W + 'brand/fonts/ibm-plex-mono-latin-400-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-400-normal.woff2')
+    m['b7e1c0a4d5f611ee9a3c0242ac120003'] = (W + 'brand/fonts/ibm-plex-mono-latin-500-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-500-normal.woff2')
+    m['b7e1c0a4d5f611ee9a3c0242ac120010'] = (W + 'brand/hero.jpg', 'assets/img/hero.jpg')
     for k, v in json.load(open(W + 'helm/helm_blobs.json')).items():
         m[v] = (W + 'helm/out/' + k + '.webp', 'assets/helmets/' + k + '.webp')
     for k, v in json.load(open(W + 'photos/blob_map.json')).items():
@@ -127,7 +131,7 @@ RUNTIME = r"""/* Wedge standalone runtime: stands in for the dashboard runtime a
     var A;
     return getMe().then(function (m) {
       A = m ? { api: true, gating: !!m.gating, level: m.gating ? (m.level || 0) : 3, signedIn: !!m.signedIn, email: m.email || null, plan: m.plan || 'free', planName: m.planName || 'Free',
-                until: m.until || null, source: m.source || null, signInReady: !!m.signInReady, checkout: m.checkout || {}, portal: m.portal || '' }
+                until: m.until || null, source: m.source || null, signInReady: !!m.signInReady, checkout: m.checkout || {}, prices: m.prices || {}, billing: m.billing || null, portal: m.portal || '' }
             : { api: false, gating: false, level: 3, signedIn: false, checkout: {} };
       window.WEDGE_ACCESS = A;
       var jobs = [getBundle(C.pub, prog('p'))];
@@ -281,7 +285,9 @@ def main():
     for f in ('wg.js', 'wg.css'):
         open(OUT + f, 'w').write(fix(open(SRC + f).read()))
     for k in used:
-        src, dst = A[k]; shutil.copy2(src, OUT + dst)
+        src, dst = A[k]
+        if not os.path.exists(src) and dst == 'assets/img/hero.jpg': continue   # no hero photo yet: the page shows its dark frame
+        shutil.copy2(src, OUT + dst)
     hx = lambda b: hashlib.sha1(b if isinstance(b, bytes) else b.encode()).hexdigest()
     put = lambda rel, text: (os.makedirs(os.path.dirname(OUT + rel), exist_ok=True), open(OUT + rel, 'w', encoding='utf-8').write(text))
     # data: Research gets everything; the public bundle is just the settled certified record (the headline numbers)
@@ -292,7 +298,8 @@ def main():
     a = json.load(open(ANALYSTS)); a = a.get('data', a)
     full = json.dumps({'ds': ds, 'certs': {'picks': certs}, 'analysts': a}, ensure_ascii=False, separators=(',', ':'))
     rec, pub_certs = public_record(ds['results'], set(certs))
-    pub = json.dumps({'ds': {'results': rec, 'frec': ds['frec']}, 'certs': {'picks': pub_certs}, 'analysts': {'order': a.get('order', []), 'picks': {}}}, ensure_ascii=False, separators=(',', ':'))
+    # round 26: the final-line record is public in full (Results is open to everyone; Home links to it, losses included)
+    pub = json.dumps({'ds': {'results': rec, 'frec': ds['frec'], 'final_record': ds['final_record'], 'card_bt_sum': ds['card_bt_sum']}, 'certs': {'picks': pub_certs}, 'analysts': {'order': a.get('order', []), 'picks': {}}}, ensure_ascii=False, separators=(',', ':'))
     T1 = f'p/t1/{hx(full)[:16]}/data.json'; protect(T1, full, 'application/json; charset=utf-8', 1)
     put('data/public.json', pub)
     # the card: Inner Circle gets it whole; everyone else gets the games and scores only

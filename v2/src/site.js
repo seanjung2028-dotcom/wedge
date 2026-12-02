@@ -109,7 +109,7 @@
     const A = v2Acc() || {}, dl = $('#v2-si-dl');
     const row = (a, b) => { const d = el('div'); d.append(el('dt', null, a), el('dd', null, b)); return d; };
     const until = A.until ? new Date(A.until * 1000).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
-    const via = { analyst: 'Analyst', comp: 'Added by Wedge', 'season pass': 'Season pass', subscription: 'Monthly subscription' }[A.source] || '';
+    const via = { analyst: 'Analyst', comp: 'Added by Wedge', 'season pass': 'Season pass', subscription: 'Subscription', weekly: 'Billed weekly', monthly: 'Billed monthly', annual: 'Billed annually', lifetime: 'Lifetime' }[A.source] || '';
     dl.replaceChildren(row('Email', A.email || '—'), row('Plan', (A.planName || 'Free') + (via ? ` · ${via}` : '')), ...(until ? [row('Access through', until)] : []));
     const bill = $('#v2-si-bill'); if (bill) { bill.hidden = !(A.portal && A.source === 'subscription'); bill.href = A.portal || '#'; }
     const up = $('#v2-si-up'); if (up) up.hidden = (A.level || 0) >= 2;

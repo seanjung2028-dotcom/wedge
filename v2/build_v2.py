@@ -525,6 +525,9 @@ s, js = _r24.apply(s, js)
 # round 25 (Wed Dec 2): the site moves to Week 13
 _sp25 = _ilu.spec_from_file_location('r25_week13', V + 'r25_week13.py'); _r25 = _ilu.module_from_spec(_sp25); _sp25.loader.exec_module(_r25)
 s, js = _r25.apply(s, js)
+# round 26 (Wed Dec 2): the design brief and Jason's notes
+_sp26 = _ilu.spec_from_file_location('r26_brief', V + 'r26_brief.py'); _r26 = _ilu.module_from_spec(_sp26); _sp26.loader.exec_module(_r26)
+s, js = _r26.apply(s, js)
 s = s.replace('@@JS@@', '<script>' + js + '</script>')
 s = s.replace('<title>Wedge', '<title>Wedge')
 open(V + 'index_full.html', 'w').write(s)

@@ -1,7 +1,8 @@
 // POST /api/stripe -> Stripe webhook. Grants and removes access as people pay, renew or cancel.
-// Research is the monthly subscription; Inner Circle is the one-time season pass.
-// STRIPE_TIERS (optional JSON) maps a Payment Link or Price id to "research" or "inner" if you add more products.
-import { json, normEmail, hmacHex, safeEqual, getMember, putMember, seasonEnd } from '../../lib/wedge.js';
+// One membership (Wed Dec 2): weekly, monthly and annual are subscriptions, lifetime is a one-time payment; all give level 2.
+// STRIPE_TIERS (optional JSON) maps a Payment Link or Price id to "weekly", "monthly", "annual" or "lifetime" so the
+// member record says which billing they chose; without it a subscription is recorded as "subscription".
+import { json, normEmail, hmacHex, safeEqual, getMember, putMember, BILLING } from '../../lib/wedge.js';
 
 async function verify(env, raw, header) {
   if (!env.STRIPE_WEBHOOK_SECRET || !header) return false;
@@ -13,11 +14,14 @@ async function verify(env, raw, header) {
   return sigs.some((s) => safeEqual(s, want));
 }
 
-function tierOf(env, s) {
+function billingOf(env, s) {
   let map = {};
   try { map = JSON.parse(env.STRIPE_TIERS || '{}'); } catch (e) { /* ignore */ }
-  for (const id of [s.payment_link, s.metadata && s.metadata.price].filter(Boolean)) if (map[id]) return map[id];
-  return s.mode === 'subscription' ? 'research' : 'inner';
+  for (const id of [s.payment_link, s.metadata && s.metadata.price, s.metadata && s.metadata.plan].filter(Boolean)) {
+    const v = map[id] || (BILLING.includes(id) ? id : null);
+    if (v) return v;
+  }
+  return s.mode === 'subscription' ? 'subscription' : 'lifetime';
 }
 
 export async function onRequestPost({ request, env }) {
@@ -31,22 +35,29 @@ export async function onRequestPost({ request, env }) {
     const email = normEmail((o.customer_details && o.customer_details.email) || o.customer_email);
     if (!email) return json({ ok: true, note: 'no email' });
     if (o.mode === 'payment' && o.payment_status !== 'paid') return json({ ok: true, note: 'not paid yet' });
-    const tier = tierOf(env, o);
+    let plan = billingOf(env, o);
+    if (o.mode === 'payment') plan = 'lifetime';
+    else if (plan === 'lifetime') plan = 'subscription';
     const m = (await getMember(env, email)) || { email };
-    if (tier === 'research') m.research = { status: 'active', sub: o.subscription || null, cust: o.customer || null, since: new Date().toISOString() };
-    else m.inner = { status: 'active', until: seasonEnd(env), cust: o.customer || null, paid: o.amount_total || null, since: new Date().toISOString() };
+    // a lifetime member keeps lifetime even if they later start a subscription by mistake
+    if (!(m.member && m.member.plan === 'lifetime' && m.member.status === 'active')) {
+      m.member = { status: 'active', plan, sub: o.subscription || null, cust: o.customer || null, paid: o.amount_total || null, since: new Date().toISOString() };
+    }
     await putMember(env, email, m);
     if (o.customer) await env.WEDGE.put('c:' + o.customer, email);
-    return json({ ok: true, email, tier });
+    return json({ ok: true, email, plan: m.member.plan });
   }
 
   if (ev.type === 'customer.subscription.updated' || ev.type === 'customer.subscription.deleted') {
     const email = o.customer ? await env.WEDGE.get('c:' + o.customer) : null;
     if (!email) return json({ ok: true, note: 'unknown customer' });
     const m = (await getMember(env, email)) || { email };
-    m.research = { ...(m.research || {}), status: ev.type === 'customer.subscription.deleted' ? 'canceled' : o.status, sub: o.id };
+    const status = ev.type === 'customer.subscription.deleted' ? 'canceled' : o.status;
+    if (m.member && m.member.plan !== 'lifetime' && (!m.member.sub || m.member.sub === o.id)) m.member = { ...m.member, status, sub: o.id };
+    else if (m.research && m.research.sub === o.id) m.research = { ...m.research, status };   // a subscription from before Dec 2
+    else if (!m.member) m.member = { status, plan: 'subscription', sub: o.id, cust: o.customer || null };
     await putMember(env, email, m);
-    return json({ ok: true, email, status: m.research.status });
+    return json({ ok: true, email, status });
   }
 
   return json({ ok: true, ignored: ev.type });

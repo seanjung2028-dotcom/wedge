@@ -63,7 +63,7 @@
     var A;
     return getMe().then(function (m) {
       A = m ? { api: true, gating: !!m.gating, level: m.gating ? (m.level || 0) : 3, signedIn: !!m.signedIn, email: m.email || null, plan: m.plan || 'free', planName: m.planName || 'Free',
-                until: m.until || null, source: m.source || null, signInReady: !!m.signInReady, checkout: m.checkout || {}, portal: m.portal || '' }
+                until: m.until || null, source: m.source || null, signInReady: !!m.signInReady, checkout: m.checkout || {}, prices: m.prices || {}, billing: m.billing || null, portal: m.portal || '' }
             : { api: false, gating: false, level: 3, signedIn: false, checkout: {} };
       window.WEDGE_ACCESS = A;
       var jobs = [getBundle(C.pub, prog('p'))];
