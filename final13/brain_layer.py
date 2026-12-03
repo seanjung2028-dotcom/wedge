@@ -9,15 +9,15 @@ INJ_URL = 'https://www.espn.com/nfl/injuries'
 # ---- quarterbacks, Week 13 (nflverse starts through Week 12; ESPN injury report and depth charts Wed Dec 2, 7:29 AM CT). A backup
 # starter does not take a game off the board: it is a research factor (BACKUP below; brain/rules.py qb_hold).
 QB = {
-    'KC @ LAR': (True, 'Patrick Mahomes (KC) and Matthew Stafford (LAR) start; neither is on the injury report (ESPN, Wed Dec 2).'),
+    'KC @ LAR': (True, 'Patrick Mahomes (KC) and Matthew Stafford (LAR) start; both are on the final injury report without a game designation (Wed Dec 2).'),
     'DET @ ATL': (True, 'Jared Goff (DET) and Michael Penix Jr. (ATL) start; neither is on the injury report (ESPN, Wed Dec 2).'),
-    'JAX @ CHI': (True, 'Trevor Lawrence (JAX) starts; Caleb Williams (abdomen) is questionable and says he is fine.'),
+    'JAX @ CHI': (True, 'Trevor Lawrence (JAX) starts; Caleb Williams (finger) was a full participant in Wednesday’s practice.'),
     'CIN @ CLE': (True, 'Joe Burrow (ankle) is questionable and expected to play; Shedeur Sanders takes over as Cleveland’s starter (Deshaun Watson, knee, is on injured reserve).'),
     'GB @ NO': (True, 'Jordan Love (GB) starts; Spencer Rattler is in line to start for New Orleans (Tyler Shough, shoulder, is out).'),
     'SF @ NYG': (True, 'Brock Purdy (ankle) is questionable, with Mac Jones behind him; J.J. McCarthy (NYG) starts.'),
     'LAC @ TB': (True, 'Justin Herbert is still in the concussion protocol (questionable), with DJ Uiagalelei behind him; Baker Mayfield (TB) starts.'),
     'WSH @ TEN': (True, 'Jayden Daniels (WAS) and Cam Ward (TEN) start; neither is on the injury report (ESPN, Wed Dec 2).'),
-    'PHI @ ARI': (True, 'Joe Milton III starts for Philadelphia again; Carson Beck (back) is questionable but will start for Arizona, per coach Mike LaFleur.'),
+    'PHI @ ARI': (True, 'Joe Milton III starts for Philadelphia again; Carson Beck (back) is doubtful, and Arizona is preparing Kedon Slovis to start (ESPN, Wed Dec 2).'),
     'MIA @ DEN': (True, 'Kyle McCord starts for Miami again (Malik Willis, abdomen, is on injured reserve); Bo Nix (DEN) starts.'),
     'CAR @ MIN': (True, 'Bryce Young (CAR) starts; Kirk Cousins has started Minnesota’s last three games.'),
     'BUF @ NE': (True, 'Josh Allen (BUF) starts; Drake Maye (lower leg) is out, and Tommy DeVito started New England’s last two games.'),
@@ -183,9 +183,12 @@ def interaction(plays):
     return out or ['The lines here don’t share a single failure path.']
 
 # ==== Week 13 research (Independent Sports Research v1, game first) ========================================================
-ESPN = {'t': 'ESPN NFL injuries, Wed Dec 2 7:29 AM CT', 'u': INJ_URL}
+ESPN = {'t': 'ESPN NFL injuries, Thu Dec 3 4:13 AM CT (Thursday’s game: final designations, posted Wed Dec 2)', 'u': INJ_URL}
 NFLV = {'t': 'nflverse player stats, 2026 Weeks 1–12', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
 WX = {'t': 'Open-Meteo kickoff forecast, Wed Dec 2', 'u': 'https://open-meteo.com/'}
+# Thu Dec 3, ~4:15 AM CT: re-read before Thursday’s game. Final designations (Wed Dec 2): Kansas City rules out Jaylon Moore, Trey Smith and
+# Omarr Norman-Lott and put Jalen Royals (ankle) on injured reserve; Kenneth Walker returns. Los Angeles rules out Coleman Shelton (C);
+# Kyren Williams, Tyler Higbee and Myles Garrett carry no designation. Nobody on this game's card is affected.
 def _r(notes, src, decision=None, why=None):
     d = {'notes': notes, 'src': src}
     if decision: d['decision'] = decision; d['why'] = why
@@ -201,7 +204,7 @@ SNAP = {'t': 'nflverse snap counts, 2026 Weeks 1–12', 'u': 'https://github.com
 RESEARCH.update({
     ('KC @ LAR', 'Patrick Mahomes under 20 rushing yards (No)'): _r([
         'Under 20 in 10 of 11 games, and 0–15 in his last five on 0–3 carries. Kansas City is a 2.5-point favorite indoors, so the script doesn’t call for designed runs.',
-        'Against it: one or two scrambles beat it. He reached 23 in Week 1, and the Rams’ pass rush can force him out of the pocket if Myles Garrett (knee, questionable) plays.'], [ESPN, NFLV]),
+        'Against it: one or two scrambles beat it. He reached 23 in Week 1, and the Rams’ pass rush can force him out of the pocket: Myles Garrett (knee) carries no designation, and Kansas City is without two starting linemen (Jaylon Moore, Trey Smith).'], [ESPN, NFLV]),
     ('KC @ LAR', 'CJ Daniels under 25 receiving yards (No)'): _r([
         'Under 25 in both games he has played (22 and 0). Last week his snaps fell from 61% to 22% as Konata Mumpfield (90%) and rookie tight end Max Klare (55%) took on more.',
         'Against it: a two-game sample, in a receiver room thinned by Puka Nacua’s season-ending surgery and Davante Adams’ injured-reserve stint.'], [ESPN, NFLV, SNAP]),
@@ -209,11 +212,33 @@ RESEARCH.update({
         'Under 2 in 4 of 6, and his role is shrinking: 47%, 21% and then 8% of the snaps over his last three games, with no target last week.',
         'Against it: Nacua and Adams are out, so a single target can come his way, and two catches beat it.'], [ESPN, NFLV, SNAP]),
     ('KC @ LAR', 'Blake Corum under 90 rushing yards (No)'): _r([
-        'He ran for 100 and 184 in his last two games as his snaps rose to 51% and then 74%, and Kyren Williams (toe) is questionable.'],
-        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: his role has grown past his season log (100 and 184 in his last two), and Kyren Williams’ toe could hand him the backfield.'),
+        'He ran for 100 and 184 in his last two games as his snaps rose to 51% and then 74%. Kyren Williams (toe) carries no designation, so how they split the work is unclear.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: his role has grown past his season log (100 and 184 in his last two), and with Kyren Williams back the split is unclear.'),
     ('KC @ LAR', 'Josh Downs 20+ receiving yards (Yes)'): _r([
-        '20+ in 9 of 12, and in two of his three games since joining Kansas City (53, 59, 13), on 4–5 targets each. His snaps have risen each week there (17%, 24%, 30%).',
-        'Against it: a part-time role (30% of the snaps last week), and 13 yards last week. Jalen Royals (ankle) is questionable, which would leave more of the slot to him.'], [ESPN, NFLV, SNAP]),
+        '20+ in 9 of 12, and in two of his three games since joining Kansas City (53, 59, 13), on 4–5 targets each. His snaps have risen each week there (17%, 24%, 30%), and Jalen Royals (ankle) went on injured reserve Wednesday, which leaves more of the slot to him.',
+        'Against it: a part-time role (30% of the snaps last week), and 13 yards last week.'], [ESPN, NFLV, SNAP]),
+})
+# ---- Thursday, KC @ LAR, re-check (Thu Dec 3, ~4:30 AM CT) on Thursday morning's Kalshi prices and the final injury report. The prices moved
+# Kelce's best line to under 70, put Kyren Williams under 80 rush + rec yards on the card, and moved CJ Daniels to under 20 (under 25 is now above
+# the 75¢ cap). Read: nflverse logs and snap counts through Week 12, ESPN's injury notes.
+RESEARCH.update({
+    ('KC @ LAR', 'Travis Kelce under 70 receiving yards (No)'): _r([
+        'Under 70 in 6 of 11 games (59, 15, 53, 44, 67, 30), and LAR allows 45 tight-end receiving yards a game (9th fewest).',
+        'Against it: he has topped 70 in three of his last four (72, 30, 74, 71) on 6–7 targets, he is back on the field for 72–79% of the snaps, and Jalen Royals’ injury leaves more short targets in Kansas City’s offense.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: he has topped 70 in three of his last four games (72, 74, 71), and Jalen Royals’ injury leaves more targets for him.'),
+    ('KC @ LAR', 'Kyren Williams under 80 rush + rec yards (No)'): _r([
+        'Under 80 in 7 of 11 games, and in each of his last three (61, 32, 65). His snaps have fallen from 64% to 51% and then 49% as Blake Corum took the early downs (100 and 184 rushing yards in his last two), and he has played through turf toe for a month (limited in practice all week; no game designation).',
+        'Against it: he reached 97–158 in four games when the backfield was his, and with Puka Nacua and Davante Adams out, more short passes can go to the backs (5 targets in each of his last two).'], [ESPN, NFLV, SNAP]),
+    ('KC @ LAR', 'CJ Daniels under 20 receiving yards (No)'): _r([
+        'His snaps fell from 61% to 22% last week as Konata Mumpfield (90%) and Max Klare (55%) took on more.',
+        'Against it: he has played two games and cleared 20 in one of them (22), with the Rams short of receivers.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: two games played, and he cleared 20 in one of them (22).'),
+})
+RESEARCH_PLAYER.update({
+    ('KC @ LAR', 'Blake Corum', 'No'): _r([
+        'His role has grown past his season log: 119 and 205 rush + rec yards in his last two games, on 51% and then 74% of the snaps.',
+        'Kyren Williams (toe) carries no designation, so how they split the work is unclear.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: 119 and 205 rush + rec yards in his last two games, and with Kyren Williams back the split is unclear.'),
 })
 RESEARCH.update({
     ('KC @ LAR', 'Travis Kelce 30+ receiving yards (Yes)'): _r([

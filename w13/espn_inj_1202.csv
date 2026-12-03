@@ -1,194 +1,260 @@
 season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,last_name,report_primary_injury,report_secondary_injury,report_status,practice_primary_injury,practice_secondary_injury,practice_status,date_modified,espn_status,espn_comment
-2026,REG,REG,ARI,13,00-0038571,G,Jon Gaines II,Jon,II,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,ARI,13,00-0040645,LB,Cody Simon,Cody,Simon,Shoulder - Arm,,Out,,,,2026-12-01,Out,"Simon (shoulder) has been ruled out ahead of Sunday's game against the Eagles, Dani Sureck"
-2026,REG,REG,ARI,13,00-0036933,LB,Zaven Collins,Zaven,Collins,Groin - Groin,,Questionable,,,,2026-12-01,Questionable,"Collins is considered day-to-day with a groin injury, Tyler Drake of ArizonaSports.com rep"
-2026,REG,REG,ARI,13,00-0041368,WR,Harrison Wallace III,Harrison,III,Quadriceps - Leg,,Questionable,,,,2026-11-30,Questionable,"Wallace (quadriceps) is considered day-to-day, Tyler Drake of ArizonaSports.com reports."
-2026,REG,REG,ARI,13,00-0037157,RB,Bam Knight,Bam,Knight,Back - Torso,,Doubtful,,,,2026-11-30,Doubtful,Cardinals coach Mike LaFleur said Knight (back) is unlikely to play next Sunday against th
-2026,REG,REG,ARI,13,00-0041027,RB,Jeremiyah Love,Jeremiyah,Love,Ankle - Leg,,Out,,,,2026-11-30,Injured Reserve,Head coach Mike LaFleur said Monday that Love (ankle) is expected to return to practice Th
-2026,REG,REG,ARI,13,00-0041561,QB,Carson Beck,Carson,Beck,Back - Torso,,Questionable,,,,2026-11-30,Questionable,Head coach Mike LaFleur said Monday that Beck (back) will start Sunday's game against the 
-2026,REG,REG,ATL,13,00-0037741,WR,Jahan Dotson,Jahan,Dotson,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,ATL,13,00-0038628,S,DeMarcco Hellams,DeMarcco,Hellams,Foot - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,ATL,13,00-0039048,G,Matthew Bergeron,Matthew,Bergeron,Back - Torso,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,ATL,13,00-0040156,CB,Billy Bowman Jr.,Billy,Jr.,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,ATL,13,00-0041044,WR,Zachariah Branch,Zachariah,Branch,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,ATL,13,00-0037264,S,Delarrin Turner-Yell,Delarrin,Turner-Yell,Wrist - Arm,,Out,,,,2026-12-01,Injured Reserve,"The Falcons placed Turner-Yell (wrist) on injured reserve Monday, Marc Raimondi of ESPN.co"
-2026,REG,REG,ATL,13,00-0034639,CB,Mike Ford Jr.,Mike,Jr.,Ribs - Torso,,Questionable,,,,2026-11-29,Questionable,"Ford (ribs/ankle) is questionable to return to Sunday's game against the Vikings, William "
-2026,REG,REG,BAL,13,,DT,Nnamdi Madubuike,Nnamdi,Madubuike,Hamstring - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,BAL,13,,G,Olaivavega Ioane,Olaivavega,Ioane,Hand - Arm,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,BAL,13,,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,BAL,13,,PK,Tyler Loop,Tyler,Loop,Groin - Groin,,Out,,,,2026-12-01,Injured Reserve,Head coach Jesse Minter told reporters Monday that the Ravens will make a decision after t
-2026,REG,REG,BAL,13,,QB,Lamar Jackson,Lamar,Jackson,Thumb - Arm,,Out,,,,2026-11-30,Injured Reserve,"GM Eric DeCosta said Monday that Jackson is in the ""early stages"" of his rehab process fol"
-2026,REG,REG,BUF,13,00-0037288,CB,Christian Benford,Christian,Benford,Groin - Groin,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CAR,13,00-0036944,CB,Jaycee Horn,Jaycee,Horn,Quadriceps - Leg,,Out,,,,2026-12-01,Injured Reserve,Panthers head coach Dave Canales said Tuesday that he is hopeful that Horn (quadriceps) ca
-2026,REG,REG,CAR,13,00-0039344,RB,Jonathon Brooks,Jonathon,Brooks,Groin - Groin,,Out,,,,2026-12-01,Injured Reserve,Panthers head coach Dave Canales said Tuesday that Brooks (groin) will be activated from i
-2026,REG,REG,CAR,13,00-0035687,LB,Bobby Okereke,Bobby,Okereke,Foot - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CAR,13,00-0037007,LB,Patrick Jones II,Patrick,II,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CHI,13,00-0041170,TE,Hayden Large,Hayden,Large,Abdomen - Torso,,Out,,,,2026-12-01,Injured Reserve,"The Bears designated Large (abdomen) to return from injured reserve, Courtney Cronin of ES"
-2026,REG,REG,CHI,13,00-0038136,S,Coby Bryant,Coby,Bryant,Knee - Leg,,Out,,,,2026-12-01,Injured Reserve,Bears coach Ben Johnson said Tuesday that Bryant (knee) isn't ready to practice yet but st
-2026,REG,REG,CHI,13,00-0039021,RB,Roschon Johnson,Roschon,Johnson,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CHI,13,00-0038111,CB,Kyler Gordon,Kyler,Gordon,Shoulder - Arm,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CHI,13,00-0037096,S,Elijah Hicks,Elijah,Hicks,Concussion - Head,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CHI,13,00-0040126,TE,Colston Loveland,Colston,Loveland,Knee - Leg,,Out,,,,2026-11-30,Out,Coach Ben Johnson said Monday that Loveland (knee) should be able to return to action at s
-2026,REG,REG,CHI,13,00-0039918,QB,Caleb Williams,Caleb,Williams,Abdomen - Torso,,Questionable,,,,2026-11-26,Questionable,"Williams said after Thursday's 39-35 win in Detroit that he's ""fine"" and likely just has """
-2026,REG,REG,CIN,13,00-0035702,G,Dalton Risner,Dalton,Risner,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CIN,13,00-0036442,QB,Joe Burrow,Joe,Burrow,Ankle - Leg,,Questionable,,,,2026-11-30,Questionable,"Coach Zac Taylor said Monday that Burrow (ankle) will probably be ""pretty sore"" following "
-2026,REG,REG,CIN,13,00-0036410,WR,Tee Higgins,Tee,Higgins,Hamstring - Leg,,Questionable,,,,2026-11-30,Questionable,Coach Zac Taylor noted Monday that Higgins (hamstring) isn't expected to practice Wednesda
-2026,REG,REG,CIN,13,00-0034446,CB,Jalen Davis,Jalen,Davis,Hamstring - Leg,,Out,,,,2026-11-29,Injured Reserve,"Davis (hamstring) has been downgraded to out for Sundays game against the Saints, Paul Deh"
-2026,REG,REG,CIN,13,00-0034754,LB,Oren Burks,Oren,Burks,Groin - Groin,,Out,,,,2026-11-21,Injured Reserve,The Bengals placed Burks (groin) on injured reserve Saturday.
-2026,REG,REG,CLE,13,00-0033537,QB,Deshaun Watson,Deshaun,Watson,Knee - ACL - Leg,,Out,,,,2026-12-01,Injured Reserve,The Browns placed Watson (knee) on injured reserve Tuesday.
-2026,REG,REG,CLE,13,00-0033876,DE,Derek Barnett,Derek,Barnett,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CLE,13,00-0041037,WR,Denzel Boston,Denzel,Boston,Quadriceps - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,CLE,13,00-0039920,WR,Malachi Corley,Malachi,Corley,Thigh - Leg,,Questionable,,,,2026-11-30,Questionable,Corley sustained a thigh injury in Sunday's 16-13 loss to the Raiders.
-2026,REG,REG,DAL,13,00-0035227,S,P.J. Locke,P.J.,Locke,Concussion - Head,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,DAL,13,00-0039062,WR,Jonathan Mingo,Jonathan,Mingo,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,DAL,13,00-0040007,G,Tyler Booker,Tyler,Booker,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,DAL,13,00-0038731,G,T.J. Bass,T.J.,Bass,Knee - Leg,,Doubtful,,,,2026-12-01,Doubtful,"Bass (knee) could require surgery, Todd Archer of ESPN.com reports."
-2026,REG,REG,DAL,13,00-0041537,LB,Malachi Lawrence,Malachi,Lawrence,Ankle - Leg,,Out,,,,2026-11-30,Injured Reserve,The Cowboys designated Lawrence (ankle) for return from injured reserve Monday.
-2026,REG,REG,DAL,13,00-0038041,TE,Jake Ferguson,Jake,Ferguson,Knee - Leg,,Questionable,,,,2026-11-30,Questionable,Ferguson (knee/ankle) was spotted taking part in rehab work off to the side during Monday'
-2026,REG,REG,DAL,13,00-0035718,DT,Quinnen Williams,Quinnen,Williams,Back - Torso,,Questionable,,,,2026-11-27,Questionable,Head coach Brian Schottenheimer said Friday that Williams has been diagnosed with a back s
-2026,REG,REG,DEN,13,00-0035663,S,Taylor Rapp,Taylor,Rapp,Quadriceps - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,DEN,13,00-0040153,DE,Sai'vion Jones,Sai'vion,Jones,Hamstring - Leg,,Out,,,,2026-11-27,Injured Reserve,The Broncos placed Jones (hamstring) on injured reserve Thursday.
-2026,REG,REG,DEN,13,00-0040240,TE,Caleb Lohner,Caleb,Lohner,Foot - Leg,,Out,,,,2026-11-26,Injured Reserve,Lohner (foot) has been ruled out for Friday's game against the Steelers.
-2026,REG,REG,DET,13,00-0036335,LB,DJ Wonnum,DJ,Wonnum,Back - Torso,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,DET,13,00-0039862,CB,Ennis Rakestraw Jr.,Ennis,Jr.,Shoulder - Arm,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,DET,13,00-0033294,S,Chuck Clark,Chuck,Clark,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,DET,13,00-0035707,LB,Devin White,Devin,White,Forearm - Arm,,Questionable,,,,2026-12-01,Questionable,The Lions activated White (forearm) from injured reserve Monday.
-2026,REG,REG,DET,13,00-0039018,LB,Jack Campbell,Jack,Campbell,Neck - Head,,Out,,,,2026-12-01,Injured Reserve,"Campbell (neck) continues to improve, but there is no set timetable for his return, Eric W"
-2026,REG,REG,DET,13,00-0041447,DT,Skyler Gill-Howard,Skyler,Gill-Howard,Knee - Leg,,Out,,,,2026-11-26,Injured Reserve,The Lions placed Gill-Howard (knee) on injured reserve Wednesday.
-2026,REG,REG,GB,13,00-0035700,RB,Josh Jacobs,Josh,Jacobs,Finger - Arm,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,GB,13,00-0034431,LB,Zaire Franklin,Zaire,Franklin,Shin - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,GB,13,00-0038124,WR,Christian Watson,Christian,Watson,Concussion - Head,,Questionable,,,,2026-11-30,Questionable,Packers head coach Matt LaFleur said Monday that Watson remains in the concussion protocol
-2026,REG,REG,GB,13,00-0040010,DE,Barryn Sorrell,Barryn,Sorrell,Thumb - Arm,,Questionable,,,,2026-11-26,Questionable,Sorrell (thumb) is questionable to return to Wednesday night's game against the Rams.
-2026,REG,REG,HOU,13,00-0041532,G,Keylan Rutledge,Keylan,Rutledge,Neck - Head,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,HOU,13,00-0036556,TE,Brevin Jordan,Brevin,Jordan,Finger - Arm,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,HOU,13,00-0038608,WR,Kayshon Boutte,Kayshon,Boutte,Hip - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,HOU,13,00-0035166,LB,Azeez Al-Shaair,Azeez,Al-Shaair,Groin - Groin,,Out,,,,2026-12-01,Injured Reserve,Al-Shaair underwent surgery Monday to repair a groin injury and will be sidelined for the 
-2026,REG,REG,HOU,13,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring - Leg,,Questionable,,,,2026-11-30,Questionable,"Texans coach DeMeco Ryans said Monday that Hunter (hamstring) remains week-to-week, Jonath"
-2026,REG,REG,HOU,13,00-0039108,DE,Will Anderson Jr.,Will,Jr.,Eye - Head,,Questionable,,,,2026-11-30,Questionable,Texans coach DeMeco Ryans said Monday that Anderson (eye) avoided a serious injury and is 
-2026,REG,REG,HOU,13,00-0038131,G,Ed Ingram,Ed,Ingram,Shoulder - Arm,,Questionable,,,,2026-11-29,Questionable,Ingram sustained a stinger to his right shoulder during Sunday's 26-23 overtime win over t
-2026,REG,REG,HOU,13,00-0037457,LB,Jake Hansen,Jake,Hansen,Back - Torso,,Questionable,,,,2026-11-29,Questionable,Hansen (back) has been ruled out for the remainder of Sunday's game against the Ravens.
-2026,REG,REG,HOU,13,00-0041465,LB,Wade Woodaz,Wade,Woodaz,Ankle - Leg,,Questionable,,,,2026-11-29,Questionable,Woodaz (ankle) has been ruled out for the rest of Sunday's game against the Ravens.
-2026,REG,REG,IND,13,,DT,Jerry Tillery,Jerry,Tillery,Calf - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,IND,13,,OT,Jalen Travis,Jalen,Travis,Knee - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,IND,13,,CB,Charvarius Ward,Charvarius,Ward,Knee - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,IND,13,,TE,Will Mallory,Will,Mallory,Hamstring - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,IND,13,,RB,Seth McGowan,Seth,McGowan,Hamstring - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,IND,13,,DE,Arden Key,Arden,Key,Calf - Leg,,Questionable,,,,2026-11-29,Questionable,Key (calf) is questionable to return to Sunday's game against the Giants.
-2026,REG,REG,IND,13,,LB,Caden Curry,Caden,Curry,Wrist - Arm,,Out,,,,2026-11-26,Injured Reserve,Curry underwent surgery to repair a ligament tear in his wrist earlier this week and will 
-2026,REG,REG,IND,13,,WR,Alec Pierce,Alec,Pierce,Heel - Leg,,Out,,,,2026-11-25,Injured Reserve,"When addressing the press Wednesday, Pierce (heel) noted that the offseason procedure he u"
-2026,REG,REG,JAX,13,00-0038606,WR,Parker Washington,Parker,Washington,Shoulder - Arm,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,JAX,13,00-0040719,RB,Bhayshul Tuten,Bhayshul,Tuten,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,JAX,13,00-0039353,CB,Jarrian Jones,Jarrian,Jones,Knee - Leg,,Out,,,,2026-11-30,Out,Jaguars coach Liam Coen said Monday that Jones (knee) will miss the remainder of the seaso
-2026,REG,REG,JAX,13,00-0036975,OT,Walker Little,Walker,Little,Knee - Leg,,Out,,,,2026-11-30,Out,The Jaguars fear that Little sustained a season-ending knee injury in Sunday's 37-20 win o
-2026,REG,REG,JAX,13,00-0038935,TE,Brenton Strange,Brenton,Strange,Concussion - Head,,Questionable,,,,2026-11-29,Questionable,Strange (concussion) has been ruled out for the rest of Sunday's game against the Titans.
-2026,REG,REG,JAX,13,00-0040146,G,Wyatt Milum,Wyatt,Milum,Concussion - Head,,Questionable,,,,2026-11-29,Questionable,Milum has entered the league's concussion protocol and will not return to Sunday's game ag
-2026,REG,REG,JAX,13,00-0038823,S,Kaevon Merriweather,Kaevon,Merriweather,Foot - Leg,,Questionable,,,,2026-11-29,Questionable,Merriweather (foot) has been ruled out for the rest of Sunday's game against the Titans.
-2026,REG,REG,JAX,13,00-0035112,G,Patrick Mekari,Patrick,Mekari,Back - Torso,,Out,,,,2026-11-28,Injured Reserve,Mekari (back) has been ruled out for Sunday's game against the Titans.
-2026,REG,REG,KC,13,00-0041545,DT,Peter Woods,Peter,Woods,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,KC,13,00-0040646,WR,Jalen Royals,Jalen,Royals,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,"Royals (ankle) remained sidelined for Tuesday's practice, Pete Sweeney of The Kansas City "
-2026,REG,REG,KC,13,00-0040748,DT,Omarr Norman-Lott,Omarr,Norman-Lott,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,KC,13,00-0036557,OT,Jaylon Moore,Jaylon,Moore,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,Moore (ankle) was a limited participant at practice Monday.
-2026,REG,REG,KC,13,00-0037807,G,Joshua Ezeudu,Joshua,Ezeudu,Foot - Leg,,Questionable,,,,2026-11-30,Questionable,questionable
-2026,REG,REG,KC,13,00-0036660,G,Trey Smith,Trey,Smith,Ankle - Leg,,Questionable,,,,2026-11-27,Questionable,Head coach Andy Reid said Smith sustained an ankle sprain during Thursday's 13-10 loss in 
-2026,REG,REG,LV,13,,CB,Darrell Luter Jr.,Darrell,Jr.,Knee - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,LV,13,,DT,JJ Pegues,JJ,Pegues,Elbow - Arm,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,LV,13,,DT,Tonka Hemingway,Tonka,Hemingway,Upper Body - Torso,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,LV,13,,DT,Adam Butler,Adam,Butler,Concussion - Head,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,LV,13,,TE,Brock Bowers,Brock,Bowers,Ankle - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,LV,13,,G,Jackson Powers-Johnson,Jackson,Powers-Johnson,Achilles - Leg,,Out,,,,2026-12-01,Injured Reserve,Powers-Johnson suffered a ruptured Achilles at practice Friday and will miss the rest of t
-2026,REG,REG,LV,13,,CB,Jermod McCoy,Jermod,McCoy,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,McCoy didn't play a single snap during Sunday's 16-13 win over the Browns after experienci
-2026,REG,REG,LV,13,,TE,Ian Thomas,Ian,Thomas,Ankle - Leg,,Questionable,,,,2026-11-30,Questionable,Thomas (ankle) is questionable to return to Sunday's game against Cleveland.
-2026,REG,REG,LV,13,,DT,Tim Keenan III,Tim,III,Knee - Leg,,Out,,,,2026-11-29,Injured Reserve,The Raiders placed Keenan (knee) on injured reserve Saturday.
-2026,REG,REG,LAC,13,00-0039366,CB,Tarheeb Still,Tarheeb,Still,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,LAC,13,00-0041550,WR,Brenen Thompson,Brenen,Thompson,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,LAC,13,00-0041544,LB,Akheem Mesidor,Akheem,Mesidor,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,LAC,13,00-0038454,RB,Keaton Mitchell,Keaton,Mitchell,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,LAC,13,00-0038553,LB,Daiyan Henley,Daiyan,Henley,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,LAC,13,00-0037009,OT,Rashawn Slater,Rashawn,Slater,Ankle - Leg,,Out,,,,2026-12-01,Injured Reserve,Coach Jim Harbaugh said Monday that he does not expect the Chargers to activate anyone off
-2026,REG,REG,LAC,13,00-0034790,S,Derwin James Jr.,Derwin,Jr.,Hamstring - Leg,,Out,,,,2026-12-01,Injured Reserve,Head coach Jim Harbaugh told reporters Monday that James (hamstring) will not be designate
-2026,REG,REG,LAC,13,00-0036355,QB,Justin Herbert,Justin,Herbert,Concussion - Head,,Questionable,,,,2026-11-30,Questionable,Coach Jim Harbaugh said that Herbert (concussion) remains in concussion protocol as of Mon
-2026,REG,REG,LAC,13,00-0039391,RB,Kimani Vidal,Kimani,Vidal,Knee - Leg,,Doubtful,,,,2026-11-30,Doubtful,Vidal is expected to be sidelined multiple weeks after suffering a sprained MCL in Sunday'
-2026,REG,REG,LAC,13,00-0038573,WR,Derius Davis,Derius,Davis,Concussion - Head,,Questionable,,,,2026-11-29,Questionable,Davis (concussion) has been ruled out for the remainder of Sunday's game against the Patri
-2026,REG,REG,LAC,13,00-0041105,G,Logan Taylor,Logan,Taylor,Concussion - Head,,Questionable,,,,2026-11-29,Questionable,"Taylor (concussion) has been ruled out for the rest of Sunday's game against the Patriots,"
-2026,REG,REG,LA,13,00-0033110,TE,Tyler Higbee,Tyler,Higbee,Chest - Torso,,Questionable,,,,2026-12-01,Questionable,Head coach Sean McVay said that Higbee (chest) will remain a limited participant in practi
-2026,REG,REG,LA,13,00-0037840,RB,Kyren Williams,Kyren,Williams,Toe - Leg,,Questionable,,,,2026-12-01,Questionable,Head coach Sean McVay said that Williams (toe) will be listed as a limited participant in 
-2026,REG,REG,LA,13,00-0036349,S,Kam Curl,Kam,Curl,Toe - Leg,,Questionable,,,,2026-12-01,Questionable,"Curl (toe) was a limited participant in Monday's practice, Sarah Barshop of ESPN.com repor"
-2026,REG,REG,LA,13,00-0033868,DE,Myles Garrett,Myles,Garrett,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,"Garrett (knee) was a limited participant in Monday's practice, Sarah Barshop of ESPN.com r"
-2026,REG,REG,LA,13,00-0034114,C,Coleman Shelton,Coleman,Shelton,Hamstring - Leg,,Out,,,,2026-11-30,Out,out
-2026,REG,REG,LA,13,00-0036093,G,Bill Murray,Bill,Murray,Achilles - Leg,,Out,,,,2026-11-29,Injured Reserve,The Rams placed Murray (Achilles) on injured reserve Saturday.
-2026,REG,REG,LA,13,00-0039074,TE,Davis Allen,Davis,Allen,Ankle - Leg,,Out,,,,2026-11-28,Injured Reserve,The Rams placed Allen (ankle) on injured reserve Saturday.
-2026,REG,REG,LA,13,00-0031381,WR,Davante Adams,Davante,Adams,Hamstring - Leg,,Out,,,,2026-11-28,Injured Reserve,The Rams are not expected to open the 21-day practice window for Adams (hamstring) ahead o
-2026,REG,REG,MIA,13,00-0034779,LB,Ronnie Harrison Jr.,Ronnie,Jr.,Wrist - Arm,,Out,,,,2026-12-01,Injured Reserve,The Dolphins placed Harrison (wrist) on injured reserve Tuesday.
-2026,REG,REG,MIA,13,00-0039880,WR,Malik Washington,Malik,Washington,Knee - ACL - Leg,,Out,,,,2026-12-01,Injured Reserve,The Dolphins placed Washington (knee) on injured reserve Tuesday.
-2026,REG,REG,MIA,13,00-0038728,WR,Jared Wayne,Jared,Wayne,Quadriceps - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,MIA,13,00-0032065,P,Bradley Pinion,Bradley,Pinion,Groin - Groin,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,MIA,13,,CB,JuJu Brents,JuJu,Brents,Neck - Head,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,MIA,13,00-0038128,QB,Malik Willis,Malik,Willis,Abdomen - Torso,,Out,,,,2026-11-30,Injured Reserve,"Head coach Jeff Hafley said Monday that he's ""not sure"" whether Willis (groin/core) will b"
-2026,REG,REG,MIA,13,00-0036362,LB,Willie Gay Jr.,Willie,Jr.,Neck - Head,,Questionable,,,,2026-11-29,Questionable,Gay (neck) is questionable to return to Sunday's game against the Jets.
-2026,REG,REG,MIA,13,00-0036248,OT,Austin Jackson,Austin,Jackson,Knee - Leg,,Questionable,,,,2026-11-29,Questionable,Jackson (knee) is questionable to return to Sunday's game against the Jets.
-2026,REG,REG,MIN,13,00-0036222,CB,Isaiah Rodgers,Isaiah,Rodgers,Thigh - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,MIN,13,00-0035276,LB,Blake Cashman,Blake,Cashman,Back - Torso,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,MIN,13,00-0036616,OT,Christian Darrisaw,Christian,Darrisaw,Shoulder - Arm,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,MIN,13,00-0038994,WR,Jordan Addison,Jordan,Addison,Thumb - Arm,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NE,13,00-0039828,OL,Walter Rouse,Walter,Rouse,Concussion - Head,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NE,13,00-0034778,CB,Carlton Davis III,Carlton,III,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NE,13,00-0039851,QB,Drake Maye,Drake,Maye,Lower Leg - Leg,,Out,,,,2026-11-30,Out,out
-2026,REG,REG,NE,13,00-0033555,WR,Mack Hollins,Mack,Hollins,Ankle - Leg,,Questionable,,,,2026-11-30,Questionable,Hollins sustained an ankle injury during Sunday's 35-10 win at the Chargers.
-2026,REG,REG,NE,13,00-0035676,WR,A.J. Brown,A.J.,Brown,Hamstring - Leg,,Out,,,,2026-11-28,Injured Reserve,"The Patriots placed Brown (hamstring) on injured reserve Saturday, Mike Reiss of ESPN.com "
-2026,REG,REG,NE,13,00-0037816,WR,Romeo Doubs,Romeo,Doubs,Shoulder - Arm,,Out,,,,2026-11-27,Injured Reserve,"Doubs (shoulder), who remains on injured reserve, has been ruled out for Sunday's game aga"
-2026,REG,REG,NO,13,00-0040743,QB,Tyler Shough,Tyler,Shough,Shoulder - AC Joint - Arm,,Out,,,,2026-12-01,Out,Shough sustained a separated right shoulder in Sunday's 19-9 loss to the Bengals and is fa
-2026,REG,REG,NO,13,00-0038601,OT,Asim Richards,Asim,Richards,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NO,13,00-0036040,TE,Juwan Johnson,Juwan,Johnson,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NO,13,00-0039339,OT,Taliese Fuaga,Taliese,Fuaga,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NO,13,00-0040166,CB,Quincy Riley,Quincy,Riley,Back - Torso,,Questionable,,,,2026-11-29,Questionable,"Riley (back) has been ruled out for the remainder of Sunday's game against the Bengals, Ma"
-2026,REG,REG,NYG,13,00-0031503,QB,Jameis Winston,Jameis,Winston,Hamstring - Leg,,Questionable,,,,2026-12-02,Questionable,questionable
-2026,REG,REG,NYG,13,,CB,Dru Phillips,Dru,Phillips,Neck - Head,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NYG,13,00-0034248,S,Elijah Campbell,Elijah,Campbell,Hamstring - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NYG,13,00-0031270,DT,Shelby Harris,Shelby,Harris,Illness - Other,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,NYG,13,00-0041505,OT,Francis Mauigoa,Francis,Mauigoa,Shoulder - Arm,,Questionable,,,,2026-12-01,Questionable,"Mauigoa (shoulder) said Monday that he was ""fine"" after missing the last three snaps of Su"
-2026,REG,REG,NYG,13,00-0039384,RB,Tyrone Tracy Jr.,Tyrone,Jr.,Hamstring - Leg,,Out,,,,2026-11-30,Injured Reserve,"Giants head coach John Harbaugh said Monday that Tracy (hamstring) is a ""possibility"" to b"
-2026,REG,REG,NYG,13,00-0040715,RB,Cam Skattebo,Cam,Skattebo,Calf - Leg,,Questionable,,,,2026-11-29,Questionable,"Skattebo said he tweaked his right calf during Sunday's 34-30 win at Indianapolis, Ryan Du"
-2026,REG,REG,NYG,13,00-0039861,S,Tyler Nubin,Tyler,Nubin,Concussion - Head,,Questionable,,,,2026-11-29,Questionable,"Nubin (head) is being evaluated for a concussion, Dan Salomone of the Giants' official sit"
-2026,REG,REG,NYG,13,00-0041462,CB,Colton Hood,Colton,Hood,Ankle - Leg,,Questionable,,,,2026-11-29,Questionable,"Hood (ankle) is questionable to return to Sunday's game against the Colts, Dan Salomone of"
-2026,REG,REG,NYJ,13,,WR,Omar Cooper Jr.,Omar,Jr.,Ankle - Leg,,Out,,,,2026-12-01,Out,out
-2026,REG,REG,NYJ,13,,LB,David Bailey,David,Bailey,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,"Bailey's MRI on his injured knee came back clean Monday, and he's not expected to miss any"
-2026,REG,REG,NYJ,13,,DT,David Onyemata,David,Onyemata,Abdomen - Torso,,Out,,,,2026-11-29,Injured Reserve,"Onyemata (abdomen, IR) has been downgraded to out for for Sunday's Week 12 battle against "
-2026,REG,REG,PHI,13,00-0032580,CB,Jonathan Jones,Jonathan,Jones,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,PHI,13,00-0038116,LB,Arnold Ebiketie,Arnold,Ebiketie,Oblique - Torso,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,PHI,13,00-0036912,WR,DeVonta Smith,DeVonta,Smith,Back - Torso,,Questionable,,,,2026-11-27,Questionable,Smith (back) was seen limping badly in the locker room after Thursday's 39-38 win over the
-2026,REG,REG,PHI,13,00-0034351,TE,Dallas Goedert,Dallas,Goedert,Shoulder - Arm,,Questionable,,,,2026-11-27,Questionable,Goedert (shoulder) had his right arm in a sling following Thursday's 39-38 victory over th
-2026,REG,REG,PHI,13,00-0039265,DT,Gabe Hall,Gabe,Hall,Wrist - Arm,,Questionable,,,,2026-11-27,Questionable,Hall (wrist) is questionable to return to the Eagles' matchup against the Cowboys on Sunda
-2026,REG,REG,PHI,13,00-0034993,S,Marcus Epps,Marcus,Epps,Foot - Leg,,Questionable,,,,2026-11-27,Questionable,Epps (foot) has been ruled out for the remainder of Philadelphia's matchup versus the Cowb
-2026,REG,REG,PHI,13,00-0034844,RB,Saquon Barkley,Saquon,Barkley,Neck - Head,,Questionable,,,,2026-11-26,Questionable,Barkley suffered a stinger during Thursday's game in Dallas.
-2026,REG,REG,PHI,13,00-0039841,CB,Cooper DeJean,Cooper,DeJean,Concussion - Head,,Questionable,,,,2026-11-26,Questionable,DeJean has entered the league's concussion protocol and has been ruled out for the rest of
-2026,REG,REG,PIT,13,00-0040678,DT,Derrick Harmon,Derrick,Harmon,Foot - Leg,,Out,,,,2026-12-01,Injured Reserve,"The Steelers placed Harmon (foot) on injured reserve Tuesday, Teresa Varley of the team's "
-2026,REG,REG,PIT,13,00-0036333,LB,Alex Highsmith,Alex,Highsmith,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,PIT,13,00-0035286,LB,Cole Holcomb,Cole,Holcomb,Heel - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,PIT,13,00-0036504,CB,Brandin Echols,Brandin,Echols,Quadriceps - Leg,,Questionable,,,,2026-11-27,Questionable,"Echols (quadriceps) has been ruled out for the rest of Friday's game against the Broncos, "
-2026,REG,REG,SF,13,00-0039351,G,Dominick Puni,Dominick,Puni,Knee - Leg,,Doubtful,,,,2026-12-01,Doubtful,Puni is considered week-to-week after suffering a knee injury during Sunday's game versus 
-2026,REG,REG,SF,13,00-0040172,WR,Jordan Watkins,Jordan,Watkins,Groin - Groin,,Questionable,,,,2026-11-30,Questionable,"49ers coach Kyle Shanahan said Monday that Watkins (groin) has a ""good chance"" to practice"
-2026,REG,REG,SF,13,00-0037834,QB,Brock Purdy,Brock,Purdy,Ankle - Leg,,Questionable,,,,2026-11-30,Questionable,"Head coach Kyle Shanahan said Purdy (ankle) ""had a good weekend"" with his rehab, and the t"
-2026,REG,REG,SF,13,00-0035719,WR,Deebo Samuel Sr.,Deebo,Sr.,Shoulder - Arm,,Questionable,,,,2026-11-30,Questionable,"Coach Kyle Shanahan noted Monday that Samuel, who is dealing with a shoulder issue, will b"
-2026,REG,REG,SF,13,00-0039345,CB,Renardo Green,Renardo,Green,Knee - Leg,,Questionable,,,,2026-11-29,Questionable,"Green (knee) is questionable to return to Sunday's game against the Seahawks, Nick Wagoner"
-2026,REG,REG,SEA,13,00-0035704,QB,Drew Lock,Drew,Lock,Elbow - Arm,,Out,,,,2026-12-01,Injured Reserve,"The Seahawks placed Lock on injured reserve Tuesday due to right elbow tendinitis, John Bo"
-2026,REG,REG,SEA,13,00-0032387,DT,Jarran Reed,Jarran,Reed,Toe - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,SEA,13,00-0037812,OT,Abraham Lucas,Abraham,Lucas,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,SEA,13,00-0034342,G,Quenton Nelson,Quenton,Nelson,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,"Nelson (knee) could potentially play in Monday's game against the Cowboys, John Boyle of t"
-2026,REG,REG,SEA,13,00-0038769,LS,Chris Stoll,Chris,Stoll,Neck - Head,,Questionable,,,,2026-11-29,Questionable,Stoll (stinger) is questionable to return to Sunday's game against the 49ers.
-2026,REG,REG,TB,13,00-0036411,S,Antoine Winfield Jr.,Antoine,Jr.,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,TB,13,00-0036919,RB,Kenny Gainwell,Kenny,Gainwell,Shoulder - Arm,,Questionable,,,,2026-12-01,Questionable,Gainwell is dealing with a shoulder injury and is questionable to return to Monday's match
-2026,REG,REG,TB,13,00-0039049,LB,SirVocea Dennis,SirVocea,Dennis,Back - Torso,,Questionable,,,,2026-12-01,Questionable,"Dennis (back) is inactive for Monday night's game against the Panthers, Scott Smith of the"
-2026,REG,REG,TB,13,00-0039855,WR,Jalen McMillan,Jalen,McMillan,Knee - PCL - Leg,,Out,,,,2026-11-30,Injured Reserve,McMillan (knee/calf) wasn't activated from injured reserve and has been downgraded to out 
-2026,REG,REG,TB,13,00-0039051,CB,Josh Hayes,Josh,Hayes,Knee - Leg,,Out,,,,2026-11-29,Injured Reserve,The Bucs have ruled out Hayes (knee) for Monday night's game against the Panthers.
-2026,REG,REG,TB,13,00-0040747,CB,Benjamin Morrison,Benjamin,Morrison,Hamstring - Leg,,Out,,,,2026-11-29,Injured Reserve,The Buccaneers placed Morrison (hamstring) on injured reserve Saturday.
-2026,REG,REG,TEN,13,00-0036421,S,Terrell Burgess,Terrell,Burgess,Knee - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,TEN,13,00-0037758,CB,Cor'Dale Flott,Cor'Dale,Flott,Neck - Head,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,TEN,13,00-0038536,G,Chandler Zavala,Chandler,Zavala,Hamstring - Leg,,Questionable,,,,2026-11-29,Questionable,Zavala (hamstring) has been ruled out for the remainder of Sunday's game against the Jagua
-2026,REG,REG,TEN,13,00-0038121,CB,Alontae Taylor,Alontae,Taylor,Neck - Head,,Questionable,,,,2026-11-29,Questionable,Taylor (neck) has been ruled out for the rest of Sunday's game against the Jaguars.
-2026,REG,REG,TEN,13,00-0040881,G,Fernando Carmona,Fernando,Carmona,Ankle - Leg,,Out,,,,2026-11-29,Injured Reserve,"Carmona (ankle) has been downgraded to out for Sunday's game against the Jaguars, Jim Wyat"
-2026,REG,REG,WAS,13,00-0037742,WR,Treylon Burks,Treylon,Burks,Hip - Leg,,Questionable,,,,2026-12-01,Questionable,Commanders head coach Dan Quinn said Monday that he's not concerned about Burks' availabil
-2026,REG,REG,WAS,13,00-0036375,CB,Amik Robertson,Amik,Robertson,Ankle - Leg,,Questionable,,,,2026-12-01,Questionable,questionable
-2026,REG,REG,WAS,13,00-0036626,WR,Dyami Brown,Dyami,Brown,Calf - Leg,,Out,,,,2026-12-01,Injured Reserve,"Brown (calf) could return before the end of the 2026 season, Tashan Reed of The Washington"
-2026,REG,REG,WAS,13,00-0039355,WR,Luke McCaffrey,Luke,McCaffrey,Neck - Head,,Questionable,,,,2026-12-01,Questionable,Head coach Dan Quinn said Monday that McCaffrey will undergo tests on his neck after he su
-2026,REG,REG,WAS,13,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee - Meniscus - Leg,,Doubtful,,,,2026-11-30,Doubtful,"Williams is expected to undergo surgery on his meniscus in the coming days, and the Comman"
-2026,REG,REG,WAS,13,00-0040318,LB,Ale Kaho,Ale,Kaho,Hamstring - Leg,,Questionable,,,,2026-11-30,Questionable,Head coach Dan Quinn stated Kaho suffered a hamstring injury late in Sunday's 27-17 win ov
+2026,REG,REG,ARI,13,00-0037804,DT,Zachary Carter,Zachary,Carter,Knee,,Out,,,,2026-12-03,Injured Reserve,"The Cardinals activated Carter (knee) from injured reserve Wednesday, Tyler Drake of Arizo"
+2026,REG,REG,ARI,13,00-0041368,WR,Harrison Wallace III,Harrison,III,Quadriceps,,Questionable,,,,2026-12-03,Questionable,Wallace (quadriceps) was a Darren Urban of the Cardinals' official site in Wednesday's pra
+2026,REG,REG,ARI,13,00-0038782,LB,Eku Leota,Eku,Leota,Ribs,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,ARI,13,00-0041027,RB,Jeremiyah Love,Jeremiyah,Love,Ankle,,Out,,,,2026-12-02,Injured Reserve,"Love (ankle) will have his practice window opened this week, but he won't play until after"
+2026,REG,REG,ARI,13,00-0041561,QB,Carson Beck,Carson,Beck,Back,,Doubtful,,,,2026-12-02,Doubtful,"Beck (back) won't practice Wednesday, and coach Mike LaFleur said the Cardinals are procee"
+2026,REG,REG,ARI,13,00-0038571,G,Jon Gaines II,Jon,II,Ankle,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,ARI,13,00-0040645,LB,Cody Simon,Cody,Simon,Shoulder,,Out,,,,2026-12-01,Out,"Simon (shoulder) has been ruled out ahead of Sunday's game against the Eagles, Dani Sureck"
+2026,REG,REG,ARI,13,00-0036933,LB,Zaven Collins,Zaven,Collins,Groin,,Questionable,,,,2026-12-01,Questionable,"Collins is considered day-to-day with a groin injury, Tyler Drake of ArizonaSports.com rep"
+2026,REG,REG,ARI,13,00-0037157,RB,Bam Knight,Bam,Knight,Back,,Doubtful,,,,2026-11-30,Doubtful,Cardinals coach Mike LaFleur said Knight (back) is unlikely to play next Sunday against th
+2026,REG,REG,ATL,13,00-0038628,S,DeMarcco Hellams,DeMarcco,Hellams,Foot,,Questionable,,,,2026-12-03,Questionable,"Hellams (foot) was a limited participant at the Falcons' practice Wednesday, Will McFadden"
+2026,REG,REG,ATL,13,00-0037741,WR,Jahan Dotson,Jahan,Dotson,Hamstring,,Questionable,,,,2026-12-02,Questionable,Dotson (hamstring) did not practice Wednesday.
+2026,REG,REG,ATL,13,00-0039048,G,Matthew Bergeron,Matthew,Bergeron,Back,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,ATL,13,00-0040156,CB,Billy Bowman Jr.,Billy,Jr.,Hamstring,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,ATL,13,00-0037264,S,Delarrin Turner-Yell,Delarrin,Turner-Yell,Wrist,,Out,,,,2026-12-01,Injured Reserve,"The Falcons placed Turner-Yell (wrist) on injured reserve Monday, Marc Raimondi of ESPN.co"
+2026,REG,REG,BAL,13,,DT,Nnamdi Madubuike,Nnamdi,Madubuike,Hamstring,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,BAL,13,,G,Olaivavega Ioane,Olaivavega,Ioane,Hand,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,BAL,13,,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,BAL,13,,PK,Tyler Loop,Tyler,Loop,Groin,,Out,,,,2026-12-01,Injured Reserve,Head coach Jesse Minter told reporters Monday that the Ravens will make a decision after t
+2026,REG,REG,BAL,13,,QB,Lamar Jackson,Lamar,Jackson,Thumb,,Out,,,,2026-11-30,Injured Reserve,"GM Eric DeCosta said Monday that Jackson is in the ""early stages"" of his rehab process fol"
+2026,REG,REG,BUF,13,00-0040724,DT,T.J. Sanders,T.J.,Sanders,Shoulder,,Questionable,,,,2026-12-03,Questionable,Sanders (shoulder) was a limited participant in Wednesday's practice.
+2026,REG,REG,BUF,13,00-0037288,CB,Christian Benford,Christian,Benford,Groin,,Questionable,,,,2026-12-03,Questionable,Benford (groin) was a limited participant in Wednesday's practice.
+2026,REG,REG,BUF,13,,WR,Joshua Palmer,Joshua,Palmer,Hamstring,,Out,,,,2026-12-02,Injured Reserve,Bills coach Joe Brady said Wednesday that Palmer (hamstring) will not practice this week a
+2026,REG,REG,CAR,13,00-0031610,TE,Darren Waller,Darren,Waller,Knee,,Questionable,,,,2026-12-02,Questionable,"Waller (knee) was a non-participant in Wednesday's practice, Darin Gantt of the Panthers' "
+2026,REG,REG,CAR,13,00-0041034,OT,Monroe Freeling,Monroe,Freeling,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,CAR,13,00-0039342,WR,Xavier Legette,Xavier,Legette,Knee,,Out,,,,2026-12-02,Injured Reserve,"The Panthers placed Legette on injured reserve Wednesday due to a knee issue, Darin Gantt "
+2026,REG,REG,CAR,13,00-0036944,CB,Jaycee Horn,Jaycee,Horn,Quadriceps,,Out,,,,2026-12-01,Injured Reserve,Panthers head coach Dave Canales said Tuesday that he is hopeful that Horn (quadriceps) ca
+2026,REG,REG,CAR,13,00-0037007,LB,Patrick Jones II,Patrick,II,Ankle,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,CHI,13,00-0037096,S,Elijah Hicks,Elijah,Hicks,Concussion,,Questionable,,,,2026-12-03,Questionable,Hicks (concussion) was a full participant in Wednesday's walkthrough practice.
+2026,REG,REG,CHI,13,00-0041170,TE,Hayden Large,Hayden,Large,Abdomen,,Out,,,,2026-12-03,Injured Reserve,Large (abdomen) was a full participant in Wednesday's walkthrough practice.
+2026,REG,REG,CHI,13,00-0038136,S,Coby Bryant,Coby,Bryant,Knee,,Out,,,,2026-12-01,Injured Reserve,Bears coach Ben Johnson said Tuesday that Bryant (knee) isn't ready to practice yet but st
+2026,REG,REG,CHI,13,00-0038111,CB,Kyler Gordon,Kyler,Gordon,Shoulder,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,CHI,13,00-0040126,TE,Colston Loveland,Colston,Loveland,Knee,,Out,,,,2026-11-30,Out,Coach Ben Johnson said Monday that Loveland (knee) should be able to return to action at s
+2026,REG,REG,CIN,13,00-0034800,DT,B.J. Hill,B.J.,Hill,Ankle,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,CIN,13,00-0036442,QB,Joe Burrow,Joe,Burrow,Ankle,,Questionable,,,,2026-12-02,Questionable,"Burrow (ankle) was listed as a limited participant on Wednesday's practice report, Ben Bab"
+2026,REG,REG,CIN,13,00-0036410,WR,Tee Higgins,Tee,Higgins,Hamstring,,Questionable,,,,2026-12-02,Questionable,"Higgins (hamstring) won't practice Wednesday, Jay Morrison of SI.com reports."
+2026,REG,REG,CIN,13,00-0034446,CB,Jalen Davis,Jalen,Davis,Hamstring,,Out,,,,2026-11-29,Injured Reserve,"Davis (hamstring) has been downgraded to out for Sundays game against the Saints, Paul Deh"
+2026,REG,REG,CLE,13,00-0036282,S,Grant Delpit,Grant,Delpit,Quadriceps,,Questionable,,,,2026-12-03,Questionable,"Delpit (quadriceps) was a limited participant in Wednesday's practice, Daniel Oyefusi of E"
+2026,REG,REG,CLE,13,00-0040685,DT,Mason Graham,Mason,Graham,Shoulder,,Questionable,,,,2026-12-03,Questionable,"Graham (shoulder) was a limited participant in Wednesday's practice, Daniel Oyefusi of ESP"
+2026,REG,REG,CLE,13,00-0041037,WR,Denzel Boston,Denzel,Boston,Quadriceps,,Questionable,,,,2026-12-02,Questionable,The Browns listed Boston (quadriceps) as a non-participant in Wednesday's practice.
+2026,REG,REG,CLE,13,00-0036407,WR,Jerry Jeudy,Jerry,Jeudy,Hip,,Questionable,,,,2026-12-02,Questionable,"Jeudy (hip) was limited in Wednesday's practice, Daniel Oyefusi of ESPN.com reports."
+2026,REG,REG,CLE,13,00-0035526,C,Elgton Jenkins,Elgton,Jenkins,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,CLE,13,00-0041049,OT,Austin Barber,Austin,Barber,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,CLE,13,00-0041547,WR,KC Concepcion,KC,Concepcion,Hamstring,,Questionable,,,,2026-12-02,Questionable,"Concepcion (hamstring) was listed as a limited participant in practice Wednesday, Scott Pe"
+2026,REG,REG,CLE,13,00-0039920,WR,Malachi Corley,Malachi,Corley,Quadriceps,,Questionable,,,,2026-12-02,Questionable,"Corley isn't in line to practice Wednesday due to a quad injury, Scott Petrak of the Elyri"
+2026,REG,REG,CLE,13,00-0040663,TE,Harold Fannin Jr.,Harold,Jr.,Concussion,,Questionable,,,,2026-12-02,Questionable,"Fannin has been diagnosed with a concussion and won't practice Wednesday, Zac Jackson of T"
+2026,REG,REG,CLE,13,00-0033537,QB,Deshaun Watson,Deshaun,Watson,Knee - ACL,,Out,,,,2026-12-01,Injured Reserve,The Browns placed Watson (knee) on injured reserve Tuesday.
+2026,REG,REG,CLE,13,00-0033876,DE,Derek Barnett,Derek,Barnett,Hamstring,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,DAL,13,00-0038731,G,T.J. Bass,T.J.,Bass,Knee,,Out,,,,2026-12-03,Out,Bass (knee) is set to undergo surgery that will likely rule him out for the remainder of t
+2026,REG,REG,DAL,13,00-0035718,DT,Quinnen Williams,Quinnen,Williams,Oblique,,Questionable,,,,2026-12-03,Questionable,"Williams (oblique) is expected to play Monday night against the Seahawks, Patrik Walker of"
+2026,REG,REG,DAL,13,00-0038041,TE,Jake Ferguson,Jake,Ferguson,Knee,,Questionable,,,,2026-12-02,Questionable,"Ferguson (knee) worked off to the side at Wednesday's practice, Tommy Yarrish of the Cowbo"
+2026,REG,REG,DAL,13,00-0035227,S,P.J. Locke,P.J.,Locke,Concussion,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,DAL,13,00-0039062,WR,Jonathan Mingo,Jonathan,Mingo,Ankle,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,DAL,13,00-0040007,G,Tyler Booker,Tyler,Booker,Ankle,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,DAL,13,00-0041537,LB,Malachi Lawrence,Malachi,Lawrence,Ankle,,Out,,,,2026-11-30,Injured Reserve,The Cowboys designated Lawrence (ankle) for return from injured reserve Monday.
+2026,REG,REG,DEN,13,00-0040730,RB,RJ Harvey,RJ,Harvey,Knee,,Out,,,,2026-12-02,Injured Reserve,Harvey (knee) practiced fully Wednesday.
+2026,REG,REG,DEN,13,00-0040153,DE,Sai'vion Jones,Sai'vion,Jones,Hamstring,,Out,,,,2026-11-27,Injured Reserve,The Broncos placed Jones (hamstring) on injured reserve Thursday.
+2026,REG,REG,DEN,13,00-0040240,TE,Caleb Lohner,Caleb,Lohner,Foot,,Out,,,,2026-11-26,Injured Reserve,Lohner (foot) has been ruled out for Friday's game against the Steelers.
+2026,REG,REG,DET,13,00-0037289,LB,Malcolm Rodriguez,Malcolm,Rodriguez,Ankle,,Questionable,,,,2026-12-03,Questionable,Rodriguez (ankle) did not participate at the Lions' practice Wednesday.
+2026,REG,REG,DET,13,00-0037197,RB,Isiah Pacheco,Isiah,Pacheco,Back,,Out,,,,2026-12-02,Injured Reserve,Pacheco (back) was a full participant in Wednesday's practice.
+2026,REG,REG,DET,13,00-0039141,S,Brian Branch,Brian,Branch,Shoulder,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,DET,13,00-0040728,G,Tate Ratledge,Tate,Ratledge,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,DET,13,00-0041441,DE,Derrick Moore,Derrick,Moore,Ankle,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,DET,13,00-0036335,LB,DJ Wonnum,DJ,Wonnum,Back,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,DET,13,00-0039862,CB,Ennis Rakestraw Jr.,Ennis,Jr.,Shoulder,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,DET,13,00-0039018,LB,Jack Campbell,Jack,Campbell,Neck,,Out,,,,2026-12-01,Injured Reserve,"Campbell (neck) continues to improve, but there is no set timetable for his return, Eric W"
+2026,REG,REG,DET,13,00-0041447,DT,Skyler Gill-Howard,Skyler,Gill-Howard,Knee,,Out,,,,2026-11-26,Injured Reserve,The Lions placed Gill-Howard (knee) on injured reserve Wednesday.
+2026,REG,REG,GB,13,00-0037094,DT,Jonathan Ford,Jonathan,Ford,Calf,,Out,,,,2026-12-03,Injured Reserve,The Packers designated Ford (calf) to return from injured reserve Wednesday.
+2026,REG,REG,GB,13,00-0040667,WR,Matthew Golden,Matthew,Golden,Ankle,,Questionable,,,,2026-12-02,Questionable,"Golden (ankle) was listed as a limited participant on Wednesday's injury report, Matt Schn"
+2026,REG,REG,GB,13,00-0035700,RB,Josh Jacobs,Josh,Jacobs,Finger,,Questionable,,,,2026-12-02,Questionable,"Jacobs (finger) was listed as a limited participant in Wednesday's practice, Matt Schneidm"
+2026,REG,REG,GB,13,00-0038124,WR,Christian Watson,Christian,Watson,Concussion,,Questionable,,,,2026-12-02,Questionable,Watson was a limited participant in Wednesday's practice due to a concussion and a rib inj
+2026,REG,REG,GB,13,00-0036932,DE,Micah Parsons,Micah,Parsons,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,GB,13,00-0040869,DT,Chris McClellan,Chris,McClellan,Ankle,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,GB,13,00-0029592,G,Kevin Zeitler,Kevin,Zeitler,Back,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,GB,13,00-0039112,DE,Lukas Van Ness,Lukas,Ness,Toe,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,GB,13,00-0034431,LB,Zaire Franklin,Zaire,Franklin,Shin,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,HOU,13,00-0038519,WR,Nikko Remigio,Nikko,Remigio,Concussion,,Questionable,,,,2026-12-03,Questionable,Remigio (concussion) did not participate in Wednesday's practice.
+2026,REG,REG,HOU,13,00-0039108,DE,Will Anderson Jr.,Will,Jr.,Eye,,Questionable,,,,2026-12-03,Questionable,Anderson (eye) was a limited participant in Wednesday's practice.
+2026,REG,REG,HOU,13,00-0035685,RB,David Montgomery,David,Montgomery,Foot,,Questionable,,,,2026-12-02,Questionable,Montgomery (foot) was listed as a limited participant  in Wednesday's practice.
+2026,REG,REG,HOU,13,00-0036556,TE,Brevin Jordan,Brevin,Jordan,Finger,,Questionable,,,,2026-12-02,Questionable,Jordan (finger/foot) was listed as a limited participant in Wednesday's practice.
+2026,REG,REG,HOU,13,,LB,Jake Hummel,Jake,Hummel,Abdomen,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,HOU,13,00-0039849,WR,Marvin Harrison Jr.,Marvin,Jr.,Hamstring,,Questionable,,,,2026-12-02,Questionable,Harrison (hamstring) was listed as a limited participant in Wednesday's practice.
+2026,REG,REG,HOU,13,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring,,Doubtful,,,,2026-12-02,Doubtful,"Hunter (hamstring) did not participate in practice Wednesday, Jonathan M. Alexander of the"
+2026,REG,REG,HOU,13,00-0038608,WR,Kayshon Boutte,Kayshon,Boutte,Hip,,Questionable,,,,2026-12-02,Questionable,"Boutte (hip) isn't participating in Wednesday's practice, Jonathan M. Alexander of the Hou"
+2026,REG,REG,HOU,13,00-0041532,G,Keylan Rutledge,Keylan,Rutledge,Neck,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,HOU,13,00-0035166,LB,Azeez Al-Shaair,Azeez,Al-Shaair,Groin,,Out,,,,2026-12-01,Injured Reserve,Al-Shaair underwent surgery Monday to repair a groin injury and will be sidelined for the 
+2026,REG,REG,HOU,13,00-0038131,G,Ed Ingram,Ed,Ingram,Shoulder,,Questionable,,,,2026-11-29,Questionable,Ingram sustained a stinger to his right shoulder during Sunday's 26-23 overtime win over t
+2026,REG,REG,HOU,13,00-0037457,LB,Jake Hansen,Jake,Hansen,Back,,Questionable,,,,2026-11-29,Questionable,Hansen (back) has been ruled out for the remainder of Sunday's game against the Ravens.
+2026,REG,REG,IND,13,,DT,Jerry Tillery,Jerry,Tillery,Calf,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,IND,13,,OT,Jalen Travis,Jalen,Travis,Knee,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,IND,13,,CB,Charvarius Ward,Charvarius,Ward,Knee,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,IND,13,,TE,Will Mallory,Will,Mallory,Hamstring,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,IND,13,,RB,Seth McGowan,Seth,McGowan,Hamstring,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,IND,13,,DE,Arden Key,Arden,Key,Calf,,Questionable,,,,2026-11-29,Questionable,Key (calf) is questionable to return to Sunday's game against the Giants.
+2026,REG,REG,IND,13,,LB,Caden Curry,Caden,Curry,Wrist,,Out,,,,2026-11-26,Injured Reserve,Curry underwent surgery to repair a ligament tear in his wrist earlier this week and will 
+2026,REG,REG,IND,13,,WR,Alec Pierce,Alec,Pierce,Heel,,Out,,,,2026-11-25,Injured Reserve,"When addressing the press Wednesday, Pierce (heel) noted that the offseason procedure he u"
+2026,REG,REG,JAX,13,00-0038823,S,Kaevon Merriweather,Kaevon,Merriweather,Foot,,Questionable,,,,2026-12-03,Questionable,Merriweather (foot) was a limited participant at the Jaguars' practice Wednesday.
+2026,REG,REG,JAX,13,00-0040146,G,Wyatt Milum,Wyatt,Milum,Concussion,,Questionable,,,,2026-12-03,Questionable,Milum (concussion) isn't expected to play in Jacksonville's matchup against the Bears on S
+2026,REG,REG,JAX,13,00-0040329,DE,B.J. Green II,B.J.,II,Forearm,,Out,,,,2026-12-03,Injured Reserve,Green (forearm) reverted to the Jaguars' injured reserve Wednesday.
+2026,REG,REG,JAX,13,00-0036590,TE,Quintin Morris,Quintin,Morris,Ankle,,Questionable,,,,2026-12-03,Questionable,Morris (ankle) was a limited participant in Wednesday's practice.
+2026,REG,REG,JAX,13,00-0039353,CB,Jarrian Jones,Jarrian,Jones,Knee - ACL,,Out,,,,2026-12-03,Out,Jones (knee) sustained a season-ending ACL tear in the Jaguars' win over the Titans on Sun
+2026,REG,REG,JAX,13,00-0034473,LB,Dennis Gardeck,Dennis,Gardeck,Neck,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,JAX,13,00-0038606,WR,Parker Washington,Parker,Washington,Shoulder,,Questionable,,,,2026-12-02,Questionable,Washington (shoulder) didn't practice Wednesday.
+2026,REG,REG,JAX,13,00-0038935,TE,Brenton Strange,Brenton,Strange,Concussion,,Questionable,,,,2026-12-02,Questionable,Strange (concussion) did not practice Wednesday.
+2026,REG,REG,JAX,13,00-0034960,WR,Jakobi Meyers,Jakobi,Meyers,Ankle,,Questionable,,,,2026-12-02,Questionable,Meyers (ankle) was listed as a limited participant on Wednesday's injury report.
+2026,REG,REG,JAX,13,00-0040145,S,Caleb Ransaw,Caleb,Ransaw,Knee,,Out,,,,2026-12-02,Injured Reserve,The Jaguars designated Ransaw (knee) to return from injured reserve Wednesday.
+2026,REG,REG,JAX,13,00-0040719,RB,Bhayshul Tuten,Bhayshul,Tuten,Ankle,,Questionable,,,,2026-12-02,Questionable,"Coach Liam Coen said Wednesday that Tuten (ankle/foot) ""won't do a ton over the course of "
+2026,REG,REG,JAX,13,00-0036975,OT,Walker Little,Walker,Little,Knee,,Out,,,,2026-11-30,Out,The Jaguars fear that Little sustained a season-ending knee injury in Sunday's 37-20 win o
+2026,REG,REG,KC,13,00-0037807,G,Joshua Ezeudu,Joshua,Ezeudu,Foot,,Questionable,,,,2026-12-03,Questionable,Ezeudu (foot) is listed as questionable for Thursday night's game against the Rams.
+2026,REG,REG,KC,13,00-0041545,DT,Peter Woods,Peter,Woods,Ankle,,Questionable,,,,2026-12-03,Questionable,Woods (ankle) is listed as questionable for Thursday night's game against the Rams.
+2026,REG,REG,KC,13,00-0036557,OT,Jaylon Moore,Jaylon,Moore,Ankle,,Out,,,,2026-12-03,Out,Moore (ankle) has been ruled out for Thursday night's matchup with the Rams.
+2026,REG,REG,KC,13,00-0036660,G,Trey Smith,Trey,Smith,Ankle,,Out,,,,2026-12-03,Out,Smith (ankle) has been ruled out ahead of Thursday night's game against the Rams.
+2026,REG,REG,KC,13,00-0040748,DT,Omarr Norman-Lott,Omarr,Norman-Lott,Knee,,Out,,,,2026-12-03,Out,Norman-Lott (knee) has been ruled out for Thursday night's matchup with the Rams.
+2026,REG,REG,KC,13,00-0040646,WR,Jalen Royals,Jalen,Royals,Ankle,,Out,,,,2026-12-03,Injured Reserve,The Chiefs placed Royals (ankle) on injured reserve Wednesday.
+2026,REG,REG,LV,13,,CB,Darrell Luter Jr.,Darrell,Jr.,Knee,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,LV,13,,DT,JJ Pegues,JJ,Pegues,Elbow,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,LV,13,,DT,Tonka Hemingway,Tonka,Hemingway,Upper Body,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,LV,13,,DT,Adam Butler,Adam,Butler,Concussion,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,LV,13,,TE,Brock Bowers,Brock,Bowers,Ankle,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,LV,13,,G,Jackson Powers-Johnson,Jackson,Powers-Johnson,Achilles,,Out,,,,2026-12-01,Injured Reserve,Powers-Johnson suffered a ruptured Achilles at practice Friday and will miss the rest of t
+2026,REG,REG,LV,13,,CB,Jermod McCoy,Jermod,McCoy,Knee,,Questionable,,,,2026-12-01,Questionable,McCoy didn't play a single snap during Sunday's 16-13 win over the Browns after experienci
+2026,REG,REG,LV,13,,TE,Ian Thomas,Ian,Thomas,Ankle,,Questionable,,,,2026-11-30,Questionable,Thomas (ankle) is questionable to return to Sunday's game against Cleveland.
+2026,REG,REG,LV,13,,DT,Tim Keenan III,Tim,III,Knee,,Out,,,,2026-11-29,Injured Reserve,The Raiders placed Keenan (knee) on injured reserve Saturday.
+2026,REG,REG,LAC,13,00-0039111,LB,Tuli Tuipulotu,Tuli,Tuipulotu,Ankle,,Questionable,,,,2026-12-03,Questionable,Tuipulotu (ankle) was a limited participant at the Chargers' practice Wednesday.
+2026,REG,REG,LAC,13,00-0041550,WR,Brenen Thompson,Brenen,Thompson,Hamstring,,Questionable,,,,2026-12-03,Questionable,Thompson (hamstring) was a limited participant in Thursday's practice.
+2026,REG,REG,LAC,13,00-0041544,LB,Akheem Mesidor,Akheem,Mesidor,Ankle,,Questionable,,,,2026-12-03,Questionable,"Mesidor (ankle) did not participate in Wednesday's practice, Noah Furtado of The Athletic "
+2026,REG,REG,LAC,13,00-0038553,LB,Daiyan Henley,Daiyan,Henley,Knee,,Questionable,,,,2026-12-03,Questionable,"Henley (knee) did not participate in Wednesday's practice, Noah Furtado of The Athletic re"
+2026,REG,REG,LAC,13,00-0038573,WR,Derius Davis,Derius,Davis,Concussion,,Questionable,,,,2026-12-03,Questionable,"Davis (concussion) did not participate in Wednesday's practice, Noah Furtado of The Athlet"
+2026,REG,REG,LAC,13,00-0040727,WR,Tre' Harris,Tre',Harris,Back,,Questionable,,,,2026-12-03,Questionable,Harris (back) was a limited participant in Wednesday's practice.
+2026,REG,REG,LAC,13,00-0033546,DT,Dalvin Tomlinson,Dalvin,Tomlinson,Knee,,Questionable,,,,2026-12-03,Questionable,questionable
+2026,REG,REG,LAC,13,00-0041058,OT,Travis Burke,Travis,Burke,Shoulder,,Questionable,,,,2026-12-03,Questionable,questionable
+2026,REG,REG,LAC,13,00-0032146,LB,Bud Dupree,Bud,Dupree,Illness,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,LAC,13,00-0036355,QB,Justin Herbert,Justin,Herbert,Concussion,,Questionable,,,,2026-12-02,Questionable,Herbert (concussion) was listed as a limited participant in Wednesday's practice.
+2026,REG,REG,LAC,13,00-0039391,RB,Kimani Vidal,Kimani,Vidal,Knee - MCL,,Doubtful,,,,2026-12-02,Doubtful,"Vidal (knee) isn't practicing Wednesday, Noah Furtado of The Athletic reports."
+2026,REG,REG,LAC,13,00-0038454,RB,Keaton Mitchell,Keaton,Mitchell,Knee,,Questionable,,,,2026-12-02,Questionable,"Mitchell (knee) isn't participating in Wednesday's practice, Noah Furtado of The Athletic "
+2026,REG,REG,LAC,13,00-0033885,TE,David Njoku,David,Njoku,Shoulder,,Questionable,,,,2026-12-02,Questionable,"Njoku (shoulder) is not practicing Wednesday, Noah Furtado of The Athletic reports."
+2026,REG,REG,LAC,13,00-0039366,CB,Tarheeb Still,Tarheeb,Still,Ankle,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,LAC,13,00-0037009,OT,Rashawn Slater,Rashawn,Slater,Ankle,,Out,,,,2026-12-01,Injured Reserve,Coach Jim Harbaugh said Monday that he does not expect the Chargers to activate anyone off
+2026,REG,REG,LAC,13,00-0034790,S,Derwin James Jr.,Derwin,Jr.,Hamstring,,Out,,,,2026-12-01,Injured Reserve,Head coach Jim Harbaugh told reporters Monday that James (hamstring) will not be designate
+2026,REG,REG,LA,13,00-0034114,C,Coleman Shelton,Coleman,Shelton,Hamstring,,Out,,,,2026-12-03,Out,"Shelton (hamstring) has been ruled out for Thursday night's matchup with the Chiefs, Sarah"
+2026,REG,REG,LA,13,00-0036093,G,Bill Murray,Bill,Murray,Achilles,,Out,,,,2026-11-29,Injured Reserve,The Rams placed Murray (Achilles) on injured reserve Saturday.
+2026,REG,REG,LA,13,00-0039074,TE,Davis Allen,Davis,Allen,Ankle,,Out,,,,2026-11-28,Injured Reserve,The Rams placed Allen (ankle) on injured reserve Saturday.
+2026,REG,REG,LA,13,00-0031381,WR,Davante Adams,Davante,Adams,Hamstring,,Out,,,,2026-11-28,Injured Reserve,The Rams are not expected to open the 21-day practice window for Adams (hamstring) ahead o
+2026,REG,REG,MIA,13,00-0036248,OT,Austin Jackson,Austin,Jackson,Knee,,Questionable,,,,2026-12-03,Questionable,"Jackson (knee) didn't participate at the Dolphins' practice Wednesday, David Furones of th"
+2026,REG,REG,MIA,13,00-0040178,CB,Jason Marshall Jr.,Jason,Jr.,Shoulder,,Questionable,,,,2026-12-03,Questionable,"Marshall (shoulder) was a limited participant in Miami's practice Wednesday, David Furones"
+2026,REG,REG,MIA,13,,CB,JuJu Brents,JuJu,Brents,Neck,,Questionable,,,,2026-12-03,Questionable,"Brents (neck/shoulder) was a limited participant at the Dolphins' practice Wednesday, Davi"
+2026,REG,REG,MIA,13,00-0041533,CB,Chris Johnson,Chris,Johnson,Toe,,Questionable,,,,2026-12-03,Questionable,"Johnson (toe) was a limited participant in Wednesday's practice, David Furones of the Sout"
+2026,REG,REG,MIA,13,00-0036362,LB,Willie Gay Jr.,Willie,Jr.,Neck,,Questionable,,,,2026-12-03,Questionable,"Gay (neck) was a limited participant in Miami's practice Wednesday, David Furones of the S"
+2026,REG,REG,MIA,13,00-0041522,LB,Jacob Rodriguez,Jacob,Rodriguez,Hand,,Questionable,,,,2026-12-03,Questionable,"Rodriguez (hand) was a limited participant in Wednesday's practice, David Furones of the S"
+2026,REG,REG,MIA,13,00-0038728,WR,Jared Wayne,Jared,Wayne,Quadriceps,,Questionable,,,,2026-12-03,Questionable,"Wayne (quadriceps) did not participate in Wednesday's practice, David Furones of the South"
+2026,REG,REG,MIA,13,00-0037252,TE,Greg Dulcich,Greg,Dulcich,Knee,,Questionable,,,,2026-12-02,Questionable,"Dulcich (knee) was limited at practice Wednesday, David Furones of the South Florida Sun S"
+2026,REG,REG,MIA,13,00-0039383,S,Jaylin Simpson,Jaylin,Simpson,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,MIA,13,00-0040182,S,Dante Trader Jr.,Dante,Jr.,Groin,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,MIA,13,00-0036677,S,Zayne Anderson,Zayne,Anderson,Neck,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,MIA,13,00-0036171,C,Aaron Brewer,Aaron,Brewer,Shoulder,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,MIA,13,00-0040198,RB,Ollie Gordon II,Ollie,II,Ankle,,Questionable,,,,2026-12-02,Questionable,"Gordon (ankle) was a limited participant in Wednesday's practice, David Furones of the Sou"
+2026,REG,REG,MIA,13,00-0034779,LB,Ronnie Harrison Jr.,Ronnie,Jr.,Wrist,,Out,,,,2026-12-01,Injured Reserve,The Dolphins placed Harrison (wrist) on injured reserve Tuesday.
+2026,REG,REG,MIA,13,00-0039880,WR,Malik Washington,Malik,Washington,Knee - ACL,,Out,,,,2026-12-01,Injured Reserve,The Dolphins placed Washington (knee) on injured reserve Tuesday.
+2026,REG,REG,MIA,13,00-0032065,P,Bradley Pinion,Bradley,Pinion,Groin,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,MIA,13,00-0038128,QB,Malik Willis,Malik,Willis,Abdomen,,Out,,,,2026-11-30,Injured Reserve,"Head coach Jeff Hafley said Monday that he's ""not sure"" whether Willis (groin/core) will b"
+2026,REG,REG,MIN,13,00-0040506,WR,Myles Price,Myles,Price,Groin,,Questionable,,,,2026-12-03,Questionable,"Price (groin) was a limited participant in Minnesota's practice Wednesday,Ben Goessling of"
+2026,REG,REG,MIN,13,00-0038994,WR,Jordan Addison,Jordan,Addison,Thumb,,Questionable,,,,2026-12-02,Questionable,"Addison (thumb) was listed as a limited participant in Wednesday's practice, Ben Goessling"
+2026,REG,REG,MIN,13,00-0038778,DT,Jalen Redmond,Jalen,Redmond,Ankle,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,MIN,13,00-0036222,CB,Isaiah Rodgers,Isaiah,Rodgers,Thigh,,Questionable,,,,2026-12-02,Questionable,"Rodgers (thigh) did not participate in practice Wednesday, Ben Goessling of The Minnesota "
+2026,REG,REG,MIN,13,00-0035276,LB,Blake Cashman,Blake,Cashman,Back,,Questionable,,,,2026-12-02,Questionable,"Cashman (back) did not participate in practice Wednesday, Dane Mizutani of the St. Paul Pi"
+2026,REG,REG,MIN,13,00-0036616,OT,Christian Darrisaw,Christian,Darrisaw,Shoulder,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,NE,13,00-0034778,CB,Carlton Davis III,Carlton,III,Knee,,Questionable,,,,2026-12-03,Questionable,Davis (knee) did not participate at the Patriots' practice Wednesday.
+2026,REG,REG,NE,13,00-0036813,LB,Christian Elliss,Christian,Elliss,Foot,,Questionable,,,,2026-12-03,Questionable,Elliss (foot) did not participate in Wednesday's practice.
+2026,REG,REG,NE,13,00-0036981,DT,Christian Barmore,Christian,Barmore,Knee,,Questionable,,,,2026-12-03,Questionable,Barmore (knee) did not participate in Wednesday's practice.
+2026,REG,REG,NE,13,00-0037816,WR,Romeo Doubs,Romeo,Doubs,Shoulder,,Out,,,,2026-12-02,Injured Reserve,Doubs (shoulder) was a limited participant in Wednesday's practice.
+2026,REG,REG,NE,13,00-0033555,WR,Mack Hollins,Mack,Hollins,Ankle,,Questionable,,,,2026-12-02,Questionable,Hollins (ankle) was limited at practice Wednesday.
+2026,REG,REG,NE,13,00-0036979,G,Alijah Vera-Tucker,Alijah,Vera-Tucker,Hamstring,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,NE,13,00-0031330,OT,Morgan Moses,Morgan,Moses,Foot,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,NE,13,00-0036187,FB,Reggie Gilliam,Reggie,Gilliam,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,NE,13,00-0040699,OT,Will Campbell,Will,Campbell,Ankle,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,NE,13,00-0040734,RB,TreVeyon Henderson,TreVeyon,Henderson,Illness,,Out,,,,2026-12-02,Injured Reserve,"Coach Mike Vrabel noted Wednesday that Henderson (illness) is ""doing good"" and has been in"
+2026,REG,REG,NE,13,00-0039851,QB,Drake Maye,Drake,Maye,Lower Leg,,Out,,,,2026-11-30,Out,out
+2026,REG,REG,NO,13,00-0035644,TE,Noah Fant,Noah,Fant,Calf,,Questionable,,,,2026-12-02,Questionable,"Fant (calf) was a limited participant in Wednesday's practice, Jeff Nowak of The Big 870 N"
+2026,REG,REG,NO,13,00-0036040,TE,Juwan Johnson,Juwan,Johnson,Hamstring,,Questionable,,,,2026-12-02,Questionable,"Johnson (hamstring/wrist) was a limited participant in Wednesday's practice, Jeff Nowak of"
+2026,REG,REG,NO,13,00-0035668,G,David Edwards,David,Edwards,Hamstring,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,NO,13,00-0040743,QB,Tyler Shough,Tyler,Shough,Shoulder - AC Joint,,Out,,,,2026-12-02,Out,Saints coach Kellen Moore said Wednesday that Shough (shoulder) is uncertain to return thi
+2026,REG,REG,NO,13,00-0038601,OT,Asim Richards,Asim,Richards,Knee,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,NO,13,00-0039339,OT,Taliese Fuaga,Taliese,Fuaga,Knee,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,NO,13,00-0040166,CB,Quincy Riley,Quincy,Riley,Back,,Questionable,,,,2026-11-29,Questionable,"Riley (back) has been ruled out for the remainder of Sunday's game against the Bengals, Ma"
+2026,REG,REG,NYG,13,00-0040243,CB,Korie Black,Korie,Black,Groin,,Out,,,,2026-12-03,Injured Reserve,"Black (groin) was designated to return from injured reserve by the Giants on Wednesday, Da"
+2026,REG,REG,NYG,13,00-0034488,S,Tavierre Thomas,Tavierre,Thomas,Hamstring,,Questionable,,,,2026-12-03,Questionable,"Thomas (hamstring) did not participate in Wednesday's practice, Pat Leonard of the New Yor"
+2026,REG,REG,NYG,13,00-0040677,LB,Abdul Carter,Abdul,Carter,Neck,,Questionable,,,,2026-12-03,Questionable,"Carter (neck) did not participate in Wednesday's practice, Pat Leonard of the New York Dai"
+2026,REG,REG,NYG,13,00-0039000,CB,Deonte Banks,Deonte,Banks,Hamstring,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,NYG,13,00-0032424,DT,DJ Reader,DJ,Reader,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,NYG,13,00-0040715,RB,Cam Skattebo,Cam,Skattebo,Calf,,Questionable,,,,2026-12-02,Questionable,"Skattebo (calf) did not participate in Wednesday's practice, Dan Salomone of the Giants' o"
+2026,REG,REG,NYG,13,00-0039384,RB,Tyrone Tracy Jr.,Tyrone,Jr.,Hamstring,,Out,,,,2026-12-02,Injured Reserve,"Tracy (hamstring) was designated for return from injured reserve Wednesday, Jordan Raanan "
+2026,REG,REG,NYG,13,00-0039337,WR,Malik Nabers,Malik,Nabers,Heel,,Questionable,,,,2026-12-02,Questionable,"Nabers was not spotted at Wednesday's practice, Dan Duggan of The Athletic reports."
+2026,REG,REG,NYG,13,00-0031503,QB,Jameis Winston,Jameis,Winston,Hamstring,,Questionable,,,,2026-12-02,Questionable,Winston is dealing with a minor hamstring injury but is expected to be available for Sunda
+2026,REG,REG,NYG,13,00-0036998,S,Jevon Holland,Jevon,Holland,Groin,,Questionable,,,,2026-12-02,Questionable,Holland registered five tackles (three solo) and an interception in Sunday's 34-30 victory
+2026,REG,REG,NYG,13,,CB,Dru Phillips,Dru,Phillips,Neck,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,NYG,13,00-0034248,S,Elijah Campbell,Elijah,Campbell,Hamstring,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,NYG,13,00-0041505,OT,Francis Mauigoa,Francis,Mauigoa,Neck,,Questionable,,,,2026-12-01,Questionable,"Mauigoa (shoulder) said Monday that he was ""fine"" after missing the last three snaps of Su"
+2026,REG,REG,NYJ,13,,WR,Omar Cooper Jr.,Omar,Jr.,Ankle,,Out,,,,2026-12-01,Out,out
+2026,REG,REG,NYJ,13,,LB,David Bailey,David,Bailey,Knee,,Questionable,,,,2026-12-01,Questionable,"Bailey's MRI on his injured knee came back clean Monday, and he's not expected to miss any"
+2026,REG,REG,NYJ,13,,DT,David Onyemata,David,Onyemata,Abdomen,,Out,,,,2026-11-29,Injured Reserve,"Onyemata (abdomen, IR) has been downgraded to out for for Sunday's Week 12 battle against "
+2026,REG,REG,PHI,13,00-0032580,CB,Jonathan Jones,Jonathan,Jones,Ankle,,Questionable,,,,2026-12-03,Questionable,Jones (ankle) didn't participate in Philadelphia's practice Wednesday.
+2026,REG,REG,PHI,13,00-0039841,CB,Cooper DeJean,Cooper,DeJean,Concussion,,Questionable,,,,2026-12-03,Questionable,"DeJean (concussion) was a limited participant in Wednesday's practice,"
+2026,REG,REG,PHI,13,00-0034993,S,Marcus Epps,Marcus,Epps,Foot,,Questionable,,,,2026-12-03,Questionable,Epps (foot) didn't participate in Philadelphia's practice Wednesday.
+2026,REG,REG,PHI,13,00-0038555,RB,Tank Bigsby,Tank,Bigsby,Abdomen,,Out,,,,2026-12-02,Injured Reserve,Bigsby (abdomen) was a limited participant in Wednesday's practice.
+2026,REG,REG,PHI,13,00-0039746,RB,Will Shipley,Will,Shipley,Foot,,Questionable,,,,2026-12-02,Questionable,Shipley (foot) was a limited participant in Wednesday's practice.
+2026,REG,REG,PHI,13,00-0034844,RB,Saquon Barkley,Saquon,Barkley,Neck,,Questionable,,,,2026-12-02,Questionable,Barkley (neck) was listed as a limited participant on Wednesday's injury report.
+2026,REG,REG,PHI,13,00-0040587,C,Drew Kendall,Drew,Kendall,Heel,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,PHI,13,00-0040013,LB,Smael Mondon Jr.,Smael,Jr.,Ankle,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,PHI,13,00-0036501,CB,Michael Carter II,Michael,II,Abdomen,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,PHI,13,00-0041554,OT,Markel Bell,Markel,Bell,Illness,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,PHI,13,00-0036912,WR,DeVonta Smith,DeVonta,Smith,questionable,,Questionable,,,,2026-12-02,Questionable,Smith wasn't spotted at Wednesday's practice after he fell hard on his tailbone midway thr
+2026,REG,REG,PHI,13,00-0034351,TE,Dallas Goedert,Dallas,Goedert,Shoulder,,Doubtful,,,,2026-12-02,Doubtful,Goedert (shoulder) is expected to miss Sunday's game against the Cardinals and is consider
+2026,REG,REG,PHI,13,00-0038116,LB,Arnold Ebiketie,Arnold,Ebiketie,Oblique,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,PIT,13,00-0036504,CB,Brandin Echols,Brandin,Echols,Quadriceps,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,PIT,13,00-0034277,S,DeShon Elliott,DeShon,Elliott,Knee,,Out,,,,2026-12-02,Out,"Elliott is set to undergo season-ending knee surgery, Brooke Pryor of ESPN.com reports."
+2026,REG,REG,PIT,13,00-0040678,DT,Derrick Harmon,Derrick,Harmon,Foot,,Out,,,,2026-12-01,Injured Reserve,"The Steelers placed Harmon (foot) on injured reserve Tuesday, Teresa Varley of the team's "
+2026,REG,REG,SF,13,00-0034391,S,Siran Neal,Siran,Neal,Knee,,Questionable,,,,2026-12-03,Questionable,"Neal (knee) did not participate in Wednesday's practice, Matt Barrows of The Athletic repo"
+2026,REG,REG,SF,13,00-0032378,DT,DeForest Buckner,DeForest,Buckner,Neck,,Questionable,,,,2026-12-03,Questionable,"Buckner (neck) did not participate at the 49ers' practice Wednesday, Matt Barrows of The A"
+2026,REG,REG,SF,13,00-0040711,DT,C.J. West,C.J.,West,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,SF,13,00-0040152,CB,Upton Stout,Upton,Stout,Shoulder,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,SF,13,00-0038554,S,Ji'Ayir Brown,Ji'Ayir,Brown,Illness,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,SF,13,00-0035719,WR,Deebo Samuel Sr.,Deebo,Sr.,Shoulder,,Questionable,,,,2026-12-02,Questionable,"Samuel (shoulder) isn't practicing Wednesday, Cam Inman of the Bay Area News Group reports"
+2026,REG,REG,SF,13,00-0041035,WR,De'Zhaun Stribling,De'Zhaun,Stribling,Ankle,,Out,,,,2026-12-02,Injured Reserve,The 49ers are targeting Week 16 against the Chiefs as a return date for Stribling (ankle) 
+2026,REG,REG,SF,13,00-0031408,WR,Mike Evans,Mike,Evans,Achilles,,Questionable,,,,2026-12-02,Questionable,San Francisco head coach Kyle Shanahan said that Evans (Achilles) won't practice Wednesday
+2026,REG,REG,SF,13,00-0036972,QB,Mac Jones,Mac,Jones,Ankle,,Questionable,,,,2026-12-02,Questionable,"Jones (ankle) is expected to be limited in Wednesday's practice, Cam Inman of The San Jose"
+2026,REG,REG,SF,13,00-0037834,QB,Brock Purdy,Brock,Purdy,Ankle,,Questionable,,,,2026-12-02,Questionable,"Purdy (ankle) will take part in Wednesday's practice in a limited capacity, Matt Maiocco o"
+2026,REG,REG,SF,13,00-0039351,G,Dominick Puni,Dominick,Puni,Knee,,Doubtful,,,,2026-12-01,Doubtful,Puni is considered week-to-week after suffering a knee injury during Sunday's game versus 
+2026,REG,REG,SF,13,00-0040172,WR,Jordan Watkins,Jordan,Watkins,Groin,,Questionable,,,,2026-11-30,Questionable,"49ers coach Kyle Shanahan said Monday that Watkins (groin) has a ""good chance"" to practice"
+2026,REG,REG,SEA,13,00-0035704,QB,Drew Lock,Drew,Lock,Elbow,,Out,,,,2026-12-01,Injured Reserve,"The Seahawks placed Lock on injured reserve Tuesday due to right elbow tendinitis, John Bo"
+2026,REG,REG,SEA,13,00-0032387,DT,Jarran Reed,Jarran,Reed,Toe,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,SEA,13,00-0037812,OT,Abraham Lucas,Abraham,Lucas,Ankle,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,SEA,13,00-0034342,G,Quenton Nelson,Quenton,Nelson,Knee,,Questionable,,,,2026-12-01,Questionable,"Nelson (knee) could potentially play in Monday's game against the Cowboys, John Boyle of t"
+2026,REG,REG,SEA,13,00-0038769,LS,Chris Stoll,Chris,Stoll,Neck,,Questionable,,,,2026-11-29,Questionable,Stoll (stinger) is questionable to return to Sunday's game against the 49ers.
+2026,REG,REG,TB,13,00-0036411,S,Antoine Winfield Jr.,Antoine,Jr.,Ankle,,Questionable,,,,2026-12-03,Questionable,Winfield (ankle) was listed as a non-participant at the Buccaneers' walkthrough practice W
+2026,REG,REG,TB,13,00-0039063,DT,Calijah Kancey,Calijah,Kancey,Ankle,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,TB,13,00-0039855,WR,Jalen McMillan,Jalen,McMillan,Knee - PCL,,Out,,,,2026-12-02,Injured Reserve,McMillan (knee/calf) was listed as a full participant in Wednesday's walkthrough practice.
+2026,REG,REG,TB,13,00-0036919,RB,Kenny Gainwell,Kenny,Gainwell,Shoulder,,Out,,,,2026-12-02,Injured Reserve,"Gainwell (shoulder) was placed on injured reserve by the Buccaneers on Thursday, Greg Auma"
+2026,REG,REG,TB,13,00-0039049,LB,SirVocea Dennis,SirVocea,Dennis,Back,,Questionable,,,,2026-12-01,Questionable,"Dennis (back) is inactive for Monday night's game against the Panthers, Scott Smith of the"
+2026,REG,REG,TB,13,00-0039051,CB,Josh Hayes,Josh,Hayes,Knee,,Out,,,,2026-11-29,Injured Reserve,The Bucs have ruled out Hayes (knee) for Monday night's game against the Panthers.
+2026,REG,REG,TB,13,00-0040747,CB,Benjamin Morrison,Benjamin,Morrison,Hamstring,,Out,,,,2026-11-29,Injured Reserve,The Buccaneers placed Morrison (hamstring) on injured reserve Saturday.
+2026,REG,REG,TEN,13,00-0040190,G,Jackson Slater,Jackson,Slater,Foot,,Out,,,,2026-12-03,Injured Reserve,"The Titans designated Slater (foot) to return from injured reserve Wednesday, Terry McCorm"
+2026,REG,REG,TEN,13,00-0038121,CB,Alontae Taylor,Alontae,Taylor,Neck,,Questionable,,,,2026-12-03,Questionable,Taylor (neck) was a limited participant at the Titans' practice Wednesday.
+2026,REG,REG,TEN,13,00-0034805,DE,John Franklin-Myers,John,Franklin-Myers,Back,,Questionable,,,,2026-12-03,Questionable,Franklin-Myers (back) did not participate at the Titans' practice Wednesday.
+2026,REG,REG,TEN,13,00-0041438,WR,Carnell Tate,Carnell,Tate,Shoulder,,Questionable,,,,2026-12-02,Questionable,Tate (shoulder/neck) was listed as a limited participant in Wednesday's practice.
+2026,REG,REG,TEN,13,00-0036869,OT,Dan Moore Jr.,Dan,Jr.,Biceps,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,TEN,13,00-0040705,WR,Chimere Dike,Chimere,Dike,Shoulder,,Questionable,,,,2026-12-02,Questionable,"Dike will miss Wednesday's practice due to a shoulder injury, Terry McCormick of TitanInsi"
+2026,REG,REG,TEN,13,00-0036421,S,Terrell Burgess,Terrell,Burgess,Knee,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,TEN,13,00-0038536,G,Chandler Zavala,Chandler,Zavala,Hamstring,,Questionable,,,,2026-11-29,Questionable,Zavala (hamstring) has been ruled out for the remainder of Sunday's game against the Jagua
+2026,REG,REG,TEN,13,00-0040881,G,Fernando Carmona,Fernando,Carmona,Ankle,,Out,,,,2026-11-29,Injured Reserve,"Carmona (ankle) has been downgraded to out for Sunday's game against the Jaguars, Jim Wyat"
+2026,REG,REG,WAS,13,00-0039355,WR,Luke McCaffrey,Luke,McCaffrey,Neck,,Questionable,,,,2026-12-03,Questionable,McCaffrey (neck) did not participate at the Commanders' practice Wednesday.
+2026,REG,REG,WAS,13,00-0037742,WR,Treylon Burks,Treylon,Burks,Hip,,Questionable,,,,2026-12-02,Questionable,Burks (hip) was a limited participant in Wednesday's practice.
+2026,REG,REG,WAS,13,00-0033699,RB,Austin Ekeler,Austin,Ekeler,Knee,,Questionable,,,,2026-12-02,Questionable,Ekeler was a limited participant in Wednesday's practice due to knee and ankle injuries.
+2026,REG,REG,WAS,13,00-0036626,WR,Dyami Brown,Dyami,Brown,Calf,,Out,,,,2026-12-02,Injured Reserve,Brown (calf) was a full participant in Wednesday's practice.
+2026,REG,REG,WAS,13,00-0033831,G,Andrew Wylie,Andrew,Wylie,Hip,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,WAS,13,00-0033082,G,Lucas Patrick,Lucas,Patrick,Back,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,WAS,13,00-0036940,LB,Odafe Oweh,Odafe,Oweh,Hip,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,WAS,13,00-0036618,G,Sam Cosmi,Sam,Cosmi,Knee,,Questionable,,,,2026-12-02,Questionable,questionable
+2026,REG,REG,WAS,13,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee - Meniscus,,Out,,,,2026-12-02,Out,"Williams (knee) underwent meniscus surgery Tuesday, Nicki Jhabvala of The Athletic reports"
+2026,REG,REG,WAS,13,00-0036375,CB,Amik Robertson,Amik,Robertson,Ankle,,Questionable,,,,2026-12-01,Questionable,questionable
+2026,REG,REG,WAS,13,00-0040318,LB,Ale Kaho,Ale,Kaho,Hamstring,,Questionable,,,,2026-11-30,Questionable,Head coach Dan Quinn stated Kaho suffered a hamstring injury late in Sunday's 27-17 win ov
