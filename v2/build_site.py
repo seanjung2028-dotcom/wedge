@@ -228,12 +228,19 @@ def previews():
         tmp = '/tmp/wedge_pv'; os.makedirs(tmp, exist_ok=True)
         r = subprocess.run(['node', W + 'v2/previews.js', f'http://127.0.0.1:{port}/', tmp] + PREVIEW_PAGES, capture_output=True, text=True, timeout=240)
         if r.returncode: print(r.stdout[-800:], r.stderr[-800:]); raise SystemExit('previews failed')
+        for ln in r.stdout.splitlines():
+            if ln.startswith('failed'): print('preview', ln, '(keeping the last one)')
     finally:
         srv.shutdown()
     out = {}
     for pid in PREVIEW_PAGES:
         src = f'{tmp}/{pid}.png'
-        if not os.path.exists(src): continue
+        if not os.path.exists(src) or f'failed {pid}' in r.stdout:   # a page Chromium couldn't shoot keeps its last preview
+            old = f'/tmp/wedge_pv_keep/{pid}.webp'
+            if os.path.exists(old):
+                dst = f'assets/locked/{pid}.webp'; os.makedirs(OUT + 'assets/locked', exist_ok=True); shutil.copy(old, OUT + dst)
+                out[pid] = dst + '?v=' + hashlib.sha1(open(OUT + dst, 'rb').read()).hexdigest()[:10]
+            continue
         im = Image.open(src).convert('RGB')
         im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(8))
         dst = f'assets/locked/{pid}.webp'; im.save(OUT + dst, 'WEBP', quality=55, method=6)
@@ -268,7 +275,7 @@ def main():
     # the live tools' server data (lib/gen: Wedge's lens on each priced rung, the card, game logs); never served from site/
     subprocess.run([sys.executable, '/home/claude/wedger/v2/build_live.py'], check=True)
     keep_pv = {}
-    if fast and os.path.exists(OUT + 'assets/locked'):
+    if os.path.exists(OUT + 'assets/locked') and os.listdir(OUT + 'assets/locked'):
         shutil.copytree(OUT + 'assets/locked', '/tmp/wedge_pv_keep', dirs_exist_ok=True)
     if os.path.exists(OUT): shutil.rmtree(OUT)
     for d in ('data', 'assets/img', 'assets/fonts', 'assets/helmets', 'assets/players', 'vendor'): os.makedirs(OUT + d, exist_ok=True)

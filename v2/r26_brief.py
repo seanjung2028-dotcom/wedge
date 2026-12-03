@@ -76,7 +76,7 @@ def receipt_html(r):
     return (f'<article class="bx-col bx-rc" aria-label="{E(r["game"])}, Week {r["week"]}: {k} of {k} final lines hit">'
             f'<header class="bx-rc-h"><img src="/_blob/{LOGO_I}" alt="Wedge" width="70" height="25"><span>{E(date)}</span></header>'
             f'<div class="bx-rc-game">{team_html(r["a"])}<i>@</i>{team_html(r["h"])}</div>'
-            f'<div class="bx-rc-sub">Week {r["week"]} final lines · Final: {E(r["score"])}</div>'
+            f'<div class="bx-rc-sub">Final · {E(r["score"])}</div>'
             f'<ol>{lis}</ol><footer class="bx-rc-sum"><b>{k} / {k}</b><span>Hit</span></footer></article>')
 
 
@@ -89,8 +89,14 @@ def free_picks():
             if p.get('decision') != 'Final line': continue
             cand.append((bool(c.get('draft_note')), c.get('status') == 'Final', -float(p.get('lo') or 0), i, c, p))
     cand.sort(key=lambda x: x[:4])
+    try:
+        bs = open(W + 'rh/brain.js').read(); BP = json.loads(bs[bs.index('=') + 1:].rstrip().rstrip(';')).get('plays', {})
+    except Exception: BP = {}
+    def why(c, p):
+        n = ((BP.get(f"{c['game']}|{p['line']}") or {}).get('research') or {}).get('notes') or []
+        return n[0] if n else (p.get('why') or '').split('. ')[0].rstrip('.') + '.'
     return [{'game': c['game'], 'kick': c.get('kick', ''), 'line': p['line'], 'side': p['side'], 'price': p['price'], 'be': p['be'], 'est': p['est'],
-             'why': (p.get('why') or '').split('. ')[0].rstrip('.') + '.', 'result': p.get('result')} for *_, c, p in cand[:2]], F.get('week')
+             'why': why(c, p), 'result': p.get('result')} for *_, c, p in cand[:2]], F.get('week')
 
 
 def pick_html(p, n):
@@ -115,6 +121,9 @@ def sample():
     c = next(c for c in P['cards'] if c['game'] == 'SEA @ SF'); p = next(p for p in c['plays'] if p['player'] == 'Jadarian Price')
     b = B.get(f"{c['game']}|{p['line']}", {})
     D = games_dates(); _, sa, sh = D.get((12, c['game']), ('', 17, 20))
+    if not p.get('result'):
+        R = pd.read_csv(W + 'rh/final_record.csv'); x = R[(R.week == 12) & (R.line == p['line'])]
+        if len(x): x = x.iloc[0]; p['result'] = {'outcome': x.outcome, 'text': re.sub(r'^W\d+: ', '', str(x.result)).replace('rush yds', 'rushing yards'), 'profit_c': int(x.profit_c)}
     return c, p, b, f'SEA {int(sa)}, SF {int(sh)}'
 
 
@@ -136,7 +145,7 @@ def research_html():
         ('06', 'Alternative outcomes', f'<p>Every rung of his rushing ladder, and why only one made the card:</p><table><thead><tr><th>Line</th><th>Price</th><th>Needs</th><th>Ours</th><th>His log</th><th>Call</th></tr></thead><tbody>{lad}</tbody></table>'),
         ('07', 'Postgame review', f'<p>Final: {E(score)}. He ran for {E(r.get("text") or "")}: {E((r.get("outcome") or "").lower())}, {"+" if (r.get("profit_c") or 0) > 0 else ""}{r.get("profit_c")}¢ on one contract. Seattle’s lead never reached the clock-killing script the note named as the way it loses.</p>'),
     ]
-    det = ''.join(f'<details{" open" if i == 0 else ""}><summary><span>{n}</span><b>{t}</b><i aria-hidden="true"></i></summary><div class="bx-rs-body">{body}</div></details>' for i, (n, t, body) in enumerate(secs))
+    det = ''.join(f'<details><summary><span>{n}</span><b>{t}</b><i aria-hidden="true"></i></summary><div class="bx-rs-body">{body}</div></details>' for i, (n, t, body) in enumerate(secs))
     k = (f'<div class="bx-rs-k"><div><small>Price</small><b>{p["price"]}¢</b></div><div><small>Needs</small><b>{p["be"]}%</b></div>'
          f'<div><small>Our number</small><b>{p["est"][0]}–{p["est"][1]}%</b></div><div><small>Result</small><b>{E(r.get("outcome") or "")}</b></div></div>')
     return (f'<section class="bx-research" id="bx-research" aria-labelledby="bx-rs-h">'
@@ -167,6 +176,10 @@ def home_html():
     rc = receipts(); fp, wk = free_picks()
     hits = ''.join(receipt_html(r) for r in rc)
     rwk = rc[0]['week'] if rc else ''
+    FR = pd.read_csv(W + 'rh/final_record.csv'); FR = FR[FR.outcome.isin(['Won', 'Lost'])]
+    fw, fl = int((FR.outcome == 'Won').sum()), int((FR.outcome == 'Lost').sum()); fnet = int(FR.profit_c.sum())
+    rec = (f'<dl class="bx-hits-rec"><div><dt>All final lines</dt><dd>{fw}–{fl}</dd></div><div><dt>Won</dt><dd>{100 * fw / max(1, fw + fl):.1f}%</dd></div>'
+           f'<div><dt>Net, one contract each</dt><dd>{"+" if fnet >= 0 else "−"}{abs(fnet):,}¢</dd></div></dl>')
     picks = ''.join(pick_html(p, i + 1) for i, p in enumerate(fp))
     return f'''
     <section class="bx-hero" aria-labelledby="bx-hero-h">
@@ -185,6 +198,7 @@ def home_html():
         <h2 class="bx-h2" id="bx-hits-h">Recent<br>hits<span class="bx-sq" aria-hidden="true"></span></h2>
         <p class="bx-p">A look at a few of our winning selections.</p>
         <p class="bx-fine">Selected games, not the complete record. Every final line we post, wins and losses, is on Results.</p>
+        {rec}
         <button type="button" class="bx-btn bx-btn-g bx-btn-block" data-go="results">View full results <span class="bx-arr">↗</span></button>
       </div>
       {hits}

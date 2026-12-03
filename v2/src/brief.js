@@ -189,23 +189,31 @@
     const s1 = el('section', 'v2-edge-sec');
     s1.append(v2Head(1, 'Final lines', 'This week’s final lines.', 'Game by game, in kickoff order. A game marked Early draft hasn’t had its research pass yet.'));
     const row = el('div', 'wx-reads v2-edge-reads');
-    let cur = null, blk = null, cards = null;
-    const close = () => { if (blk) { const n = Math.min(5, cards.children.length); blk.dataset.n = String(n); } };
+    // one grid: each game opens with a tile (teams, kickoff, venue, the game line), then its final lines; the rows always fill
+    let cur = null, hd = null, n = 0;
+    const close = () => { if (hd) hd.querySelector('.bx-edge-n').textContent = `${n} final line${n === 1 ? '' : 's'}`; };
     fin.forEach(([c, p]) => {
       if (c.game !== cur) {
-        close(); cur = c.game;
-        blk = el('div', 'bx-edge-game'); cards = el('div', 'bx-edge-cards');
-        const [a, h] = wzSides(c.game), hd = el('div', 'bx-edge-g');
-        const nm = el('b'); nm.append(el('span', null, a), ' @ ', el('span', null, h));
-        [a, h].forEach((t, i) => { if (WZ_TEAMS[t]) nm.children[i].style.color = bxInk(WZ_TEAMS[t]); });
-        hd.append(nm, el('span', null, v2Kick(c)));
-        if (c.draft_note) hd.append(el('span', 'bx-draft-tag', 'Early draft'));
-        if (c.status === 'Final' && c.score) hd.append(el('span', null, 'Final · ' + c.score));
-        blk.append(hd, cards); row.append(blk);
+        close(); cur = c.game; n = 0;
+        const [a, h] = wzSides(c.game); hd = el('div', 'bx-edge-g');
+        const tags = el('div', 'bx-edge-tags'); tags.append(el('span', 'bx-edge-k', v2Kick(c)));
+        if (c.draft_note) tags.append(el('span', 'bx-draft-tag', 'Early draft'));
+        const nm = el('b', 'bx-edge-t'), sa = el('span', null, a), sh = el('span', null, h);
+        nm.append(sa, el('i', null, '@'), sh);
+        if (WZ_TEAMS[a]) sa.style.color = bxInk(WZ_TEAMS[a]); if (WZ_TEAMS[h]) sh.style.color = bxInk(WZ_TEAMS[h]);
+        hd.append(tags, nm);
+        const m = String(c.market || '').match(/([A-Z]{2,3}) [−-](\d+(?:\.\d)?) \(Kalshi: [A-Z]{2,3} (\d+)%\), total (\d+(?:\.\d)?)/);
+        const info = el('dl', 'bx-edge-i');
+        const add = (k, v) => { const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); info.append(d); };
+        if (c.venue) add('Venue', c.venue);
+        if (m) { add('Spread', `${m[1]} −${m[2]}`); add('Total', m[4]); add('To win (Kalshi)', `${m[1]} ${m[3]}%`); }
+        if (c.status === 'Final' && c.score) add('Final', c.score);
+        hd.append(info, el('span', 'bx-edge-n', ''));
+        row.append(hd);
       }
       const card = v2ReadCard(c, p, c.plays.indexOf(p));
       const k = card.querySelector('.wx-read-top > span'); if (k) k.textContent = v2Kick(c);
-      cards.append(card);
+      row.append(card); n++;
     });
     close();
     if (!fin.length) row.append(el('p', 'wx-empty', 'No final lines yet. Leans are below.'));
