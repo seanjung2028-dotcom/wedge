@@ -35,6 +35,8 @@ def assets():
         m[v] = (R + 'assets/' + f, 'assets/img/' + f)
     for v, f in (('574a1535b4f45851e0d51298efe3d357', 'wordmark_ink.png'), ('ee61fb3a382bb851df8754438f5fc0d6', 'wordmark_light.png')):
         m[v] = (W + 'brand/' + f, 'assets/img/' + f)
+        # Thu Dec 3: the wordmark as a vector (traced from the PNG), sharp at any size and on any screen
+        if os.path.exists(W + 'brand/' + f[:-4] + '.svg'): m[v] = (W + 'brand/' + f[:-4] + '.svg', 'assets/img/' + f[:-4] + '.svg')
     FF = {'archivo': 'archivo-latin-wght-normal', 'geist400': 'geist-sans-latin-400-normal', 'geist500': 'geist-sans-latin-500-normal', 'geist600': 'geist-sans-latin-600-normal',
           'geist700': 'geist-sans-latin-700-normal', 'mono400': 'geist-mono-latin-400-normal', 'mono500': 'geist-mono-latin-500-normal', 'archivowide': 'archivo-latin-wdth-normal'}
     for k, v in (json.load(open(W + 'brand/font_blobs.json')) if os.path.exists(W + 'brand/font_blobs.json') else {}).items():
@@ -46,8 +48,11 @@ def assets():
     m['b7e1c0a4d5f611ee9a3c0242ac120002'] = (W + 'brand/fonts/ibm-plex-mono-latin-400-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-400-normal.woff2')
     m['b7e1c0a4d5f611ee9a3c0242ac120003'] = (W + 'brand/fonts/ibm-plex-mono-latin-500-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-500-normal.woff2')
     m['b7e1c0a4d5f611ee9a3c0242ac120010'] = (W + 'brand/hero.jpg', 'assets/img/hero.jpg')
-    for k, v in json.load(open(W + 'helm/helm_blobs.json')).items():
-        m[v] = (W + 'helm/out/' + k + '.webp', 'assets/helmets/' + k + '.webp')
+    if not os.path.exists(W + 'helm/out_hi') and os.path.exists(W + 'helm/out'):
+        subprocess.run([sys.executable, W + 'helm/hires.py'], check=False)
+    for k, v in json.load(open(W + 'helm/helm_blobs.json')).items():   # 720 px helmets for sharp screens (helm/hires.py), else the 320 px ones
+        hi = W + 'helm/out_hi/' + k + '.webp'
+        m[v] = (hi if os.path.exists(hi) else W + 'helm/out/' + k + '.webp', 'assets/helmets/' + k + '.webp')
     for k, v in json.load(open(W + 'photos/blob_map.json')).items():
         m[v] = (W + 'photos/web/' + k + '.jpg', 'assets/players/' + k + '.jpg')
     # sources missing from the workspace (brand/, helm/out, photos/web) fall back to the last published copy
