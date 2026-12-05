@@ -228,7 +228,12 @@
   function bxRowFor(c, p) {
     const L = dash.data('lines_all'); if (!L || L.status !== 'ok') return null;
     const nm = (p.player || '').toLowerCase(), m = String(p.line).match(/(\d+)/), k = m ? +m[1] : null;
-    const rows = L.data.filter((r) => r.game === c.game && String(r.contract).toLowerCase().startsWith(nm));
+    // the card's own market (a rushing pick must not open the receiving line at the same number)
+    const ln = String(p.line).toLowerCase();
+    const mk = /rush \+ rec|rushing \+ receiving/.test(ln) ? 'Rushing + Receiving Yards' : /rushing yards/.test(ln) ? 'Rushing Yards' : /receiving yards/.test(ln) ? 'Receiving Yards'
+      : /receptions/.test(ln) ? 'Receptions' : /passing yards/.test(ln) ? 'Passing Yards' : /passing touchdowns|passing tds/.test(ln) ? 'Passing Touchdowns' : null;
+    const all = L.data.filter((r) => r.game === c.game && String(r.contract).toLowerCase().startsWith(nm));
+    const rows = mk && all.some((r) => r.market === mk) ? all.filter((r) => r.market === mk) : all;
     return rows.find((r) => k != null && new RegExp('\\b' + (k - .5) + '\\b').test(r.contract)) || rows[0] || null;
   }
   function bxThBox(c, p, i) {
