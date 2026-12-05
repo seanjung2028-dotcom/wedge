@@ -23,6 +23,7 @@ INK = {'ARI': '#97233F', 'ATL': '#A71930', 'BAL': '#241773', 'BUF': '#00338D', '
        'LV': '#000000', 'LAC': '#0080C6', 'LAR': '#003594', 'MIA': '#008E97', 'MIN': '#4F2683', 'NE': '#002244', 'NO': '#101820', 'NYG': '#0B2265',
        'NYJ': '#125740', 'PHI': '#004C54', 'PIT': '#101820', 'SF': '#AA0000', 'SEA': '#002244', 'TB': '#D50A0A', 'TEN': '#4B92DB', 'WSH': '#5A1414'}
 CHECK = '<svg class="bx-ck" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 4.5" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"/></svg>'
+MISS = '<svg class="bx-ck" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" fill="none" stroke="#B3261E" stroke-width="2" stroke-linecap="square"/></svg>'
 FX = {'LA': 'LAR', 'WAS': 'WSH', 'JAC': 'JAX'}
 fx = lambda t: FX.get(t, t)
 
@@ -49,38 +50,45 @@ def games_dates():
 
 # ---------------- Recent Hits: three receipts from the latest settled week, games where every final hit ----------------
 def receipts(n=3):
-    R = pd.read_csv(W + 'rh/final_record.csv'); R = R[R.source.astype(str).str.contains('card', case=False)]
+    """Recent hits (owner, Sat Dec 5): the game cards with the highest hit rate, then the most net profit, from the latest week
+    with at least n settled cards that won money. Each card needs 2+ settled final lines and a positive net; a week that has only
+    begun (Thursday alone) falls back to the week before, and the next week takes over once n of its games qualify."""
+    R = pd.read_csv(W + 'rh/final_record.csv'); R = R[R.source.astype(str).str.contains('card', case=False) & R.outcome.isin(['Won', 'Lost'])]
     D = games_dates()
-    # Sat Dec 5: the latest week with clean sweeps (a week that has only begun, like Thursday alone, falls back to the one before)
+    best = None
     for wk in sorted(R.week.dropna().astype(int).unique(), reverse=True):
         w = R[R.week == wk]
-        g = w.groupby('game').agg(n=('line', 'size'), won=('outcome', lambda x: (x == 'Won').sum())).reset_index()
-        g = g[(g.n == g.won) & (g.n >= 3)].sort_values(['n', 'game'], ascending=[False, True])
-        pick = g.game.tolist()[:n]
-        if len(pick) >= min(n, 2): break
+        g = w.groupby('game').agg(n=('line', 'size'), won=('outcome', lambda x: int((x == 'Won').sum())), net=('profit_c', 'sum')).reset_index()
+        g['hit'] = g.won / g.n
+        g = g[(g.n >= 2) & (g.net > 0)].sort_values(['hit', 'net', 'n', 'game'], ascending=[False, False, False, True])
+        if best is None or len(g) > len(best[1]): best = (wk, g)
+        if len(g) >= n: best = (wk, g); break
+    if best is None: return []
+    wk, g = best; w = R[R.week == wk]
     out = []
-    for game in pick:
+    for game in g.game.tolist()[:n]:
         rows = w[w.game == game]
         day, sa, sh = D.get((wk, game), ('', None, None))
         a, h = game.split(' @ ')
         lines = []
-        for r in rows.itertuples(index=False):
+        for r in rows.sort_values('outcome', ascending=False).itertuples(index=False):   # wins first
             pl, prop = split_line(r.line)
             val = re.sub(r'^W\d+: ', '', str(r.result))
-            lines.append((pl, prop, val))
-        out.append({'game': game, 'a': a, 'h': h, 'day': day, 'score': f'{a} {int(sa)}, {h} {int(sh)}' if sa == sa and sa is not None else '', 'lines': lines, 'week': wk})
+            lines.append((pl, prop, val, r.outcome == 'Won'))
+        out.append({'game': game, 'a': a, 'h': h, 'day': day, 'score': f'{a} {int(sa)}, {h} {int(sh)}' if sa == sa and sa is not None else '', 'lines': lines, 'week': wk,
+                    'won': int((rows.outcome == 'Won').sum()), 'net': int(rows.profit_c.sum())})
     return out
 
 
 def receipt_html(r):
     d = pd.Timestamp(r['day']); date = d.strftime('%a · %b %-d, %Y').upper() if r['day'] else ''
-    lis = ''.join(f'<li>{CHECK}<div><b>{E(pl)}</b><span>{E(prop)}</span></div><em>{E(v)}</em></li>' for pl, prop, v in r['lines'])
-    k = len(r['lines'])
-    return (f'<article class="bx-col bx-rc" aria-label="{E(r["game"])}, Week {r["week"]}: {k} of {k} final lines hit">'
+    lis = ''.join(f'<li{"" if ok else " class=bx-rc-miss"}>{CHECK if ok else MISS}<div><b>{E(pl)}</b><span>{E(prop)}</span></div><em>{E(v)}</em></li>' for pl, prop, v, ok in r['lines'])
+    k, won, net = len(r['lines']), r['won'], r['net']
+    return (f'<article class="bx-col bx-rc" aria-label="{E(r["game"])}, Week {r["week"]}: {won} of {k} final lines hit, {net:+d}¢ net">'
             f'<header class="bx-rc-h"><img src="/_blob/{LOGO_I}" alt="Wedge" width="70" height="25"><span>{E(date)}</span></header>'
             f'<div class="bx-rc-game">{team_html(r["a"])}<i>@</i>{team_html(r["h"])}</div>'
             f'<div class="bx-rc-sub">Final · {E(r["score"])}</div>'
-            f'<ol>{lis}</ol><footer class="bx-rc-sum"><b>{k} / {k}</b><span>Hit</span></footer></article>')
+            f'<ol>{lis}</ol><footer class="bx-rc-sum"><b>{won} / {k}</b><span>Hit · {"+" if net >= 0 else "−"}{abs(net)}¢ net</span></footer></article>')
 
 
 # ---------------- two free final lines from this week's card (researched games first, upcoming first) ----------------
@@ -197,7 +205,7 @@ def home_html():
     </section>
     <section class="bx-hits bx-g4" id="bx-hits" aria-labelledby="bx-hits-h">
       <div class="bx-col bx-intro">
-        <p class="bx-meta">Week {rwk}</p>
+        <p class="bx-meta">Week {rwk} · Best cards by hit rate, then net</p>
         <h2 class="bx-h2" id="bx-hits-h">Recent<br>hits<span class="bx-sq" aria-hidden="true"></span></h2>
         <p class="bx-p">A look at a few of our winning selections.</p>
         <p class="bx-fine">Selected games, not the complete record. Every final line we post, wins and losses, is on Results.</p>

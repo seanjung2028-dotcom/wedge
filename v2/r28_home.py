@@ -33,6 +33,8 @@ CSS = f'''
   .bx .bx-hero-slide {{ object-position: 80% 45%; }}
   .bx .bx-hero-media::before {{ background: linear-gradient(0deg, #0A0A0A 0%, rgba(10, 10, 10, .72) 22%, rgba(10, 10, 10, .12) 48%, rgba(10, 10, 10, 0) 70%, rgba(10, 10, 10, .45) 100%); }}
 }}
+/* Recent hits: a line that missed, shown plainly */
+.bx .bx-rc li.bx-rc-miss b, .bx .bx-rc li.bx-rc-miss span, .bx .bx-rc li.bx-rc-miss em {{ color: #6B6B6B; }}
 @media (prefers-reduced-motion: reduce) {{
   .bx .bx-hero-slide {{ animation: none; opacity: 0; transform: none; }}
   .bx .bx-hero-slide:first-child {{ opacity: 1; }}
