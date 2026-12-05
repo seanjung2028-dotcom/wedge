@@ -17,7 +17,7 @@ async function verify(env, raw, header) {
 function billingOf(env, s) {
   let map = {};
   try { map = JSON.parse(env.STRIPE_TIERS || '{}'); } catch (e) { /* ignore */ }
-  for (const id of [s.payment_link, s.metadata && s.metadata.price, s.metadata && s.metadata.plan].filter(Boolean)) {
+  for (const id of [s.payment_link, s.metadata && s.metadata.price, s.metadata && s.metadata.plan, s.client_reference_id].filter(Boolean)) {
     const v = map[id] || (BILLING.includes(id) ? id : null);
     if (v) return v;
   }
@@ -48,16 +48,27 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, email, plan: m.member.plan });
   }
 
-  if (ev.type === 'customer.subscription.updated' || ev.type === 'customer.subscription.deleted') {
+  if (ev.type === 'customer.subscription.created' || ev.type === 'customer.subscription.updated' || ev.type === 'customer.subscription.deleted') {
     const email = o.customer ? await env.WEDGE.get('c:' + o.customer) : null;
-    if (!email) return json({ ok: true, note: 'unknown customer' });
+    if (!email) return json({ ok: true, note: 'unknown customer' });   // checkout.session.completed links the customer first
     const m = (await getMember(env, email)) || { email };
     const status = ev.type === 'customer.subscription.deleted' ? 'canceled' : o.status;
-    if (m.member && m.member.plan !== 'lifetime' && (!m.member.sub || m.member.sub === o.id)) m.member = { ...m.member, status, sub: o.id };
+    const plan = (o.metadata && BILLING.includes(o.metadata.plan) && o.metadata.plan !== 'lifetime') ? o.metadata.plan : null;
+    if (m.member && m.member.plan !== 'lifetime' && (!m.member.sub || m.member.sub === o.id)) m.member = { ...m.member, status, sub: o.id, ...(plan ? { plan } : {}) };
     else if (m.research && m.research.sub === o.id) m.research = { ...m.research, status };   // a subscription from before Dec 2
-    else if (!m.member) m.member = { status, plan: 'subscription', sub: o.id, cust: o.customer || null };
+    else if (!m.member) m.member = { status, plan: plan || 'subscription', sub: o.id, cust: o.customer || null };
     await putMember(env, email, m);
     return json({ ok: true, email, status });
+  }
+
+  // a lifetime payment refunded in full takes the membership back off (subscriptions end through their own events)
+  if (ev.type === 'charge.refunded') {
+    if (!o.refunded) return json({ ok: true, note: 'partial refund' });
+    const email = (o.customer && await env.WEDGE.get('c:' + o.customer)) || normEmail(o.billing_details && o.billing_details.email);
+    if (!email) return json({ ok: true, note: 'unknown customer' });
+    const m = await getMember(env, email);
+    if (m && m.member && m.member.plan === 'lifetime') { m.member = { ...m.member, status: 'refunded' }; await putMember(env, email, m); return json({ ok: true, email, status: 'refunded' }); }
+    return json({ ok: true, note: 'not a lifetime payment' });
   }
 
   return json({ ok: true, ignored: ev.type });

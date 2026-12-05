@@ -66,6 +66,11 @@
     const y = e.state && e.state.y;
     requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y || 0)));
   });
+  // back from a cancelled checkout (#membership): the home page, at the membership grid
+  if (location.hash === '#membership') window.addEventListener('load', () => setTimeout(() => {
+    history.replaceState({ page: 'lobby' }, '', location.pathname + location.search);
+    const m = document.getElementById('bx-member'); if (m) m.scrollIntoView({ block: 'start' });
+  }, 200));
   // the research file is a step of its own: opening it adds one, closing it (×, Esc or outside) takes it back off
   { const dlg = document.getElementById('sit-dlg');
     if (dlg) {
