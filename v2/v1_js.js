@@ -556,10 +556,7 @@
     const sub = $('#sit-sub'); sub.replaceChildren();
     const gs = el('span', null, ctx.game); totalStar(gs, r); sub.append(gs);
     if (r.kickoff) sub.append(el('span', null, r.kickoff));
-    if (price != null) {
-      const book = r.source && r.source !== 'Robinhood';
-      sub.append(el('span', null, `${price}¢ ${book ? (/Robinhood-style/.test(r.source_detail || '') ? 'Robinhood-style, from the books' : 'sportsbook average') : `Robinhood ask${num(r.yes_bid) != null ? ` · bid ${r.yes_bid}¢` : ''}`}`));
-    }
+    // Sat Dec 5 (owner): no price on the file's subline
     if (r.flags) sub.append(el('span', null, r.flags));
 
     // ---------- Overview ----------
