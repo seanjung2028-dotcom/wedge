@@ -34,6 +34,66 @@
   const v2Inj = lazyMap('inj', (r) => r.key);
   const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); return e; };
   // graded results (after the game) and the matchup lens (Mon Nov 9)
+  // ---- the Overview's bell curve (Sat Dec 5): a normal curve centred on our base case. Its spread is his game-to-game spread
+  // this season (the sample standard deviation of the stat over his 2026 games, when he has four or more), never narrower than
+  // the gap between our bear and bull allows; the bear, base and bull sit on the curve as points, and the line is marked.
+  function v2Bell(st, S3, line, unit, P) {
+    const f = (v) => fmtStat(st, v), mu = S3[1][1];
+    const pts = S3.filter((x) => x[1] != null);
+    let sd = null, n = 0;
+    if (sit.det && sit.det.log && sit.det.base) {
+      const idx = sit.det.base.filter((i) => sit.det.log[i][0] === 26), cols = statOf(sit.det, st);
+      const xs = idx.map((i) => cols.reduce((a, c) => a + (sit.det.log[i][c] || 0), 0)); n = xs.length;
+      if (n >= 4) { const m = xs.reduce((a, b) => a + b, 0) / n; sd = Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (n - 1)); }
+    }
+    const vals = pts.map((x) => x[1]), span = Math.max(...vals) - Math.min(...vals);
+    sd = Math.max(sd || 0, span / 1.6, Math.abs(mu) * 0.15, st === 'td' ? 0.25 : /rec$|^rec/.test(st) && !/yd/.test(st) ? 0.8 : 3);
+    const lim = vals.concat(line != null ? [line] : []);
+    const x0 = Math.max(0, Math.min(mu - 3 * sd, ...lim) - 0.1 * sd), x1 = Math.max(mu + 3 * sd, ...lim) + 0.1 * sd;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'v2-bell'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Bell curve of projected ${SIT_WORD[st] || unit}: centred on our base case ${f(mu)}, bear ${f(S3[0][1])}, bull ${f(S3[2][1])}${line != null ? `, line ${line}` : ''}.`);
+    // drawn at the card's real width, so the type stays the site's size on a phone and on a wide screen
+    const paint = (Wd) => {
+      const sm = Wd < 520, Ht = sm ? 236 : 268, pl = 10, pr = 10, top = sm ? 78 : 84, bot = Ht - 36;
+      const X = (v) => pl + (Wd - pl - pr) * (v - x0) / (x1 - x0), pdf = (v) => Math.exp(-0.5 * ((v - mu) / sd) ** 2), Y = (v) => bot - (bot - top) * pdf(v);
+      const curve = (a, b, k) => { let d = ''; for (let j = 0; j <= k; j++) { const v = a + (b - a) * j / k; d += `${j ? 'L' : 'M'}${X(v).toFixed(1)} ${Y(v).toFixed(1)}`; } return d; };
+      const full = curve(x0, x1, 160);
+      let over = '';
+      if (line != null && line < x1) { const a0 = Math.max(line, x0); over = `M${X(a0).toFixed(1)} ${bot}` + curve(a0, x1, 90).replace(/^M/, 'L') + `L${X(x1).toFixed(1)} ${bot}Z`; }
+      const raw = (x1 - x0) / (sm ? 4 : 6), mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= raw) || raw;
+      let ticks = ''; for (let v = Math.ceil(x0 / step) * step; v <= x1 + 1e-9; v += step) ticks += `<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${bot}" y2="${bot + 5}" stroke="#000"/><text class="v2-bell-ax" x="${Math.min(Wd - 14, Math.max(14, X(v))).toFixed(1)}" y="${bot + 21}" text-anchor="middle">${fmtStat(st, v)}</text>`;
+      // labels: each point's name and value above it, nudged up a row when it would touch a neighbour or the line's label
+      const lw = (t) => 7.4 * t.length + 6, boxes = [];
+      const place = (cx, cy, txt) => { const w = lw(txt); let y = cy; for (let k = 0; k < 6 && boxes.some((b) => Math.abs(b.x - cx) < (b.w + w) / 2 + 6 && Math.abs(b.y - y) < 18); k++) y -= 19; boxes.push({ x: cx, y, w }); return y; };
+      let ln = '';
+      if (line != null && line >= x0 && line <= x1) {
+        const lx = X(line), txt = `Line ${line}`, ly = place(lx, 18, txt);
+        ln = `<line x1="${lx.toFixed(1)}" x2="${lx.toFixed(1)}" y1="${ly + 8}" y2="${bot}" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>`
+          + `<text x="${Math.min(Wd - lw(txt) / 2, Math.max(lw(txt) / 2, lx)).toFixed(1)}" y="${ly}" text-anchor="middle" font-weight="700">${txt}</text>`;
+      }
+      const dots = pts.map(([k, v, cls]) => ({ k, v, cls, x: X(v), y: Y(v) })).sort((a, b) => b.y - a.y).map((p) => {
+        const txt = `${k0(p.k)} ${f(p.v)}`, y = place(p.x, p.y - 16, txt), tx = Math.min(Wd - lw(txt) / 2, Math.max(lw(txt) / 2, p.x));
+        return `<g class="v2-bell-pt"><line x1="${p.x.toFixed(1)}" x2="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" y2="${bot}" stroke="var(--wg-${p.cls})" stroke-width="1.5" stroke-dasharray="2 3"/>`
+          + `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="var(--wg-${p.cls})" stroke="#fff" stroke-width="2.5"/>`
+          + `<text x="${tx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle"><tspan font-weight="700">${k0(p.k)}</tspan> ${f(p.v)}</text></g>`;
+      }).join('');
+      svg.setAttribute('viewBox', `0 0 ${Wd} ${Ht}`); svg.setAttribute('width', Wd); svg.setAttribute('height', Ht);
+      svg.innerHTML = `<path d="${full}L${X(x1).toFixed(1)} ${bot}L${X(x0).toFixed(1)} ${bot}Z" fill="#000" fill-opacity=".05"/>`
+        + (over ? `<path d="${over}" fill="var(--wg-green, #009A44)" fill-opacity=".14"/>` : '')
+        + `<line x1="${pl}" x2="${Wd - pr}" y1="${bot}" y2="${bot}" stroke="#000"/>${ticks}`
+        + `<path class="v2-bell-line" d="${full}" fill="none" stroke="#000" stroke-width="2"/>${ln}${dots}`;
+    };
+    const k0 = (k) => k;
+    const card = el('div', 'wg-card v2-bell-card');
+    const holder = el('div', 'v2-bell-box'); holder.append(svg);
+    let lastW = 0;
+    const fit = () => { const w = Math.floor(holder.clientWidth); if (w > 40 && w !== lastW) { lastW = w; paint(w); } };
+    try { new ResizeObserver(fit).observe(holder); } catch (e) { requestAnimationFrame(fit); }
+    card.append(el('div', 'wg-lab', `Projected ${SIT_WORD[st] || unit}`), holder,
+      el('p', 'wg-note', `A bell curve around our base case, as wide as his game-to-game swings${n >= 4 ? ` over ${n} games this season` : ''}. The bear and the bull are our projections if the game goes against his team or its way${line != null ? '; the shaded side is over the line' : ''}. Expected opener ${P.est_line}${P.p_over !== '' ? ` (${pctR(num(P.p_over))} over)` : ''}.`));
+    return card;
+  }
   // net units at one unit staked (Sat Dec 5): a win's profit_c is 100 − price, so it returns profit_c / price units; a loss costs 1
   function v2Units(r) {
     const pc = Number(r.profit_c), u = r.outcome === 'Won' && pc > 0 && pc < 100 ? pc / (100 - pc) : r.outcome === 'Lost' ? -1 : 0;
@@ -279,7 +339,7 @@
     $('#sit-title').textContent = rhLabel(r.contract);
     const sub = $('#sit-sub'); sub.replaceChildren(el('span', null, r.game));
     if (r.kickoff) sub.append(el('span', null, r.kickoff));
-    if (price != null) sub.append(el('span', null, `${price}¢ ${r.source && r.source !== 'Robinhood' ? 'sportsbook average' : `Robinhood ask${num(r.yes_bid) != null ? ` · bid ${r.yes_bid}¢` : ''}`}`));
+    // Sat Dec 5 (owner): no price on the file's subline
     if (r.flags) sub.append(el('span', null, r.flags));
     // ---- The Bull, the Bear, and the Base
     const ov = $('#sit-p-ov'); ov.replaceChildren();
@@ -295,19 +355,11 @@
         if (line != null && st !== 'td') { const d = v - line; c.append(el('span', 'wg-chip ' + (d >= 0 ? 'up' : 'down'), `${d >= 0 ? 'Over' : 'Under'} the ${line} line by ${fmtStat(st, Math.abs(d))}`)); }
         row.append(c);
       }
-      // the three on one axis with the line
-      const vals = S3.map((x) => x[1]).concat(line != null ? [line] : []).filter((x) => x != null);
-      const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.14 || 1, x0 = lo - pad, x1 = hi + pad, pos2 = (v) => (100 * (v - x0) / (x1 - x0)) + '%';
-      const rng = el('div', 'wg-rng v2-rng'); rng.setAttribute('aria-hidden', 'true'); rng.append(el('div', 'wg-rng-track'));
-      if (line != null) { const ln = el('div', 'wg-rng-line'); ln.style.left = pos2(line); rng.append(ln); }
-      S3.forEach(([k, v, cls]) => { const d = el('div', 'wg-rng-dot'); d.style.background = `var(--wg-${cls})`; d.style.left = pos2(line ?? v); rng.append(d); grow(d, 'left', pos2(v)); });
-      const lab = el('div', 'wg-rng-lab'); S3.forEach(([k, v]) => { const s2 = el('span', null, k + ' '); s2.append(el('b', null, f(v))); lab.append(s2); });
-      if (line != null) { const s2 = el('span', null, 'Line '); s2.append(el('b', null, String(line))); lab.append(s2); }
-      const card = el('div', 'wg-card'); card.append(el('div', 'wg-lab', `Projected ${SIT_WORD[st] || unit}`), rng, lab,
-        el('p', 'wg-note', `Our low, middle and high cases this week. Expected opener ${P.est_line}${P.p_over !== '' ? ` (${pctR(num(P.p_over))} over)` : ''}.`));
+      // Sat Dec 5 (owner): the three on a bell curve, with the line marked
+      const card = v2Bell(st, S3, line, unit, P);
       ov.append(sec('The Bull, the Bear, and the Base', 'Our projection', row, card));
     } else if (st) {
-      ov.append(sec('The Bull, the Bear, and the Base', null, el('p', 'wg-note', `No projection for this stat. His games are in Game Script.`)));
+      ov.append(sec('The Bull, the Bear, and the Base', null, el('p', 'wg-note', `No projection for this stat. His games are under Data.`)));
     } else {
       const S = team && G.script ? G.script[team] : (G.script ? G.script[G.home] : null);
       const box = el('div', 'v2-bbb');
@@ -327,8 +379,8 @@
       const S = sitSum(sit.det, st, line, idx);
       if (S.n) {
         const c = el('div', 'wg-card v2-season'); const n = el('span', 'wg-big'); const nv = el('span'); n.append(nv, el('small', 'pct', '%')); countUp(nv, S.p, (x) => String(Math.round(x)));
-        c.append(el('div', 'wg-lab', `Over ${line} this season`), n, meter(S.p, price, S.p != null && price != null && S.p > price ? 'var(--wg-green)' : 'var(--cds-chart-muted)'),
-          el('p', 'wg-note', `${S.h} of ${S.n} games in 2026 · avg ${fmtStat(st, S.avg)} ${unit}${price != null ? ` · ${price}¢` : ''}`));
+        c.append(el('div', 'wg-lab', `Over ${line} this season`), n, meter(S.p, null, S.p != null && S.p >= 50 ? 'var(--wg-green)' : 'var(--cds-chart-muted)'),
+          el('p', 'wg-note', `${S.h} of ${S.n} games in 2026 · avg ${fmtStat(st, S.avg)} ${unit}`));
         ov.append(c);
       }
     }

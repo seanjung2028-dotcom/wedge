@@ -51,7 +51,7 @@ def assets():
     # Sat Dec 5: the hero's four rotating photos (v2/r28_home.py)
     for i in range(1, 5): m[f'b7e1c0a4d5f611ee9a3c0242ac12001{i}'] = (W + f'brand/hero/hero{i}.webp', f'assets/img/hero{i}.webp')
     # Sat Dec 5: the research folder's liquid-metal texture (v2/r27_folder.py; from the owner's Liquid-metal-design reference)
-    m['b7e1c0a4d5f611ee9a3c0242ac120020'] = (W + 'brand/folder/chrome.webp', 'assets/img/folder-chrome.webp')   # an original render in the style of the owner's chrome reference (v2/chrome_gen.py)
+    m['b7e1c0a4d5f611ee9a3c0242ac120021'] = (W + 'brand/folder/brushed.webp', 'assets/img/folder-brushed.webp')   # brushed silver, an original render in the style of the owner's reference (v2/brushed_gen.py)
     if not os.path.exists(W + 'helm/out_hi') and os.path.exists(W + 'helm/out'):
         subprocess.run([sys.executable, W + 'helm/hires.py'], check=False)
     for k, v in json.load(open(W + 'helm/helm_blobs.json')).items():   # 720 px helmets for sharp screens (helm/hires.py), else the 320 px ones

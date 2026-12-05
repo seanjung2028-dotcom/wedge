@@ -189,9 +189,9 @@ rep('''<div class="wg-sd-kicker" id="sit-kicker">Outlook</div>''', '''<div class
 rep('''<button type="button" class="wg-sd-tab" role="tab" id="sit-t-ov" aria-controls="sit-p-ov" aria-selected="true">Overview</button>
           <button type="button" class="wg-sd-tab" role="tab" id="sit-t-mu" aria-controls="sit-p-mu" aria-selected="false" tabindex="-1">Matchup &amp; script</button>
           <button type="button" class="wg-sd-tab" role="tab" id="sit-t-hi" aria-controls="sit-p-hi" aria-selected="false" tabindex="-1">History</button>''',
-    '''<button type="button" class="wg-sd-tab" role="tab" id="sit-t-ov" aria-controls="sit-p-ov" aria-selected="true"><span class="v2-tl">The Bull, the Bear, and the Base</span><span class="v2-ts" aria-hidden="true">Bull · Bear · Base</span></button>
+    '''<button type="button" class="wg-sd-tab" role="tab" id="sit-t-ov" aria-controls="sit-p-ov" aria-selected="true"><span>Overview</span></button>
           <button type="button" class="wg-sd-tab" role="tab" id="sit-t-inj" aria-controls="sit-p-inj" aria-selected="false" tabindex="-1"><span>Injury Report</span></button>
-          <button type="button" class="wg-sd-tab" role="tab" id="sit-t-mu" aria-controls="sit-p-mu sit-p-hi" aria-selected="false" tabindex="-1"><span>Game Script</span></button>''')
+          <button type="button" class="wg-sd-tab" role="tab" id="sit-t-mu" aria-controls="sit-p-mu sit-p-hi" aria-selected="false" tabindex="-1"><span>Data</span></button>''')
 rep('''<div class="wg-sd-panel" id="sit-p-mu" role="tabpanel" aria-labelledby="sit-t-mu" hidden></div>''',
     '''<div class="wg-sd-panel" id="sit-p-inj" role="tabpanel" aria-labelledby="sit-t-inj" hidden></div>
         <div class="wg-sd-panel" id="sit-p-mu" role="tabpanel" aria-labelledby="sit-t-mu" hidden></div>''')
