@@ -17,7 +17,8 @@ CSS = '''
 @@P .v2-fshape .v2-fth { opacity: 0; transition: opacity .16s ease; }
 @@P .v2-fshape[data-hover="0"] .v2-fth0, @@P .v2-fshape[data-hover="1"] .v2-fth1, @@P .v2-fshape[data-hover="2"] .v2-fth2 { opacity: 1; }
 /* the tabs: just their labels; the shapes are in the drawing */
-@@P .wg-sd-tabs { top: calc(-1 * var(--ft)) !important; height: var(--ft) !important; z-index: 3 !important; }
+@@P .wg-sd-tabs { top: calc(-1 * var(--ft)) !important; height: var(--ft) !important; margin: 0 !important; z-index: 3 !important; }
+@@P .wg-sd-tab.v2-short .v2-tl { display: none !important; } @@P .wg-sd-tab.v2-short .v2-ts { display: inline !important; }
 @@P .wg-sd-tab { height: var(--ft) !important; padding: 8px 26px 0 !important; transform: none !important; animation: none !important; background: none !important;
   display: flex !important; align-items: center !important; justify-content: center !important; line-height: 1.1 !important; }
 @@P .wg-sd-tab > span { margin: 0 !important; padding: 0 !important; line-height: 1.1 !important; }
@@ -39,7 +40,7 @@ CSS = '''
 /* what's on the folder */
 @@P .wg-sd-head { padding: 30px clamp(18px, 3.2vw, 36px) 0 !important; }
 @@P .wg-sd-kicker { color: #1E2B3C !important; text-shadow: 0 0 6px rgba(255, 255, 255, .9), 0 0 2px rgba(255, 255, 255, .9) !important; }
-@@P #sit-title { color: #0E1826 !important; text-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 0 12px rgba(255, 255, 255, .85), 0 0 3px rgba(255, 255, 255, .9) !important; }
+@@P #sit-title { color: #0B0E12 !important; text-shadow: 0 1px 0 rgba(255, 255, 255, .95), 0 0 14px rgba(255, 255, 255, .9), 0 0 4px rgba(255, 255, 255, .95) !important; }
 @@P .wg-sd-sub { color: #1B2738 !important; text-shadow: 0 0 6px rgba(255, 255, 255, .95), 0 0 2px rgba(255, 255, 255, .9) !important; }
 /* the close button: a round chrome stud */
 @@P .wg-sd-close { width: 38px !important; height: 38px !important; border-radius: 50% !important; border: 1px solid rgba(20, 24, 28, .32) !important; color: #15181B !important;
@@ -53,7 +54,7 @@ CSS = '''
   --mag-sh: radial-gradient(circle closest-side at 50% 50%, rgba(0, 0, 0, .3) 0, rgba(0, 0, 0, .16) 60%, transparent 100%);
   box-shadow: 0 0 0 1px rgba(20, 24, 28, .08), 0 2px 3px -1px rgba(0, 0, 0, .16), 0 22px 34px -22px rgba(0, 0, 0, .55) !important; }
 @@P .wg-sd-body .wg-card, @@P .wg-sd-body .wg-chart { border-color: rgba(20, 24, 28, .55) !important; }
-@media (max-width: 1500px) { @@P .v2-tl { display: none !important; } @@P .v2-ts { display: inline !important; } }
+@media (max-width: 640px) { @@P .v2-tl { display: none !important; } @@P .v2-ts { display: inline !important; } }
 @media (max-width: 640px) {
   @@P { --ft: 40px; }
   @@P .wg-sd-tab > span, @@P .wg-sd-tab[aria-selected="true"] > span { font-size: 9.5px !important; letter-spacing: .05em !important; white-space: nowrap !important; }
@@ -103,28 +104,30 @@ JS = r'''
     const tabPath = (x) => `M${f(x.a)} 4 L${f(flushL(x) ? x.a : x.a + sx)} ${f(y0)} L${f(flushR(x) ? x.b : x.b - sx)} ${f(y0)} L${f(x.b)} 4 Z`;
     const off = xs.filter((x) => !x.on);
     const hd = Math.min(.5, (T + 190) / (H + T)).toFixed(3);
-    const img = (clip, extra) => `<image href="${V2F_TEX}" x="0" y="${-T}" width="${W}" height="${H + T}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"${extra || ''}/>`;
+    const img = (clip, extra) => `<image href="${V2F_TEX}" x="0" y="${-T}" width="${W}" height="${H + T}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${clip})"${extra || ''}/>`;
     const svg = V2F.svg;
     svg.setAttribute('width', W); svg.setAttribute('height', H + T); svg.setAttribute('viewBox', `0 ${-T} ${W} ${H + T}`);
     svg.innerHTML = `<defs>
       <linearGradient id="v2f-w" gradientUnits="userSpaceOnUse" x1="0" y1="${-T}" x2="0" y2="${H}">
-        <stop offset="0" stop-color="#fff" stop-opacity=".46"/><stop offset="${hd}" stop-color="#fff" stop-opacity=".34"/><stop offset="${Math.min(.8, +hd + .14).toFixed(3)}" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+        <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="${hd}" stop-color="#fff" stop-opacity=".08"/><stop offset="${Math.min(.8, +hd + .1).toFixed(3)}" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <linearGradient id="v2f-e" gradientUnits="userSpaceOnUse" x1="0" y1="${-T}" x2="${W}" y2="${H}">
-        <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#DCE6F0" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+        <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#E4E6E9" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
       <clipPath id="v2f-c"><path d="${body}"/></clipPath>
       <clipPath id="v2f-ct">${off.map((x) => `<path d="${tabPath(x)}"/>`).join('')}</clipPath>
     </defs>
-    <rect x="0" y="${-T}" width="${W}" height="${T + 8}" fill="#9FB0C4" clip-path="url(#v2f-ct)"/>
+    <rect x="0" y="${-T}" width="${W}" height="${T + 8}" fill="#7C838B" clip-path="url(#v2f-ct)"/>
     ${off.length ? img('v2f-ct', ' opacity=".9"') : ''}
-    ${off.map((x) => `<path d="${tabPath(x)}" fill="#14223A" fill-opacity=".3"/>`).join('')}
+    ${off.map((x) => `<path d="${tabPath(x)}" fill="#0B0E12" fill-opacity=".34"/>`).join('')}
     ${off.map((x) => `<path class="v2-fth v2-fth${x.i}" d="${tabPath(x)}" fill="#fff" fill-opacity=".3"/>`).join('')}
     ${off.map((x) => `<path d="${tabPath(x)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" clip-path="url(#v2f-ct)"/>`).join('')}
-    ${off.map((x) => `<path d="${tabPath(x)}" fill="none" stroke="#132036" stroke-opacity=".6" stroke-width="1"/>`).join('')}
-    <rect x="0" y="${-T}" width="${W}" height="${H + T}" fill="#C9D3DE" clip-path="url(#v2f-c)"/>
+    ${off.map((x) => `<path d="${tabPath(x)}" fill="none" stroke="#0B0E12" stroke-opacity=".65" stroke-width="1"/>`).join('')}
+    <rect x="0" y="${-T}" width="${W}" height="${H + T}" fill="#A3A8AE" clip-path="url(#v2f-c)"/>
     ${img('v2f-c')}
     <rect x="0" y="${-T}" width="${W}" height="${H + T}" fill="url(#v2f-w)" clip-path="url(#v2f-c)"/>
     <path d="${body}" fill="none" stroke="url(#v2f-e)" stroke-width="3" clip-path="url(#v2f-c)"/>
-    <path d="${body}" fill="none" stroke="#0F1B2E" stroke-opacity=".62" stroke-width="1.2"/>`;
+    <path d="${body}" fill="none" stroke="#0B0E12" stroke-opacity=".7" stroke-width="1.2"/>`;
+    // a label that doesn't fit its tab switches to the short one
+    tabs.forEach((t) => { const l = t.querySelector('.v2-tl'); if (!l) return; t.classList.remove('v2-short'); if (l.scrollWidth > l.clientWidth + 1 || t.scrollWidth > t.clientWidth + 1) t.classList.add('v2-short'); });
   }
 '''
 
