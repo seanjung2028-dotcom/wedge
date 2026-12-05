@@ -42,7 +42,40 @@
   // the strip of each sport's pages under the page title
   const subBtns = [...document.querySelectorAll('.v2-subnav [data-page]')];
   subBtns.forEach((b) => b.addEventListener('click', () => { showPage(b.dataset.page); v2Top(); }));
+  // Sat Dec 5: every page has its own address (#results, #final, ...), so Back steps through the pages visited on the site
+  // instead of leaving it, Refresh reopens the same page, and Back closes an open research file first.
+  const V2H = { popping: false, page: 'lobby' };
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* older browsers */ }
+  const v2Url = (id) => {
+    const prev = V2H.page; V2H.page = id;
+    if (V2H.popping) return;
+    const want = id === 'lobby' ? '' : '#' + id, cur = location.hash === '#' ? '' : location.hash;
+    if (cur === want) { history.replaceState(Object.assign({}, history.state, { page: id }), ''); return; }
+    const url = location.pathname + location.search + want;
+    if (/^#(signin\/|welcome$)/.test(cur)) { history.replaceState({ page: id }, '', url); return; }
+    try { history.replaceState(Object.assign({}, history.state, { page: prev, y: V2H.y }), ''); } catch (e) { /* keep going */ }
+    history.pushState({ page: id }, '', url);
+  };
+  window.addEventListener('popstate', (e) => {
+    const dlg = document.getElementById('sit-dlg');
+    if (dlg && dlg.open) { V2H.closing = true; try { dlg.close(); } finally { V2H.closing = false; } if (V2H.page === ((e.state && e.state.page) || location.hash.slice(1) || 'lobby')) return; }
+    let id = (e.state && e.state.page) || location.hash.slice(1) || 'lobby';
+    if (!PAGES.includes(id) && !V2_ALIAS[id]) id = 'lobby';
+    if (id === V2H.page) return;   // same page (a research file closed): leave the scroll where it is
+    V2H.popping = true; try { showPage(id); } finally { V2H.popping = false; }
+    const y = e.state && e.state.y;
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y || 0)));
+  });
+  // the research file is a step of its own: opening it adds one, closing it (×, Esc or outside) takes it back off
+  { const dlg = document.getElementById('sit-dlg');
+    if (dlg) {
+      new MutationObserver(() => {
+        if (dlg.open && !(history.state && history.state.file)) history.pushState(Object.assign({}, history.state, { file: 1 }), '');
+      }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+      dlg.addEventListener('close', () => { if (!V2H.closing && history.state && history.state.file) history.back(); });
+    } }
   const showPage = (id0) => {
+    V2H.y = window.scrollY;   // where the reader was on the page being left, for Back
     let id = id0;
     if (!PAGES.includes(id) && V2_ALIAS[id]) id = V2_ALIAS[id];
     if (!PAGES.includes(id)) return;
@@ -63,6 +96,7 @@
     requestAnimationFrame(() => { v2DrawIfDirty(id); v2PrefetchFor(id); });  // after the script has finished loading
     { const mt = $('#method'); if (mt) mt.hidden = true; }  // the method write-up is retired from every page
     dash.setLink(id);
+    v2Url(id);
     if (id === 'charts') requestAnimationFrame(() => drawCharts());
     if (id === 'final') requestAnimationFrame(() => fcRender());
     if (id === 'thesis') requestAnimationFrame(() => v2Thesis());
