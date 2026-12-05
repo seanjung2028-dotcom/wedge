@@ -40,7 +40,7 @@ CSS = '''
 @@P #sit-title { color: #0B0E12 !important; text-shadow: 0 1px 0 rgba(255, 255, 255, .95), 0 0 14px rgba(255, 255, 255, .9), 0 0 4px rgba(255, 255, 255, .95) !important; }
 @@P .wg-sd-sub { color: #1B2738 !important; text-shadow: 0 0 6px rgba(255, 255, 255, .95), 0 0 2px rgba(255, 255, 255, .9) !important; }
 /* the close button: a round chrome stud */
-@@P .wg-sd-close { width: 38px !important; height: 38px !important; border-radius: 50% !important; border: 1px solid rgba(20, 24, 28, .32) !important; color: #15181B !important;
+@@P .wg-sd-close { width: 38px !important; height: 38px !important; border-radius: 50% !important; border: 0 !important; color: #15181B !important;
   background: radial-gradient(circle at 35% 28%, #FFFFFF 0, #EEF3F8 26%, #B9C7D6 62%, #7E93AB 100%) !important;
   box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0, 0, 0, .16), 0 3px 8px -2px rgba(0, 0, 0, .42) !important; transition: transform .2s ease; }
 @@P .wg-sd-close:hover { background: radial-gradient(circle at 35% 28%, #FFFFFF 0, #F4F5F6 30%, #CDD2D7 66%, #A3AAB1 100%) !important; transform: rotate(90deg); }
@@ -49,7 +49,7 @@ CSS = '''
   --mag: radial-gradient(circle closest-side at 50% 50%, #F7F8F9 0, #DADEE2 38%, #A9B0B6 70%, #767D84 90%, #5C6269 97%, transparent 100%);
   --mag-hi: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, .5) 2.5px, rgba(255, 255, 255, 0) 5px);
   --mag-sh: radial-gradient(circle closest-side at 50% 50%, rgba(0, 0, 0, .3) 0, rgba(0, 0, 0, .16) 60%, transparent 100%);
-  box-shadow: 0 0 0 1px rgba(20, 24, 28, .08), 0 2px 3px -1px rgba(0, 0, 0, .16), 0 22px 34px -22px rgba(0, 0, 0, .55) !important; }
+  border: 0 !important; box-shadow: 0 2px 3px -1px rgba(0, 0, 0, .16), 0 22px 34px -22px rgba(0, 0, 0, .55) !important; }
 @@P .wg-sd-body .wg-card, @@P .wg-sd-body .wg-chart { border-color: rgba(20, 24, 28, .55) !important; }
 @media (max-width: 640px) { @@P .v2-tl { display: none !important; } @@P .v2-ts { display: inline !important; } }
 @media (max-width: 640px) {
@@ -116,11 +116,10 @@ JS = r'''
     ${off.length ? img('v2f-ct', ' opacity=".9"') : ''}
     ${off.map((x) => `<path d="${tabPath(x)}" fill="#0B0E12" fill-opacity=".14"/>`).join('')}
     ${off.map((x) => `<path class="v2-fth v2-fth${x.i}" d="${tabPath(x)}" fill="#fff" fill-opacity=".3"/>`).join('')}
-    ${off.map((x) => `<path d="${tabPath(x)}" fill="none" stroke="#0B0E12" stroke-opacity=".65" stroke-width="1"/>`).join('')}
     <rect x="0" y="${-T}" width="${W}" height="${H + T}" fill="#A3A8AE" clip-path="url(#v2f-c)"/>
     ${img('v2f-c')}
     <rect x="0" y="${-T}" width="${W}" height="${H + T}" fill="url(#v2f-w)" clip-path="url(#v2f-c)"/>
-    <path d="${body}" fill="none" stroke="#0B0E12" stroke-opacity=".7" stroke-width="1.2"/>`;
+`;
     // a label that doesn't fit its tab switches to the short one
     tabs.forEach((t) => { const l = t.querySelector('.v2-tl'); if (!l) return; t.classList.remove('v2-short'); if (l.scrollWidth > l.clientWidth + 1 || t.scrollWidth > t.clientWidth + 1) t.classList.add('v2-short'); });
   }
