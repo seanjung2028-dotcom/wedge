@@ -26,12 +26,9 @@ CSS = '''
 /* the labels: welded metal. A raised steel bead, bright on top and shaded below, with the bronze and blue of heat tint at its
    foot, fine ripples across it, a dark seam around the letters and a lit edge above. */
 @@P .wg-sd-tab > span { font: 800 13px/1.1 var(--bx-sans, "Helvetica Neue", Helvetica, Arial, sans-serif) !important; letter-spacing: .13em !important; text-transform: uppercase !important;
-  color: transparent !important; -webkit-text-fill-color: transparent !important;
-  background: repeating-linear-gradient(98deg, rgba(255, 255, 255, 0) 0 1.6px, rgba(14, 22, 34, .16) 1.6px 2.4px),
-    linear-gradient(180deg, #FFFFFF 0%, #E6ECF2 24%, #9AA6B4 46%, #F4F7FA 54%, #C9D1DA 66%, #B39470 82%, #6F8FB2 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-stroke: .55px rgba(16, 24, 38, .78);
-  filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, .9)) drop-shadow(0 1px 0 rgba(12, 20, 32, .55)) drop-shadow(0 2px 2px rgba(10, 18, 30, .3)); }
+  color: #000 !important; -webkit-text-fill-color: #000 !important; background: none !important; -webkit-text-stroke: 0 !important;
+  /* black type, kept legible where the chrome runs dark by a soft light halo */
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, .9)) drop-shadow(0 0 6px rgba(255, 255, 255, .55)); }
 @@P .wg-sd-tab:not([aria-selected="true"]) > span { opacity: .82; }
 @@P .wg-sd-tab:hover > span { opacity: 1; }
 @@P .wg-sd-tab[aria-selected="true"] { padding-top: 0 !important; }
@@ -117,14 +114,12 @@ JS = r'''
     </defs>
     <rect x="0" y="${-T}" width="${W}" height="${T + 8}" fill="#7C838B" clip-path="url(#v2f-ct)"/>
     ${off.length ? img('v2f-ct', ' opacity=".9"') : ''}
-    ${off.map((x) => `<path d="${tabPath(x)}" fill="#0B0E12" fill-opacity=".34"/>`).join('')}
+    ${off.map((x) => `<path d="${tabPath(x)}" fill="#0B0E12" fill-opacity=".14"/>`).join('')}
     ${off.map((x) => `<path class="v2-fth v2-fth${x.i}" d="${tabPath(x)}" fill="#fff" fill-opacity=".3"/>`).join('')}
-    ${off.map((x) => `<path d="${tabPath(x)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" clip-path="url(#v2f-ct)"/>`).join('')}
     ${off.map((x) => `<path d="${tabPath(x)}" fill="none" stroke="#0B0E12" stroke-opacity=".65" stroke-width="1"/>`).join('')}
     <rect x="0" y="${-T}" width="${W}" height="${H + T}" fill="#A3A8AE" clip-path="url(#v2f-c)"/>
     ${img('v2f-c')}
     <rect x="0" y="${-T}" width="${W}" height="${H + T}" fill="url(#v2f-w)" clip-path="url(#v2f-c)"/>
-    <path d="${body}" fill="none" stroke="url(#v2f-e)" stroke-width="3" clip-path="url(#v2f-c)"/>
     <path d="${body}" fill="none" stroke="#0B0E12" stroke-opacity=".7" stroke-width="1.2"/>`;
     // a label that doesn't fit its tab switches to the short one
     tabs.forEach((t) => { const l = t.querySelector('.v2-tl'); if (!l) return; t.classList.remove('v2-short'); if (l.scrollWidth > l.clientWidth + 1 || t.scrollWidth > t.clientWidth + 1) t.classList.add('v2-short'); });
