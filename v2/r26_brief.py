@@ -50,11 +50,14 @@ def games_dates():
 # ---------------- Recent Hits: three receipts from the latest settled week, games where every final hit ----------------
 def receipts(n=3):
     R = pd.read_csv(W + 'rh/final_record.csv'); R = R[R.source.astype(str).str.contains('card', case=False)]
-    wk = int(R.week.max()); w = R[R.week == wk]
     D = games_dates()
-    g = w.groupby('game').agg(n=('line', 'size'), won=('outcome', lambda x: (x == 'Won').sum())).reset_index()
-    g = g[(g.n == g.won) & (g.n >= 3)].sort_values(['n', 'game'], ascending=[False, True])
-    pick = g.game.tolist()[:n]
+    # Sat Dec 5: the latest week with clean sweeps (a week that has only begun, like Thursday alone, falls back to the one before)
+    for wk in sorted(R.week.dropna().astype(int).unique(), reverse=True):
+        w = R[R.week == wk]
+        g = w.groupby('game').agg(n=('line', 'size'), won=('outcome', lambda x: (x == 'Won').sum())).reset_index()
+        g = g[(g.n == g.won) & (g.n >= 3)].sort_values(['n', 'game'], ascending=[False, True])
+        pick = g.game.tolist()[:n]
+        if len(pick) >= min(n, 2): break
     out = []
     for game in pick:
         rows = w[w.game == game]

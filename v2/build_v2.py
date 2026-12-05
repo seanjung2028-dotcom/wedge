@@ -531,6 +531,9 @@ s, js = _r26.apply(s, js)
 # round 27 (Sat Dec 5): the research file as one sheet of brushed metal; Dive deeper opens the card's own market
 _sp27 = _ilu.spec_from_file_location('r27_folder', V + 'r27_folder.py'); _r27 = _ilu.module_from_spec(_sp27); _sp27.loader.exec_module(_r27)
 s, js = _r27.apply(s, js)
+# round 28 (Sat Dec 5): the homepage hero's four photos, crossfading
+_sp28 = _ilu.spec_from_file_location('r28_home', V + 'r28_home.py'); _r28 = _ilu.module_from_spec(_sp28); _sp28.loader.exec_module(_r28)
+s, js = _r28.apply(s, js)
 s = s.replace('@@JS@@', '<script>' + js + '</script>')
 s = s.replace('<title>Wedge', '<title>Wedge')
 open(V + 'index_full.html', 'w').write(s)

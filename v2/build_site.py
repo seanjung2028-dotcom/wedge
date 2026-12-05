@@ -48,6 +48,8 @@ def assets():
     m['b7e1c0a4d5f611ee9a3c0242ac120002'] = (W + 'brand/fonts/ibm-plex-mono-latin-400-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-400-normal.woff2')
     m['b7e1c0a4d5f611ee9a3c0242ac120003'] = (W + 'brand/fonts/ibm-plex-mono-latin-500-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-500-normal.woff2')
     m['b7e1c0a4d5f611ee9a3c0242ac120010'] = (W + 'brand/hero.jpg', 'assets/img/hero.jpg')
+    # Sat Dec 5: the hero's four rotating photos (v2/r28_home.py)
+    for i in range(1, 5): m[f'b7e1c0a4d5f611ee9a3c0242ac12001{i}'] = (W + f'brand/hero/hero{i}.webp', f'assets/img/hero{i}.webp')
     if not os.path.exists(W + 'helm/out_hi') and os.path.exists(W + 'helm/out'):
         subprocess.run([sys.executable, W + 'helm/hires.py'], check=False)
     for k, v in json.load(open(W + 'helm/helm_blobs.json')).items():   # 720 px helmets for sharp screens (helm/hires.py), else the 320 px ones
