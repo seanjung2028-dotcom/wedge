@@ -34,9 +34,14 @@
   const v2Inj = lazyMap('inj', (r) => r.key);
   const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); return e; };
   // graded results (after the game) and the matchup lens (Mon Nov 9)
+  // net units at one unit staked (Sat Dec 5): a win's profit_c is 100 − price, so it returns profit_c / price units; a loss costs 1
+  function v2Units(r) {
+    const pc = Number(r.profit_c), u = r.outcome === 'Won' && pc > 0 && pc < 100 ? pc / (100 - pc) : r.outcome === 'Lost' ? -1 : 0;
+    return `${u >= 0 ? '+' : '−'}${Math.abs(u).toFixed(2)}u`;
+  }
   function v2Res(r, small) {
     const cls = { Won: 'is-won', Lost: 'is-lost' }[r.outcome] || 'is-void';
-    const t = r.outcome === 'Void' ? 'Void · did not play' : `${r.outcome} · ${r.text}` + (small ? '' : ` · ${r.profit_c > 0 ? '+' : r.profit_c < 0 ? '−' : ''}${Math.abs(r.profit_c)}¢`);
+    const t = r.outcome === 'Void' ? 'Void · did not play' : `${r.outcome} · ${r.text}` + (small ? '' : ` · ${v2Units(r)}`);
     return el('span', 'v2-res ' + cls + (small ? ' sm' : ''), t);
   }
   const v2Rec = (c) => { const g = c.plays.filter((p) => p.result && p.result.outcome !== 'Void'); const w = g.filter((p) => p.result.outcome === 'Won').length; return g.length ? `${w}–${g.length - w}` : ''; };

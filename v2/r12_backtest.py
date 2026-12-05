@@ -10,7 +10,7 @@ HERO = '''    <section class="v2-frec" id="results-frec" aria-label="Final-line 
         <div class="pf-big dash-skeleton" id="frec-pct">—</div>
         <div class="v2-frec-stats">
           <span class="v2-ps v2-frec-wl"><b id="frec-wl">—</b>record</span>
-          <span class="v2-ps v2-ps-net v2-frec-net"><b id="frec-net">—</b>net</span>
+          <span class="v2-ps v2-ps-net v2-frec-net"><b id="frec-net">—</b>net units</span>
         </div>
         <p class="v2-frec-note" id="frec-note"></p>
       </div>

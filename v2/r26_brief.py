@@ -32,6 +32,17 @@ def team_html(t):
     return f'<b style="color:{INK.get(t, "#000")}">{E(t)}</b>'
 
 
+def units(price, outcome):
+    """Net units on one line at one unit staked (owner, Sat Dec 5): a win at p cents returns (100 - p) / p units, a loss costs 1."""
+    try: p = float(price)
+    except (TypeError, ValueError): return 0.0
+    return (100 - p) / p if outcome == 'Won' and p > 0 else -1.0 if outcome == 'Lost' else 0.0
+
+
+def fmt_u(u, dp=2):
+    return f'{"+" if u >= 0 else "−"}{abs(u):.{dp}f}u'
+
+
 def split_line(line):
     """'Kalif Raymond under 40 receiving yards (No)' -> ('Kalif Raymond', 'Under 40 receiving yards')"""
     l = re.sub(r' \((Yes|No)\)$', '', line)
@@ -50,15 +61,16 @@ def games_dates():
 
 # ---------------- Recent Hits: three receipts from the latest settled week, games where every final hit ----------------
 def receipts(n=3):
-    """Recent hits (owner, Sat Dec 5): the game cards with the highest hit rate, then the most net profit, from the latest week
+    """Recent hits (owner, Sat Dec 5): the game cards with the highest hit rate, then the most net units, from the latest week
     with at least n settled cards that won money. Each card needs 2+ settled final lines and a positive net; a week that has only
     begun (Thursday alone) falls back to the week before, and the next week takes over once n of its games qualify."""
     R = pd.read_csv(W + 'rh/final_record.csv'); R = R[R.source.astype(str).str.contains('card', case=False) & R.outcome.isin(['Won', 'Lost'])]
+    R['u'] = [units(p, o) for p, o in zip(R.price, R.outcome)]
     D = games_dates()
     best = None
     for wk in sorted(R.week.dropna().astype(int).unique(), reverse=True):
         w = R[R.week == wk]
-        g = w.groupby('game').agg(n=('line', 'size'), won=('outcome', lambda x: int((x == 'Won').sum())), net=('profit_c', 'sum')).reset_index()
+        g = w.groupby('game').agg(n=('line', 'size'), won=('outcome', lambda x: int((x == 'Won').sum())), net=('u', 'sum')).reset_index()
         g['hit'] = g.won / g.n
         g = g[(g.n >= 2) & (g.net > 0)].sort_values(['hit', 'net', 'n', 'game'], ascending=[False, False, False, True])
         if best is None or len(g) > len(best[1]): best = (wk, g)
@@ -76,7 +88,7 @@ def receipts(n=3):
             val = re.sub(r'^W\d+: ', '', str(r.result))
             lines.append((pl, prop, val, r.outcome == 'Won'))
         out.append({'game': game, 'a': a, 'h': h, 'day': day, 'score': f'{a} {int(sa)}, {h} {int(sh)}' if sa == sa and sa is not None else '', 'lines': lines, 'week': wk,
-                    'won': int((rows.outcome == 'Won').sum()), 'net': int(rows.profit_c.sum())})
+                    'won': int((rows.outcome == 'Won').sum()), 'net': float(rows.u.sum())})
     return out
 
 
@@ -84,11 +96,11 @@ def receipt_html(r):
     d = pd.Timestamp(r['day']); date = d.strftime('%a · %b %-d, %Y').upper() if r['day'] else ''
     lis = ''.join(f'<li{"" if ok else " class=bx-rc-miss"}>{CHECK if ok else MISS}<div><b>{E(pl)}</b><span>{E(prop)}</span></div><em>{E(v)}</em></li>' for pl, prop, v, ok in r['lines'])
     k, won, net = len(r['lines']), r['won'], r['net']
-    return (f'<article class="bx-col bx-rc" aria-label="{E(r["game"])}, Week {r["week"]}: {won} of {k} final lines hit, {net:+d}¢ net">'
+    return (f'<article class="bx-col bx-rc" aria-label="{E(r["game"])}, Week {r["week"]}: {won} of {k} final lines hit, {fmt_u(net)} net at one unit a line">'
             f'<header class="bx-rc-h"><img src="/_blob/{LOGO_I}" alt="Wedge" width="70" height="25"><span>{E(date)}</span></header>'
             f'<div class="bx-rc-game">{team_html(r["a"])}<i>@</i>{team_html(r["h"])}</div>'
             f'<div class="bx-rc-sub">Final · {E(r["score"])}</div>'
-            f'<ol>{lis}</ol><footer class="bx-rc-sum"><b>{won} / {k}</b><span>Hit · {"+" if net >= 0 else "−"}{abs(net)}¢ net</span></footer></article>')
+            f'<ol>{lis}</ol><footer class="bx-rc-sum"><b>{won} / {k}</b><span>Hit · <i class="bx-u">{fmt_u(net)}</i> net</span></footer></article>')
 
 
 # ---------------- two free final lines from this week's card (researched games first, upcoming first) ----------------
@@ -134,7 +146,8 @@ def sample():
     D = games_dates(); _, sa, sh = D.get((12, c['game']), ('', 17, 20))
     if not p.get('result'):
         R = pd.read_csv(W + 'rh/final_record.csv'); x = R[(R.week == 12) & (R.line == p['line'])]
-        if len(x): x = x.iloc[0]; p['result'] = {'outcome': x.outcome, 'text': re.sub(r'^W\d+: ', '', str(x.result)).replace('rush yds', 'rushing yards'), 'profit_c': int(x.profit_c)}
+        if len(x): x = x.iloc[0]; p['result'] = {'outcome': x.outcome, 'text': re.sub(r'^W\d+: ', '', str(x.result)).replace('rush yds', 'rushing yards'), 'profit_c': int(x.profit_c), 'units': units(x.price, x.outcome)}
+    if p.get('result') and 'units' not in p['result']: p['result']['units'] = units(p.get('price'), p['result'].get('outcome'))
     return c, p, b, f'SEA {int(sa)}, SF {int(sh)}'
 
 
@@ -154,7 +167,7 @@ def research_html():
         ('04', 'Evidence', notes + (f'<p class="bx-rs-src">Sources: {src}</p>' if src else '')),
         ('05', 'Confidence and limitations', f'<p>{E((p.get("tier") or "").capitalize())} likelihood. Where it loses: {E(p.get("loses") or "")}</p><p>The strongest objection: {E(b.get("objection") or p.get("counter") or "")}</p>'),
         ('06', 'Alternative outcomes', f'<p>Every rung of his rushing ladder, and why only one made the card:</p><table><thead><tr><th>Line</th><th>Price</th><th>Needs</th><th>Ours</th><th>His log</th><th>Call</th></tr></thead><tbody>{lad}</tbody></table>'),
-        ('07', 'Postgame review', f'<p>Final: {E(score)}. He ran for {E(r.get("text") or "")}: {E((r.get("outcome") or "").lower())}, {"+" if (r.get("profit_c") or 0) > 0 else ""}{r.get("profit_c")}¢ on one contract. Seattle’s lead never reached the clock-killing script the note named as the way it loses.</p>'),
+        ('07', 'Postgame review', f'<p>Final: {E(score)}. He ran for {E(r.get("text") or "")}: {E((r.get("outcome") or "").lower())}, {fmt_u(r.get("units") or 0)} at one unit. Seattle’s lead never reached the clock-killing script the note named as the way it loses.</p>'),
     ]
     det = ''.join(f'<details><summary><span>{n}</span><b>{t}</b><i aria-hidden="true"></i></summary><div class="bx-rs-body">{body}</div></details>' for i, (n, t, body) in enumerate(secs))
     k = (f'<div class="bx-rs-k"><div><small>Price</small><b>{p["price"]}¢</b></div><div><small>Needs</small><b>{p["be"]}%</b></div>'
@@ -188,9 +201,9 @@ def home_html():
     hits = ''.join(receipt_html(r) for r in rc)
     rwk = rc[0]['week'] if rc else ''
     FR = pd.read_csv(W + 'rh/final_record.csv'); FR = FR[FR.outcome.isin(['Won', 'Lost'])]
-    fw, fl = int((FR.outcome == 'Won').sum()), int((FR.outcome == 'Lost').sum()); fnet = int(FR.profit_c.sum())
+    fw, fl = int((FR.outcome == 'Won').sum()), int((FR.outcome == 'Lost').sum()); fnet = sum(units(p, o) for p, o in zip(FR.price, FR.outcome))
     rec = (f'<dl class="bx-hits-rec"><div><dt>All final lines</dt><dd>{fw}–{fl}</dd></div><div><dt>Won</dt><dd>{100 * fw / max(1, fw + fl):.1f}%</dd></div>'
-           f'<div><dt>Net, one contract each</dt><dd>{"+" if fnet >= 0 else "−"}{abs(fnet):,}¢</dd></div></dl>')
+           f'<div><dt>Net units, 1 unit a line</dt><dd>{fmt_u(fnet)}</dd></div></dl>')
     picks = ''.join(pick_html(p, i + 1) for i, p in enumerate(fp))
     return f'''
     <section class="bx-hero" aria-labelledby="bx-hero-h">
@@ -301,7 +314,7 @@ GUIDE = '''
         <section id="gd-lines"><h3>The Lines page.</h3><p>Every line we priced this week, at any price. Filter by game, price or player, and sort any column.</p><dl><dt>Price</dt><dd>The current ask for the side shown.</dd><dt>Hit rate</dt><dd>The player’s 2026 games at this exact line, with a bar that fills to the rate.</dd><dt>Wedge %</dt><dd>Our number for the line. Green means it’s above what the price needs.</dd><dt>Bear · Base · Bull</dt><dd>Our low, middle and high projection for the stat.</dd></dl><p>Click any row to open the player’s research file: his game log, role, matchup and the injury report.</p></section>
         <section id="gd-charts"><h3>Reading Charts &amp; Trends.</h3><h4>Which spots clear the line</h4><p>Each row is a situation (a role, a script and a scheme), with how often lines in that spot came true this season and in past seasons. “Held” means the pattern also held in 2023–25. Look for spots well above 50% that also held.</p><h4>What other prop models weigh</h4><p>The left chart shows which window of recent games best predicts the next one: lower lines are better. Volume (targets, carries) is best read from the last four games; efficiency needs a longer window. The right chart ranks what carries over from one game against a defense to the next.</p><h4>Every 45–55¢ line by week</h4><p>Each line is a strategy (every Yes, every No, Wedge’s picks); the points are its win rate by week, with 50% marked. Hover a point for the record and return. A line that stays above 50% week after week is a strategy that holds up.</p><h4>Rankings</h4><p>Defensive and offensive ranks run 1st to 32nd. The top five and the bottom six are in green, because those are the matchups that move a number the most.</p></section>
         <section id="gd-shop"><h3>Line Shopping: what it’s for.</h3><p>The same contract can cost different amounts on different platforms once fees are counted. Line Shopping shows every open receiving and rushing line with what one contract really costs on Kalshi and on Robinhood after fees, how much is available at that price, and the average fill for the number of contracts you choose.</p><ol><li>Pick a game (use the arrows to scroll through them).</li><li>Search a player or choose a stat and a side.</li><li>Open a line to see every rung of the ladder, 72 hours of prices and the settlement rules. Members also see Wedge’s number on the live price.</li></ol></section>
-        <section id="gd-results"><h3>Results.</h3><p>Every final line we post is graded from the box score, win or loss, at the price we posted it. The newest week is at the top; open any week to see each line. The hit rate and net figure count one contract per line, before fees.</p></section>
+        <section id="gd-results"><h3>Results.</h3><p>Every final line we post is graded from the box score, win or loss, at the price we posted it. The newest week is at the top; open any week to see each line. The hit rate counts every graded line; the net is in units: one unit staked on each line, so a win at 70¢ returns +0.43 units and a loss costs 1 unit, before fees.</p></section>
         <section id="gd-ask"><h3>The Analyst.</h3><p>The button at the bottom right of every page answers questions about the page you’re on: what a stat means, where something is, or how a line was made. Ask it anything about this week’s lines and it answers from Wedge’s own data, and says so when it can’t verify a number.</p></section>
       </div>
     </div>

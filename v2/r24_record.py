@@ -11,8 +11,8 @@ def apply(s, js):
        "        $('#frec-label').textContent = r.label || `Final lines · Weeks 1–${thru}`;\n        frecSkip = String(r.skip || '').split(',').filter(Boolean).map(Number); frecNote = r.note || '';")
     jr("    let thru = 10;\n", "    let thru = 10; let frecSkip = []; let frecNote = '';\n")
     jr("    $('#frec-note').textContent = 'Backtested, brainstormed, and settled.';", "    $('#frec-note').textContent = frecNote || 'Backtested, brainstormed, and settled.';")
-    jr("      head.append(el('b', null, 'Week ' + wk), el('span', null, rows.length ? `${w}–${rows.length - w}` : (wk === 1 ? 'No games before it' : 'No final line')));",
-       "      head.append(el('b', null, 'Week ' + wk), el('span', null, rows.length ? `${w}–${rows.length - w}` : (frecSkip.includes(wk) ? 'Not counted' : (wk === 1 ? 'No games before it' : 'No final line'))));")
+    jr("      head.append(el('b', null, 'Week ' + wk), el('span', null, rows.length ? `${w}–${rows.length - w} · ${fu(wu)}` : (wk === 1 ? 'No games before it' : 'No final line')));",
+       "      head.append(el('b', null, 'Week ' + wk), el('span', null, rows.length ? `${w}–${rows.length - w} · ${fu(wu)}` : (frecSkip.includes(wk) ? 'Not counted' : (wk === 1 ? 'No games before it' : 'No final line'))));")
     jr("wzSet('frec-label', `Final-line hit rate · Weeks 1–${fr.thru}, incl. backtest`);", "wzSet('frec-label', `Final-line hit rate · Weeks ${fr.weeks}, incl. backtest`);")
     jr("subEl.textContent = `Final lines, Weeks 1–${fr.thru} (with the backtest)`;", "subEl.textContent = `Final lines, Weeks ${fr.weeks} (with the backtest)`;")
     jr("return { w, n, p: Number(r.win_pct), roi: Number(r.roi_pct), thru: Number(r.thru) || 10 };",
