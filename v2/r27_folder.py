@@ -156,7 +156,17 @@ JS = r'''
 '''
 
 
+PRICE_OLD = """if (price != null) {
+      const book = r.source && r.source !== 'Robinhood';
+      sub.append(el('span', null, `${price}¢ ${book ? (/Robinhood-style/.test(r.source_detail || '') ? 'Robinhood-style, from the books' : 'sportsbook average') : `Robinhood ask${num(r.yes_bid) != null ? ` · bid ${r.yes_bid}¢` : ''}`}`));
+    }
+"""
+
+
 def apply(s, js):
+    # Sat Dec 5 (owner): no price on the file's subline in the full file view either
+    assert s.count(PRICE_OLD) == 1, 'r27: file price line not found'
+    s = s.replace(PRICE_OLD, '// no price on the file subline (owner, Sat Dec 5)\n')
     k = s.rindex('</style>'); s = s[:k] + CSS + s[k:]
     a = '  function v2OpenFile(r, opener) {\n'
     assert js.count(a) == 1, 'r27: v2OpenFile not found'
