@@ -183,9 +183,9 @@ def interaction(plays):
     return out or ['The lines here don’t share a single failure path.']
 
 # ==== Week 13 research (Independent Sports Research v1, game first) ========================================================
-ESPN = {'t': 'ESPN NFL injuries, Sun Dec 6 8:25 AM CT (final designations: Fri Dec 4 for Sunday’s games, Sat Dec 5 for Monday’s; game-day reports through Sunday morning)', 'u': INJ_URL}
+ESPN = {'t': 'ESPN NFL injuries, Sun Dec 6 3:01 PM CT (final designations: Fri Dec 4 for Sunday’s games, Sat Dec 5 for Monday’s; game-day reports through Sunday morning)', 'u': INJ_URL}
 NFLV = {'t': 'nflverse player stats, 2026 Weeks 1–12', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
-WX = {'t': 'Open-Meteo kickoff forecast, Sun Dec 6, 8:27 AM CT', 'u': 'https://open-meteo.com/'}
+WX = {'t': 'Open-Meteo kickoff forecast, Sun Dec 6, 3:03 PM CT', 'u': 'https://open-meteo.com/'}
 # Thu Dec 3, ~4:15 AM CT: re-read before Thursday’s game. Final designations (Wed Dec 2): Kansas City rules out Jaylon Moore, Trey Smith and
 # Omarr Norman-Lott and put Jalen Royals (ankle) on injured reserve; Kenneth Walker returns. Los Angeles rules out Coleman Shelton (C);
 # Kyren Williams, Tyler Higbee and Myles Garrett carry no designation. Nobody on this game's card is affected.
@@ -426,19 +426,19 @@ RESEARCH.update({
         'Under 15 in 9 of 10 games, on 1–4 carries and 10–21% of the snaps.',
         'Against it: as a 9-point favorite Buffalo can hand him late carries.'], [ESPN, NFLV, SNAP]),
     # HOU @ PIT (rain likely, gusts near 40 mph; HOU by 2, total 37). Houston rules out Kayshon Boutte and Nikko Remigio; Tank Dell and Marvin Harrison Jr.
-    # are questionable. Jaylen Warren (personal) was back at practice Friday.
+    # are questionable but expected to play (NFL Network, Sunday morning), as are Pittsburgh's Michael Pittman Jr. and Pat Freiermuth. Jaylen Warren (personal) was back at practice Friday.
     ('HOU @ PIT', 'Rico Dowdle under 70 rush + rec yards (No)'): _r([
         'Under 70 in 6 of 8 games, and 34 in two of his last three, with Jaylen Warren back at practice.',
         'Against it: 74 last week on 11 carries, and rain favors the run.'], [ESPN, NFLV, SNAP, WX]),
     ('HOU @ PIT', 'Xavier Hutchinson under 4 receptions (No)'): _r([
-        'Under 4 in 9 of 11 games while playing about 80% of the snaps, and rain with gusts near 40 mph is expected.',
-        'Against it: Kayshon Boutte is out and Tank Dell is questionable, so more targets can come his way.'], [ESPN, NFLV, SNAP, WX]),
+        'Under 4 in 9 of 11 games while playing about 80% of the snaps; Tank Dell and Marvin Harrison Jr. are expected to play (NFL Network, Sunday morning), and rain with gusts near 40 mph is expected.',
+        'Against it: Kayshon Boutte is out, so more targets can come his way.'], [ESPN, NFLV, SNAP, WX]),
     ('HOU @ PIT', 'Jaylen Warren under 80 rushing yards (No)'): _r([
         '15, 28 and 46 in his last three as Rico Dowdle took a share, and Houston puts the fourth-most defenders in the box.',
         'Against it: under 80 in only 6 of 11 games (five of 93–143), and rain favors the run.'], [ESPN, NFLV, SNAP, WX]),
     ('HOU @ PIT', 'Nico Collins under 80 receiving yards (No)'): _r([
         'Under 80 in 6 of 9 games.',
-        'Against it: 94 and 102 in two of his last three, and with Kayshon Boutte out and Tank Dell questionable he draws even more of the targets.'],
+        'Against it: 94 and 102 in two of his last three, and with Kayshon Boutte out he draws even more of the targets.'],
         [ESPN, NFLV, SNAP], 'Pass', 'Research pass: 94 and 102 in two of his last three games, with Houston’s receivers thinned.'),
     ('HOU @ PIT', 'Dalton Schultz under 4 receptions (No)'): _r([
         'Under 4 in 7 of 11 games, and 1, 1 and 3 in his last three.',
@@ -484,7 +484,7 @@ _pp('PHI @ ARI', 'Harrison Wallace III', 'Yes', 'Research pass: three games play
     'Against it: three games is too few, and a new quarterback (Kedon Slovis) starts.'], [ESPN, NFLV, SNAP])
 _pp('HOU @ PIT', 'David Montgomery', 'No', 'Research pass: under 3 catches in only 5 of 7 games, and Houston’s receivers are thinned.', [
     'Under 3 catches in 5 of 7 games.',
-    'Against it: 3 catches on 4 targets in his first game back, and with Kayshon Boutte and Nikko Remigio out and Tank Dell questionable more short passes can go to the backs.'], [ESPN, NFLV, SNAP])
+    'Against it: 3 catches on 4 targets in his first game back, and with Kayshon Boutte and Nikko Remigio out more short passes can go to the backs.'], [ESPN, NFLV, SNAP])
 RESEARCH.update({
     ('DET @ ATL', 'Bijan Robinson under 110 rushing yards (No)'): _r([
         'Under 110 in 8 of 11 games, and Detroit puts the second-most defenders in the box on runs. As a 7-point underdog Atlanta may have to throw.',
@@ -550,7 +550,7 @@ _pp('JAX @ CHI', 'Jakobi Meyers', 'No', 'Research pass: 6 catches last week with
 _pp('WSH @ TEN', 'Tony Pollard', 'No', 'Research pass: steady rain and wind favor the run, and he plays 96% of the snaps.', [
     'Under 100 in 8 of 11 games, and Washington allows 3.70 yards a carry (8th fewest).',
     'Against it: 110 two games ago, 96% of the snaps last week, and steady rain with gusts over 30 mph pushes both teams toward the run.'], [ESPN, NFLV, SNAP, WX])
-_pp('HOU @ PIT', 'Michael Pittman Jr.', 'No', 'Research pass: four games played, and he is questionable.', [
+_pp('HOU @ PIT', 'Michael Pittman Jr.', 'No', 'Research pass: four games played, and he is questionable (expected to play).', [
     'Under 30 in 3 of his 4 games.',
     'Against it: four games is too few, and he is questionable (foot) after a full practice Friday.'], [ESPN, NFLV, SNAP])
 RESEARCH.update({
@@ -628,7 +628,7 @@ for g, pl, sd, why, notes, src in [
      ['Under 70 in 7 of 10 games.', 'Against it: 162 last week, and 138 and 97 earlier, on 4–7 targets; Minnesota blitzes the most of any defense.'], [ESPN, NFLV, SNAP]),
     ('SF @ NYG', 'Keenan Allen', 'No', 'Research pass: Deebo Samuel’s absence leaves him more targets, and he was under 50 in only 7 of 11.',
      ['13 and 38 in his last two.', 'Against it: under 50 in only 7 of 11 games, 61 three games ago, and with Deebo Samuel out more targets come his way.'], [ESPN, NFLV, SNAP]),
-    ('HOU @ PIT', 'Tank Dell', 'No', 'Research pass: five games played, and he is questionable.',
+    ('HOU @ PIT', 'Tank Dell', 'No', 'Research pass: five games played, and he is questionable (expected to play).',
      ['Under 50 in 3 of 5 games.', 'Against it: five games is too few, he had 64 last game, and he is questionable.'], [ESPN, NFLV, SNAP]),
 ]:
     _pp(g, pl, sd, why, notes, src)
@@ -663,7 +663,7 @@ RESEARCH.update({
     ('HOU @ PIT', 'DK Metcalf under 50 receiving yards (No)'): _r([
         'Under 50 in 7 of 11 games, and gusts near 40 mph are expected to cut the passing.',
         'Against it: 54 three games ago; Michael Pittman Jr. (questionable) is expected to play.'], [ESPN, NFLV, SNAP, WX]),
-    # DAL @ SEA (Monday; Seattle, 46°F, light wind). Saturday: Jadarian Price (torn ACL) is out for the season, so Zach Charbonnet is Seattle's lead back;
+    # DAL @ SEA (Monday; Seattle, 48°F, dry, wind 12 mph with gusts near 30). Saturday: Jadarian Price (torn ACL) is out for the season, so Zach Charbonnet is Seattle's lead back;
     # Dallas is without Jake Ferguson, Jonathan Mingo and KaVontae Turpin; Cooper Kupp was cleared. Dak Prescott and Sam Darnold start.
     ('DAL @ SEA', 'Zach Charbonnet 60+ rushing yards (Yes)'): _r([
         'With Jadarian Price out for the season he is Seattle’s lead back, and Dallas allows the most yards a carry in the league (5.10) and 145 rushing yards a game. 77, 94 and 58 in his last three on 15–20 carries.',
@@ -684,7 +684,7 @@ RESEARCH.update({
 _pp('JAX @ CHI', 'Kyle Monangai', 'No', 'Research pass: six games, two of them 100+.',
     ['Under 40 in 3 of his 6 games, and 18 and 15 in his last two behind D\'Andre Swift.', 'Against it: 146 and 100 in two games, and steady rain favors the run.'], [ESPN, NFLV, SNAP, WX])
 _pp('HOU @ PIT', 'Pat Freiermuth', 'No', 'Research pass: under 25 in only 4 of 11 games.',
-    ['1 yard last week.', 'Against it: under 25 in only 4 of 11 games (30–46 in six), and he is questionable.'], [ESPN, NFLV, SNAP])
+    ['1 yard last week.', 'Against it: under 25 in only 4 of 11 games (30–46 in six), and he is expected to play through an illness (questionable).'], [ESPN, NFLV, SNAP])
 RESEARCH.update({
     ('LAC @ TB', 'Bucky Irving under 120 rushing yards (No)'): _r([
         'Under 120 in 8 of 11 games, and Los Angeles allows 3.9 yards a carry.',

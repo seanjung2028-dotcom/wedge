@@ -112,6 +112,8 @@ for r in lines:
     if team is None and _norm(player) in NFLV:
         team, pos = NFLV[_norm(player)]
     away, home = r['game'].split(' @ ')
+    if len(ML.get(r['game'], {})) < 2:   # game already final: its moneyline market has closed
+        continue
     if team not in (away, home):
         issues.append((player, team, r['game']))
         continue

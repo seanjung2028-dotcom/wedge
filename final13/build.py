@@ -269,6 +269,19 @@ _SN10 = W + (RESD or 'dl18') + '/snap_counts_2026.csv'   # Mon Nov 30: took offe
 PLAYED10 = set(pd.read_csv(_SN10).query('week == 13 and offense_snaps > 0').player) if os.path.exists(_SN10) else set()
 G10 = pd.read_csv(W + (RESD or 'dl18') + '/games.csv'); G10 = G10[(G10.season == 2026) & (G10.week == 13) & G10.home_score.notna()]
 DONE = {f"{fx(x.away_team)} @ {fx(x.home_team)}": x for x in G10.itertuples(index=False)}
+# ESPN final box scores for games nflverse hasn't posted yet (Sun Dec 6): W13_ESPN_BOX names a json saved from ESPN's summary endpoint.
+# A game there counts as played; its lines grade from ESPN's box (a player listed in any offensive category with no entry in the stat is 0;
+# a player not in the box at all stays ungraded until nflverse snap counts say whether he played). nflverse wins once it has the game.
+import types as _types
+def _enm(n): return re.sub(r'[^a-z ]', '', re.sub(r'\b(jr|sr|ii|iii|iv|v)\.?$', '', n.lower().strip())).replace('  ', ' ').strip()
+EB = {}
+if os.environ.get('W13_ESPN_BOX'):
+    for g_, b_ in json.load(open(W + os.environ['W13_ESPN_BOX']))['games'].items():
+        if b_['status'] != 'STATUS_FINAL' or g_ in DONE: continue
+        DONE[g_] = _types.SimpleNamespace(away_score=b_['away'], home_score=b_['home']); EB[g_] = {}
+        for ln_ in b_['players']:
+            n_, t_, car, rush, rec, recy, tgt, att = ln_.split('|')
+            EB[g_][_enm(n_)] = {'carries': float(car or 0), 'rushing_yards': float(rush or 0), 'receptions': float(rec or 0), 'receiving_yards': float(recy or 0), 'attempts': float(att or 0)}
 def grade(c, x):
     c = json.loads(json.dumps(c)); a, h = c['game'].split(' @ ')
     c['status'] = 'Final'; c['score'] = f"{a} {int(x.away_score)}, {h} {int(x.home_score)}"
@@ -277,6 +290,13 @@ def grade(c, x):
         m = re.search(r'(\d+)\+? (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr']) or re.search(r'under (\d+) (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr'])
         k = int(m.group(1)); col, unit = COLS[m.group(2)]
         s_ = ST10[ST10.player_display_name == p['player']]
+        if not len(s_) and c['game'] in EB:
+            e_ = EB[c['game']].get(_enm(p['player']))
+            if e_ is None: continue   # not in ESPN's box: wait for snap counts
+            v = e_['rushing_yards'] + e_['receiving_yards'] if col == 'rr' else e_[col]
+            yes = v >= k; won = yes if p['side'] == 'Yes' else not yes
+            p['result'] = {'outcome': 'Won' if won else 'Lost', 'actual': v, 'text': f'{v:g} {unit}', 'profit_c': (100 - p['price']) if won else -p['price'], 'src': 'ESPN box score'}
+            continue
         if not len(s_) and p['player'] not in PLAYED10: p['result'] = {'outcome': 'Void', 'actual': None, 'text': 'no stats recorded (did not play)', 'profit_c': 0}; continue
         if not len(s_): v = 0.0
         else: s_ = s_.iloc[0].fillna(0); v = float(s_.rushing_yards) + float(s_.receiving_yards) if col == 'rr' else float(s_[col])
@@ -503,7 +523,7 @@ for c in CARDS:
         p['ladder'] = lad[max(0, i - 3): i + 4]
         for k in ('chain', 'checks', 'log', 'alts', 'objection', 'miss', 'change', '_stat', '_team', '_qb', 'research'): p.pop(k, None)
 F = {'at': AT, 'books_at': AT, 'week': 13, 'cards': CARDS, 'model': 'v6', 'backtest': {k: REP[k] for k in ('all', 'w7', 'w8', 'w9', 'band40_60') if k in REP},
-     'graded': {'thru': 'Thursday', **{k: [sum(p['result']['outcome'] == 'Won' for c in CARDS for p in c['plays'] if p.get('result') and p['decision'] == d),
+     'graded': {'thru': os.environ.get('W13_GRADED_THRU', 'Thursday'), **{k: [sum(p['result']['outcome'] == 'Won' for c in CARDS for p in c['plays'] if p.get('result') and p['decision'] == d),
                                                       sum(p['result']['outcome'] == 'Lost' for c in CARDS for p in c['plays'] if p.get('result') and p['decision'] == d),
                                                       sum(p['result']['profit_c'] for c in CARDS for p in c['plays'] if p.get('result') and p['decision'] == d)] for k, d in (('final', 'Final line'), ('lean', 'Conditional lean'))}},
      'early': {'at': BL.AN['at'], 'books': sorted(set(BL.AN.get('books', {}).values())), 'cal': BL.CAL,

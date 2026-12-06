@@ -2,17 +2,35 @@
 the card as posted before each kickoff: Thursday's KC @ LAR from the Thursday re-check (bt/w13_thu_board, prices Thu Dec 3 4:10 AM CT),
 Sunday's games from Saturday's card and Monday's from Monday's, once played. Grading: nflverse player stats and snap counts
 (a player with offensive snaps and no stat row had no touches: 0). Usage: add_w13.py <folder with stats_player_week_2026.csv>"""
-import json, re, sys, pandas as pd
+import json, os, re, sys, pandas as pd
 W = '/home/claude/wedger/'
 sys.path.insert(0, W + 'lens'); import core
 STATS = W + (sys.argv[1] if len(sys.argv) > 1 else 'res1205') + '/stats_player_week_2026.csv'
 MANUAL = {}   # box-score entries for games nflverse hasn't posted yet
 SKIP = [11]
 CARDS = [(W + 'bt/w13_thu_board/final_w13.json', {'KC @ LAR'})]   # (posted board, its games); Sunday's and Monday's boards join once played
+# Sunday Dec 6: the 8:25 AM CT board was the last posted before the noon and afternoon kickoffs (the 3 PM update kept those cards as posted).
+# Its finished games grade from ESPN's final box scores (MANUAL, filled from the saved ESPN box json) until nflverse posts them.
+BOX = os.environ.get('W13_ESPN_BOX')
+SUN_EARLY = {'DET @ ATL', 'JAX @ CHI', 'CIN @ CLE', 'GB @ NO', 'SF @ NYG', 'LAC @ TB', 'WSH @ TEN', 'MIA @ DEN', 'PHI @ ARI', 'CAR @ MIN', 'BUF @ NE'}
+_enm = lambda n: re.sub(r'[^a-z ]', '', re.sub(r'\b(jr|sr|ii|iii|iv|v)\.?$', '', n.lower().strip())).replace('  ', ' ').strip()
+_G = pd.read_csv(os.path.join(os.path.dirname(STATS), 'games.csv')); _G = _G[(_G.season == 2026) & (_G.week == 13) & _G.home_score.notna()]
+_FINAL = {f"{core.fx(x.away_team)} @ {core.fx(x.home_team)}" for x in _G.itertuples(index=False)}
+_BX = {g: b for g, b in (json.load(open(W + BOX))['games'].items() if BOX else []) if b['status'] == 'STATUS_FINAL'}
+CARDS.append((W + 'bt/w13_sun_board/final_w13.json', SUN_EARLY & (_FINAL | set(_BX))))
 COL = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'),
        'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries')}
 s = pd.read_csv(STATS, low_memory=False); s = s[(s.week == 13) & (s.season_type == 'REG')]
 cards = [c for f, gs in CARDS for c in json.load(open(f))['cards'] if c['game'] in gs]
+for c in cards:
+    if c['game'] not in _BX: continue
+    E = {_enm(x.split('|')[0]): x.split('|') for x in _BX[c['game']]['players']}
+    for p in c.get('plays', []):
+        e = E.get(_enm(p['player']))
+        if p['decision'] != 'Final line' or e is None: continue
+        m = re.search(r'(\d+)\+? (rush \+ rec yards|rushing attempts|rushing yards|receiving yards|receptions)', p['thr'])
+        f_ = {'rushing yards': [3], 'receiving yards': [5], 'receptions': [4], 'rushing attempts': [2], 'rush + rec yards': [3, 5]}[m.group(2)]
+        MANUAL[p['line']] = (float(sum(float(e[i] or 0) for i in f_)), e[1])
 # snap counts beside the stats file (Mon Nov 30): a player who took offensive snaps but has no stat row had no touches, so his value is 0
 import os
 _SN = os.path.join(os.path.dirname(STATS), 'snap_counts_2026.csv')
