@@ -82,7 +82,15 @@
       if (b.dataset.bound) return; b.dataset.bound = '1';
       b.addEventListener('click', () => {
         const k = b.dataset.bxBuy, url = co[k], AA = window.WEDGE_ACCESS || {};
-        if (AA.gating && (AA.level || 0) >= 2) { bxGo('final'); return; }
+        // already has access (analyst or paid member): say so here instead of sending them off to the paid pages
+        if (AA.signedIn && (AA.level || 0) >= 2 && AA.source !== 'comp') {
+          const host = b.closest('.bx-plan'); let m = host.querySelector('.bx-have');
+          if (!m) { m = el('p', 'bx-mail-msg bx-have'); m.setAttribute('role', 'status'); b.before(m); }
+          m.textContent = (AA.level || 0) >= 3
+            ? 'You’re signed in as ' + (AA.email || 'an analyst') + ', which already has full access, so there’s nothing to buy. To try checkout as a customer, log out first.'
+            : 'You already have a Wedge membership' + (AA.email ? ' (' + AA.email + ')' : '') + '. Manage billing from your account.';
+          return;
+        }
         if (url) {
           let u = url; try { const x = new URL(url); if (AA.email && /stripe\.com$/.test(x.hostname)) x.searchParams.set('prefilled_email', AA.email); u = x.toString(); } catch (x) { /* as given */ }
           location.href = u; return;
