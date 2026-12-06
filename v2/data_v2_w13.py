@@ -32,12 +32,20 @@ for k, r in SIT.items():
 print('players', len(names))
 
 # ---------------- injuries ----------------
-E = json.load(open(B + 'pull1107/espn_inj.json'))
+# Sun Dec 6: ESPN's current injury list from this week's pull (W13_INJ), not the Nov 7 file the Week 10 build used.
+# Rows: 'team|name|pos|status|type|return|comment|date'.
+NICK = {'Cardinals': 'ARI', 'Falcons': 'ATL', 'Ravens': 'BAL', 'Bills': 'BUF', 'Panthers': 'CAR', 'Bears': 'CHI', 'Bengals': 'CIN', 'Browns': 'CLE',
+        'Cowboys': 'DAL', 'Broncos': 'DEN', 'Lions': 'DET', 'Packers': 'GB', 'Texans': 'HOU', 'Colts': 'IND', 'Jaguars': 'JAX', 'Chiefs': 'KC',
+        'Raiders': 'LV', 'Chargers': 'LAC', 'Rams': 'LAR', 'Dolphins': 'MIA', 'Vikings': 'MIN', 'Patriots': 'NE', 'Saints': 'NO', 'Giants': 'NYG',
+        'Jets': 'NYJ', 'Eagles': 'PHI', 'Steelers': 'PIT', '49ers': 'SF', 'Seahawks': 'SEA', 'Buccaneers': 'TB', 'Titans': 'TEN', 'Commanders': 'WSH'}
+E = json.load(open(B + os.environ.get('W13_INJ', 'pull1206b') + '/espn_inj_w13.json'))
 ESPN = {}
-for row in E['rows']:
-    team, abbr, nm, pos, st, part, news, _, at, ret, eid = row
-    ESPN[(norm(nm), tm(abbr))] = dict(st=st, part=part, news=news, at=at, ret=ret, pos=pos)
-    ESPN.setdefault((norm(nm), None), dict(st=st, part=part, news=news, at=at, ret=ret, pos=pos, team=tm(abbr)))
+for line in E['rows']:
+    team_name, nm, pos, st, part, ret, news, at = line.split('|')
+    abbr = NICK.get(team_name.split(' ')[-1], '')
+    if (part or '').lower() == 'active': part = ''
+    ESPN[(norm(nm), abbr)] = dict(st=st, part=part, news=news, at=at, ret=ret, pos=pos)
+    ESPN.setdefault((norm(nm), None), dict(st=st, part=part, news=news, at=at, ret=ret, pos=pos, team=abbr))
 sys.path.insert(0, B + 'rh')
 NOTE = {}
 try:
@@ -50,6 +58,9 @@ INJ = {}
 for yr in (2023, 2024, 2025):
     INJ[yr] = pd.read_csv(B + f'nflverse_dl3/injuries_{yr}.csv', dtype=str).fillna('')
 INJ[2026] = pd.read_csv(B + 'dl18/injuries_w13.csv', dtype=str).fillna('')
+# this week's official reports (practice participation and game status) come from nflverse's Week 13 rows, not ESPN's
+_nv = pd.read_csv(B + 'dl18/injuries_2026.csv', dtype=str).fillna('')
+INJ[2026] = pd.concat([INJ[2026][INJ[2026].week.astype(int) < 13], _nv[_nv.week.astype(int) == 13]], ignore_index=True)
 for yr, d in INJ.items():
     d['nk'] = d.full_name.map(norm); d['week'] = d.week.astype(int); d['team'] = d.team.map(tm)
 NOTINJ = re.compile(r'Not injury related|^$|Rest|Coach|decision|Suspen|Personal', re.I)
@@ -82,7 +93,7 @@ for nk, P in names.items():
         part = r.report_primary_injury or r.practice_primary_injury
         if NOTINJ.search(part or '') and not r.report_status: continue
         trail.append({'wk': int(r.week), 'part': part, 'rep': r.report_status or '', 'prac': PRAC.get(r.practice_status, r.practice_status)})
-    w9 = [t for t in trail if t['wk'] == 10]
+    w9 = [t for t in trail if t['wk'] == 13]
     hist = []
     for yr in (2023, 2024, 2025):
         h = mine(INJ[yr])
@@ -108,7 +119,7 @@ for nk, P in names.items():
     for t in reversed(trail):
         for pp in parts_of(t['part']):
             if pp.lower() in seen: continue
-            seen.add(pp.lower()); spots.append({'part': pp, 'tone': 'green' if t['wk'] < 10 else tone_of(t['rep'], t['prac']), 'when': f"2026 Week {t['wk']}", 'now': False})
+            seen.add(pp.lower()); spots.append({'part': pp, 'tone': 'green' if t['wk'] < 13 else tone_of(t['rep'], t['prac']), 'when': f"2026 Week {t['wk']}", 'now': False})
     for h in hist:
         for pp, n in h['parts']:
             if pp.lower() in seen: continue
