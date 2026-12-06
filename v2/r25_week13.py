@@ -2,10 +2,11 @@
 Kalshi lists player ladders for Thursday's KC @ LAR and the 12 Sunday games; Monday's DAL @ SEA had game lines only until Thursday's re-check (Thu Dec 3, 4:10 AM CT).
 Thursday's game has its research pass; Sunday's games are an early draft until theirs (each says so on its card).
 Sat Dec 5: Sunday's games have their research pass; Monday's DAL @ SEA stays an early draft.
+Sun Dec 6: Sunday re-check on Sunday's prices, injuries and kickoff forecast; Monday's DAL @ SEA researched.
 History stays as written: 'Since Week 10 (v6)', 'Weeks 7–11', and the rules copy that says the current rules began on Sunday of Week 12."""
 import re
-CHK = 'Sat Dec 5 at 6:46 AM CT'
-INJ = 'Sat Dec 5 at 6:48 AM CT'
+CHK = 'Sun Dec 6 at 5:16 AM CT'
+INJ = 'Sun Dec 6 at 5:17 AM CT'
 KEEP = ['Since Week 10 (v6)', 'Weeks 7–11', 'Weeks 7-11', 'Sunday of Week 12', 'Week 12 Sunday', 'Wednesday–Friday of Week 12', 'Weeks 1–10, 12']
 
 
@@ -21,9 +22,9 @@ def apply(s, js):
     jr("{ week: 12, game:", "{ week: 13, game:", 2)
     sr("Kalshi prices checked Mon Nov 30 at 6:49 PM CT for Monday’s game and Sat Nov 28 at 6:41 PM CT for Sunday’s; Wednesday’s through Friday’s five games keep Tuesday’s card (prices checked Tue Nov 24 at 2:39 PM CT).",
        f"Kalshi prices checked {CHK}: player ladders are open for all 14 games. "
-       "Thursday’s KC @ LAR is final (KC 17, LAR 10). Sunday’s 12 games have their research pass on Friday’s final designations and Saturday’s forecast; Monday’s DAL @ SEA is an early draft until its own, after Saturday’s designations.")
+       "Thursday’s KC @ LAR is final (KC 17, LAR 10). All 13 remaining games have their research pass: Sunday’s 12 on Friday’s final designations and Sunday morning’s kickoff forecast, and Monday’s DAL @ SEA on Saturday’s final designations.")
     sr("Injury designations: ESPN, Sat Nov 28 at 6:42 PM CT (Friday’s final designations and Saturday’s moves), and Mon Nov 30 at 6:55 PM CT for Monday’s inactives; lines for players ruled out are off the board.",
-       f"Injury designations: ESPN, {INJ} (final designations for Sunday’s games, posted Friday; Monday’s post Saturday); lines for players ruled out are off the board.")
+       f"Injury designations: ESPN, {INJ} (final designations: Friday for Sunday’s games, Saturday for Monday’s); lines for players ruled out are off the board.")
     out = []
     for v in (s, js):
         for i, k in enumerate(KEEP): v = v.replace(k, f'@@K{i}@@')
