@@ -15,7 +15,7 @@ P16 = 'pub1116/'   # static datasets as published Mon Nov 16 (used when the work
 DS = {'lines': 'inband_w13.csv', 'lines_all': 'lines_all_w13.csv', 'props': 'props_cat_w13.csv', 'defense': 'defense_w13.csv', 'atd': 'atd_w13.csv',
       'results': 'results_w6_w11.csv', 'hist_perms': 'hist_perms.csv', 'hist_lines': 'hist_lines.csv', 'sit': W + 'v2/data/sit_w13_v2.csv',
       'outlook': 'outlook_w13.csv', 'nflctx': 'nflctx_w13.csv', 'nba_lines': '../nba/nba_lines.csv', 'nba_sit': '../nba/nba_sit.csv',
-      'nba_outlook': '../nba/nba_outlook.csv', 'nba_ctx': '../nba/nba_ctx.csv', 'pick_prices': 'pick_prices_w7.csv', 'nba_results': '../nba/nba_results.csv',
+      'nba_outlook': '../nba/nba_outlook.csv', 'nba_ctx': '../nba/nba_ctx.csv', 'pick_prices': 'pick_prices.csv', 'nba_results': '../nba/nba_results.csv',
       'proj': 'proj_w13.csv', 'bt_weeks': 'bt_weeks.csv', 'bt_props': 'bt_props.csv', 'mom_summary': 'mom_summary.csv', 'team_mom': 'team_mom.csv',
       'defhist': 'defhist_w13.csv', 'cats': 'cats.csv', 'research': 'research.csv', 'inj': W + 'v2/data/inj_w13.csv',
       'card_bt': 'card_bt.csv', 'card_bt_sum': 'card_bt_sum.csv', 'final_record': 'final_record.csv', 'frec': 'frec.csv'}
