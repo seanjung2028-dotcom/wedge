@@ -316,11 +316,13 @@ def main():
     rec, pub_certs = public_record(ds['results'], set(certs))
     # round 26: the final-line record is public in full (Results is open to everyone; Home links to it, losses included)
     pub = json.dumps({'ds': {'results': rec, 'frec': ds['frec'], 'final_record': ds['final_record'], 'card_bt_sum': ds['card_bt_sum']}, 'certs': {'picks': pub_certs}, 'analysts': {'order': a.get('order', []), 'picks': {}}}, ensure_ascii=False, separators=(',', ':'))
-    T1 = f'p/t1/{hx(full)[:16]}/data.json'; protect(T1, full, 'application/json; charset=utf-8', 1)
+    # PSALT rotates every paid-file URL (Sun Dec 6: the paywall went on, so copies browsers cached while the site was open stop matching)
+    PSALT = 'g1'
+    T1 = f'p/t1/{hx(PSALT + full)[:16]}/data.json'; protect(T1, full, 'application/json; charset=utf-8', 1)
     put('data/public.json', pub)
     # the card: Inner Circle gets it whole; everyone else gets the games and scores only
     fin_full = fix(open(SRC + 'final.js').read()); brain_full = fix(open(SRC + 'brain.js').read())
-    T2 = f'p/t2/{hx(fin_full + brain_full)[:16]}/'
+    T2 = f'p/t2/{hx(PSALT + fin_full + brain_full)[:16]}/'
     protect(T2 + 'final.js', fin_full, 'application/javascript; charset=utf-8', 2); protect(T2 + 'brain.js', brain_full, 'application/javascript; charset=utf-8', 2)
     write_manifest()
     card_obj = read_js_obj(SRC + 'final.js', 'WZ_FINAL'); CARD_AT = card_obj.get('at', '')
