@@ -291,7 +291,10 @@ def grade(c, x):
     c = json.loads(json.dumps(c)); a, h = c['game'].split(' @ ')
     c['status'] = 'Final'; c['score'] = f"{a} {int(x.away_score)}, {h} {int(x.home_score)}"
     COLS = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'), 'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries'), 'passing attempts': ('attempts', 'pass att')}
+    VOIDS = json.load(open(W + 'bt/w13_record/voids_w13.json'))['lines'] if os.path.exists(W + 'bt/w13_record/voids_w13.json') else {}
     for p in c['plays']:
+        if f"{c['game']}|{p['line']}" in VOIDS:   # dropped for injury reasons (owner, Mon Dec 7): void, not counted
+            p['result'] = {'outcome': 'Void', 'actual': None, 'text': VOIDS[f"{c['game']}|{p['line']}"], 'profit_c': 0, 'void': 'injury'}; continue
         m = re.search(r'(\d+)\+? (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr']) or re.search(r'under (\d+) (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr'])
         k = int(m.group(1)); col, unit = COLS[m.group(2)]
         s_ = ST10[ST10.player_display_name == p['player']]

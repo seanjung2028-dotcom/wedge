@@ -1,0 +1,12 @@
+{
+ "rule": "Week 13 lines dropped for injury reasons (owner, Mon Dec 7): (1) the line's own player left the game injured; (2) a teammate in the same unit whose status resolved after our last update against what the research assumed; (3) lines on a team whose starting quarterback left injured on the first drive. Dropped lines are void: shown on the card, not counted in the record, win or lose.",
+ "lines": {
+  "CIN @ CLE|Ja'Marr Chase under 100 receiving yards (No)": "Void: Tee Higgins was ruled out after our last update (the research expected him to play).",
+  "DET @ ATL|Jahmyr Gibbs 80+ rushing yards (Yes)": "Void: Gibbs left with an ankle injury and didn't return.",
+  "MIA @ DEN|Jonah Coleman 2+ receptions (Yes)": "Void: RJ Harvey was active after our last update, splitting the backfield's targets.",
+  "WSH @ TEN|Jayden Daniels 20+ rushing yards (Yes)": "Void: Daniels was injured on the first drive and ruled out.",
+  "WSH @ TEN|Jacory Croskey-Merritt under 15 receiving yards (No)": "Void: Washington's starting quarterback (Jayden Daniels) left injured on the first drive.",
+  "WSH @ TEN|Austin Ekeler 15+ rushing yards (Yes)": "Void: Washington's starting quarterback (Jayden Daniels) left injured on the first drive.",
+  "CIN @ CLE|Harold Fannin Jr. under 60 receiving yards (No)": "Void: Denzel Boston played after our last update (the research expected him to sit)."
+ }
+}

@@ -38,10 +38,12 @@ import os
 _SN = os.path.join(os.path.dirname(STATS), 'snap_counts_2026.csv')
 PLAYED = {r.player: r.team for r in pd.read_csv(_SN).query('week == 13 and offense_snaps > 0').itertuples(index=False)} if os.path.exists(_SN) else {}
 REC = pd.read_csv(W + 'rh/final_record.csv'); REC = REC[~((REC.week == 13) & (REC.source == 'Week 13 card'))]
-rows, pending = [], []
+rows, pending, voided = [], [], []
+VOID = json.load(open(W + 'bt/w13_record/voids_w13.json'))['lines']   # dropped for injury reasons (owner, Mon Dec 7): not counted, win or lose
 for c in cards:
     for p in c.get('plays', []):
         if p['decision'] != 'Final line': continue
+        if f"{c['game']}|{p['line']}" in VOID: voided.append(p['line']); continue
         m = re.search(r'(under )?(\d+)\+? (rush \+ rec yards|rushing attempts|rushing yards|receiving yards|receptions)', p['thr']); k = int(m.group(2)); col, unit = COL[m.group(3)]
         r = s[s.player_display_name == p['player']]
         if len(r): v, team = float((r.iloc[0].rushing_yards or 0) + (r.iloc[0].receiving_yards or 0) if col == 'rr' else (r.iloc[0][col] or 0)), core.fx(r.iloc[0].team)
@@ -68,4 +70,4 @@ SUM.loc[i, ['label', 'wins', 'losses', 'win_pct', 'avg_price', 'needed', 'profit
 SUM.to_csv(W + 'rh/card_bt_sum.csv', index=False)
 pd.DataFrame([{'wins': w_, 'losses': n - w_, 'win_pct': round(100 * w_ / n, 1), 'roi_pct': round(100 * prof / cost, 1), 'profit_c': int(prof), 'thru': thru, 'weeks': lab}]).to_csv(W + 'rh/frec.csv', index=False)
 print(f'final record {w_}-{n - w_} ({round(100 * w_ / n, 1)}%), {int(prof):+}c, ROI {round(100 * prof / cost, 1)}%, weeks {lab}; Week 13 added {len(rows)}: '
-      f"{sum(r['outcome'] == 'Won' for r in rows)}-{sum(r['outcome'] == 'Lost' for r in rows)} {sum(r['profit_c'] for r in rows):+}c; pending {pending}")
+      f"{sum(r['outcome'] == 'Won' for r in rows)}-{sum(r['outcome'] == 'Lost' for r in rows)} {sum(r['profit_c'] for r in rows):+}c; pending {pending}; void {voided}")

@@ -8,6 +8,7 @@ Sun Dec 6, 3:00 PM: re-priced Sunday night's HOU @ PIT and Monday's DAL @ SEA; t
 Sun Dec 6, 6:40 PM: graded the 3:05 and 3:25 PM games (MIA @ DEN, PHI @ ARI, CAR @ MIN, BUF @ NE) from ESPN's final box scores; every Sunday daytime game is graded.
 Sun Dec 6, 6:50 PM: after the daytime losses, rules v3.1 (a final needs our number 5+ points above the price) and a calibration of our number by line type; HOU @ PIT and DAL @ SEA re-priced with inactives.
 Mon Dec 7, 8:05 AM: rules v3.2 set by the owner: probability first, price second (a final drops only over 75¢ or when priced above our own number); HOU @ PIT graded from ESPN's box score; DAL @ SEA re-priced.
+Mon Dec 7, 9:30 AM: seven Week 13 lines dropped for injury reasons (void, not counted): Chase, Gibbs, Jonah Coleman, Daniels, Croskey-Merritt and the leans on Ekeler and Fannin.
 History stays as written: 'Since Week 10 (v6)', 'Weeks 7–11', and the rules copy that says the current rules began on Sunday of Week 12."""
 import re
 CHK = 'Mon Dec 7 at 8:02 AM CT'
