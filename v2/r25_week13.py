@@ -6,10 +6,11 @@ Sun Dec 6: Sunday re-check on Sunday's prices, injuries and kickoff forecast; Mo
 Sun Dec 6, 8:25 AM: re-pull of prices, injuries (game-day reports), forecast and spreads; the folder's Injury Report now reads this week's ESPN list and official practice reports.
 Sun Dec 6, 3:00 PM: re-priced Sunday night's HOU @ PIT and Monday's DAL @ SEA; the games that had kicked off keep the 8:25 AM card; Sunday's finished games graded from ESPN's final box scores.
 Sun Dec 6, 6:40 PM: graded the 3:05 and 3:25 PM games (MIA @ DEN, PHI @ ARI, CAR @ MIN, BUF @ NE) from ESPN's final box scores; every Sunday daytime game is graded.
+Sun Dec 6, 6:50 PM: after the daytime losses, rules v3.1 (a final needs our number 5+ points above the price) and a calibration of our number by line type; HOU @ PIT and DAL @ SEA re-priced with inactives.
 History stays as written: 'Since Week 10 (v6)', 'Weeks 7–11', and the rules copy that says the current rules began on Sunday of Week 12."""
 import re
-CHK = 'Sun Dec 6 at 3:00 PM CT'
-INJ = 'Sun Dec 6 at 3:01 PM CT'
+CHK = 'Sun Dec 6 at 6:47 PM CT'
+INJ = 'Sun Dec 6 at 6:47 PM CT'
 KEEP = ['Since Week 10 (v6)', 'Weeks 7–11', 'Weeks 7-11', 'Sunday of Week 12', 'Week 12 Sunday', 'Wednesday–Friday of Week 12', 'Weeks 1–10, 12']
 
 
@@ -24,10 +25,10 @@ def apply(s, js):
     jr("const CERT_WEEK = 'w12';", "const CERT_WEEK = 'w13';", 1)
     jr("{ week: 12, game:", "{ week: 13, game:", 2)
     sr("Kalshi prices checked Mon Nov 30 at 6:49 PM CT for Monday’s game and Sat Nov 28 at 6:41 PM CT for Sunday’s; Wednesday’s through Friday’s five games keep Tuesday’s card (prices checked Tue Nov 24 at 2:39 PM CT).",
-       f"Kalshi prices checked {CHK} for Sunday night’s HOU @ PIT and Monday’s DAL @ SEA; Sunday’s noon and afternoon games keep the card as posted before kickoff (prices checked Sun Dec 6 at 8:25 AM CT). "
+       f"Kalshi prices checked {CHK} for Sunday night’s HOU @ PIT and Monday’s DAL @ SEA; Sunday’s noon and afternoon games keep the card as posted before kickoff (prices checked Sun Dec 6 at 8:25 AM CT), and every one of them is graded. "
        "Thursday’s KC @ LAR is final (KC 17, LAR 10), and Sunday’s finished games are graded from ESPN’s final box scores until nflverse posts its stats. Every game has its research pass: Sunday’s on Friday’s final designations and game-day reports, Monday’s on Saturday’s.")
     sr("Injury designations: ESPN, Sat Nov 28 at 6:42 PM CT (Friday’s final designations and Saturday’s moves), and Mon Nov 30 at 6:55 PM CT for Monday’s inactives; lines for players ruled out are off the board.",
-       f"Injury designations: ESPN, {INJ} (final designations: Friday for Sunday’s games, Saturday for Monday’s; game-day reports through Sunday afternoon); lines for players ruled out are off the board.")
+       f"Injury designations: ESPN, {INJ} (final designations: Friday for Sunday’s games, Saturday for Monday’s; game-day reports and Sunday night's inactives); lines for players ruled out are off the board.")
     out = []
     for v in (s, js):
         for i, k in enumerate(KEEP): v = v.replace(k, f'@@K{i}@@')

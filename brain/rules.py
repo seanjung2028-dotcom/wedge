@@ -27,8 +27,13 @@ Wedge's own bars (the prompt has no fixed numbers, so these are Wedge's conversi
 The research checks (role, game script, late work) and the hand research still veto a line, as in v1."""
 import sys as _sys
 _sys.path.insert(0, '/home/claude/wedger/brain'); import sig as SIG
-VERSION = 'v3'
+VERSION = 'v3.1'
 SINCE = 'Week 12 Sunday'
+# v3.1 (Sun Dec 6, after Week 13's Sunday daytime games; the owner asked to learn from the losses): a final also needs room against the
+# price. Graded finals, Weeks 12-13, with our middle under 5 points above the price: 72 lines, 66% won at an average 73.5c (-492c);
+# 5+ points: 13 lines, 85% won (+166c). EDGE = 0 restores v3.
+EDGE = 5          # points: our middle number minus the price (cents), for a path-A final
+EDGE_SINCE = 'Week 13 Sunday night'
 CAP = 75          # cents, the ask
 BAR = 70          # percent chance
 FLOOR = 50        # cents: the lowest price path B can use (2.0x)
@@ -57,7 +62,9 @@ def decide(x, stat, backup=None, status=''):
     if x['ask'] > CAP: return 'Pass', f"Likely enough (ours {x['lo']:.0f}–{x['hi']:.0f}%) but priced {x['ask']}¢, above the {CAP}¢ cap."
     hold = qb_hold(stat, backup)
     if status == 'Questionable': hold = (f"Only if he plays (questionable). " + hold).strip()
-    if x['lo'] >= BAR and not hold: return 'Final line', ''
+    thin = x['mid'] - x['ask'] < EDGE
+    if x['lo'] >= BAR and not hold and not thin: return 'Final line', ''
+    if thin: hold = (hold + f" Priced about right: our middle ({x['mid']:.0f}%) is under {EDGE} points above the {x['ask']}¢ price; a final needs {x['ask'] + EDGE}%.").strip()
     if x['lo'] < BAR: hold = (hold + f" Our low end is {int(x['lo'])}%; a final needs {BAR}%.").strip()
     return 'Conditional lean', hold
 
@@ -199,12 +206,12 @@ def order_passed(passed, n=8):
 
 
 TEXT = {   # page copy for the method, one source for the site, the docs and the README
-    'final': f"Final line: even the low end of our range gives it a {BAR}%+ chance, it passes every research check, and it costs {CAP}¢ or less. "
+    'final': f"Final line: even the low end of our range gives it a {BAR}%+ chance, our middle number is at least {EDGE} points above the price, it passes every research check, and it costs {CAP}¢ or less. "
              f"A line priced {FLOOR}–{CAP}¢ under the bar can also be one, but only when our number is significantly above what the price needs (95% confidence, judged on how much of our model's edge has held up in graded weeks).",
     'lean': f"Lean: our middle number gives it a {BAR}%+ chance and it passes every check, but the low end dips under {BAR}% or one named condition is open.",
     'passed': f"Considered and passed: likely enough by our number but failed a check or the research, priced above {CAP}¢, or a sixth line in one game.",
     'research': "Research comes first: each game is read from the matchup out (both offense-defense pairings, each player's current role and recent form against his baseline, team analysts, coaching comments and film breakdowns), then compared with the board.",
     'markets': "Markets: rushing and receiving ladders carry our number; passing, attempts, touchdowns, spreads, team totals and team sacks are read at the market's own number and reach the card only on a research case. Individual sacks are never used.",
-    'value': "Price comes second: each line shows what the price needs against our number, but that read never moves a line up or down the card.",
+    'value': f"Price counts: a final needs our middle number at least {EDGE} points above the price (from {EDGE_SINCE}; graded finals with less room than that won 66% of the time at an average price of 73¢, which loses money). A line that is likely but priced about right stays a lean.",
     'qb': "Games with a backup quarterback stay on the board; his team's receiving lines stay leans until he has started two of its last three games.",
 }

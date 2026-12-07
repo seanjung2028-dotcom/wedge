@@ -759,3 +759,13 @@ _pp('HOU @ PIT', 'Germie Bernard', 'Yes', 'Research pass: 0 and 1 catch in two o
 RESEARCH[('SF @ NYG', 'Malik Nabers under 80 receiving yards (No)')] = _r([
     'Under 80 in each of his last five (43–77) while the heel has limited him; he is questionable but likely to play.',
     'Against it: under 80 in only 7 of 11 games, with 111–165 in four straight games earlier.'], [ESPN, NFLV, SNAP])
+# Sun Dec 6, 6:47 PM CT re-price (rules v3.1: a final needs our middle 5+ points above the price). New HOU @ PIT leans; all receivers active.
+RESEARCH[('HOU @ PIT', 'Jaylen Warren under 30 receiving yards (No)')] = _r([
+    'Under 30 in each of his last three games (26, 1, 0) as his snaps settled near two-thirds, and with Mason Rudolph starting and gusts near 40 mph the plan leans on short runs.',
+    'Against it: 33 to 49 in four games and 87 once, and wet games push quick throws to the backs.'], [ESPN, NFLV, SNAP, WX])
+RESEARCH[('HOU @ PIT', 'Dalton Schultz under 40 receiving yards (No)')] = _r([
+    'Under 40 in 8 of 11 games and 11, 11 and 26 in his last three; Tank Dell and Marvin Harrison Jr. are active, so the targets spread out, and rain with gusts near 40 mph is expected.',
+    'Against it: Kayshon Boutte and Nikko Remigio are out, 42 and 45 in two of his last five, and 140 once.'], [ESPN, NFLV, SNAP, WX])
+RESEARCH[('HOU @ PIT', 'Xavier Hutchinson 10+ receiving yards (Yes)')] = _r([
+    '10+ in all 11 games while playing about 80% of the snaps.',
+    'Against it: 11 and 13 in two of his last three on three targets each, Dell and Harrison are back, and rain with gusts near 40 mph is expected.'], [ESPN, NFLV, SNAP, WX])

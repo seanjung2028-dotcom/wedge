@@ -3844,8 +3844,8 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,ATL,13,00-0040432,WR,Beaux Collins,Beaux,Collins,Concussion,,Questionable,,,,2026-12-06
 2026,REG,REG,ATL,13,00-0032392,TE,Austin Hooper,Austin,Hooper,Head,,Questionable,,,,2026-12-06
 2026,REG,REG,ATL,13,00-0039002,S,Sydney Brown,Sydney,Brown,Calf,,Questionable,,,,2026-12-06
-2026,REG,REG,ATL,13,00-0039917,QB,Michael Penix Jr.,Michael,Jr.,Shoulder,,Out,,,,2026-12-06
 2026,REG,REG,ATL,13,00-0041194,QB,Jack Strand,Jack,Strand,Coach's Decision,,Out,,,,2026-12-06
+2026,REG,REG,ATL,13,00-0039917,QB,Michael Penix Jr.,Michael,Jr.,Shoulder,,Questionable,,,,2026-12-06
 2026,REG,REG,ATL,13,00-0040687,OL,Cameron Williams,Cameron,Williams,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,ATL,13,00-0040077,CB,Robert Longerbeam,Robert,Longerbeam,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,ATL,13,00-0037741,WR,Jahan Dotson,Jahan,Dotson,Hamstring,,Out,,,,2026-12-06
@@ -3857,6 +3857,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,BAL,13,,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee,,Out,,,,2026-12-01
 2026,REG,REG,BAL,13,,PK,Tyler Loop,Tyler,Loop,Groin,,Out,,,,2026-12-01
 2026,REG,REG,BAL,13,,QB,Lamar Jackson,Lamar,Jackson,Thumb,,Out,,,,2026-11-30
+2026,REG,REG,BUF,13,00-0037254,LB,Terrel Bernard,Terrel,Bernard,Hip,,Questionable,,,,2026-12-06
 2026,REG,REG,BUF,13,00-0040724,DT,T.J. Sanders,T.J.,Sanders,Shoulder,,Out,,,,2026-12-06
 2026,REG,REG,BUF,13,00-0039901,WR,Keon Coleman,Keon,Coleman,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,BUF,13,00-0041086,S,Jalon Kilgore,Jalon,Kilgore,Coach's Decision,,Out,,,,2026-12-06
@@ -3870,6 +3871,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,CAR,13,00-0040458,DT,TeRah Edwards,TeRah,Edwards,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,CAR,13,00-0039342,WR,Xavier Legette,Xavier,Legette,Knee,,Out,,,,2026-12-02
 2026,REG,REG,CAR,13,00-0036944,CB,Jaycee Horn,Jaycee,Horn,Quadriceps,,Out,,,,2026-12-01
+2026,REG,REG,CHI,13,00-0039918,QB,Caleb Williams,Caleb,Williams,Finger,,Questionable,,,,2026-12-06
 2026,REG,REG,CHI,13,00-0037129,CB,Josh Blackwell,Josh,Blackwell,Ankle,,Questionable,,,,2026-12-06
 2026,REG,REG,CHI,13,00-0028986,QB,Case Keenum,Case,Keenum,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,CHI,13,00-0038111,CB,Kyler Gordon,Kyler,Gordon,Shoulder,,Out,,,,2026-12-06
@@ -3885,8 +3887,8 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,CIN,13,00-0041118,DT,Landon Robinson,Landon,Robinson,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,CIN,13,00-0034446,CB,Jalen Davis,Jalen,Davis,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,CIN,13,00-0040738,LB,Demetrius Knight Jr.,Demetrius,Jr.,Knee,,Out,,,,2026-12-05
-2026,REG,REG,CLE,13,00-0040784,RB,Quinshon Judkins,Quinshon,Judkins,Undisclosed,,Questionable,,,,2026-12-06
-2026,REG,REG,CLE,13,00-0040579,LB,Carson Schwesinger,Carson,Schwesinger,Ankle,,Questionable,,,,2026-12-06
+2026,REG,REG,CLE,13,00-0040579,LB,Carson Schwesinger,Carson,Schwesinger,Lower Leg,,Out,,,,2026-12-06
+2026,REG,REG,CLE,13,00-0041115,CB,Toriano Pride Jr.,Toriano,Jr.,Concussion,,Questionable,,,,2026-12-06
 2026,REG,REG,CLE,13,00-0041092,QB,Taylen Green,Taylen,Green,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,CLE,13,00-0039920,WR,Malachi Corley,Malachi,Corley,Quadriceps,,Out,,,,2026-12-06
 2026,REG,REG,CLE,13,00-0036287,CB,Noah Igbinoghene,Noah,Igbinoghene,Coach's Decision,,Out,,,,2026-12-06
@@ -3911,7 +3913,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,DEN,13,00-0040240,TE,Caleb Lohner,Caleb,Lohner,Foot,,Out,,,,2026-12-05
 2026,REG,REG,DEN,13,00-0040153,DE,Sai'vion Jones,Sai'vion,Jones,Hamstring,,Out,,,,2026-11-27
 2026,REG,REG,DET,13,00-0039139,RB,Jahmyr Gibbs,Jahmyr,Gibbs,Ankle,,Questionable,,,,2026-12-06
-2026,REG,REG,DET,13,00-0036880,OT,Penei Sewell,Penei,Sewell,Knee,,Questionable,,,,2026-12-06
+2026,REG,REG,DET,13,00-0036880,OT,Penei Sewell,Penei,Sewell,Knee - MCL,,Questionable,,,,2026-12-06
 2026,REG,REG,DET,13,00-0041441,DE,Derrick Moore,Derrick,Moore,Ankle,,Out,,,,2026-12-06
 2026,REG,REG,DET,13,00-0038841,CB,Nick Whiteside,Nick,Whiteside,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,DET,13,00-0039862,CB,Ennis Rakestraw Jr.,Ennis,Jr.,Shoulder,,Out,,,,2026-12-06
@@ -3919,7 +3921,6 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,DET,13,00-0037289,LB,Malcolm Rodriguez,Malcolm,Rodriguez,Ankle,,Out,,,,2026-12-06
 2026,REG,REG,DET,13,00-0037197,RB,Isiah Pacheco,Isiah,Pacheco,Back,,Out,,,,2026-12-05
 2026,REG,REG,DET,13,00-0039018,LB,Jack Campbell,Jack,Campbell,Neck,,Out,,,,2026-12-01
-2026,REG,REG,GB,13,00-0040667,WR,Matthew Golden,Matthew,Golden,Ankle,,Questionable,,,,2026-12-06
 2026,REG,REG,GB,13,00-0036551,G,Aaron Banks,Aaron,Banks,Elbow,,Questionable,,,,2026-12-06
 2026,REG,REG,GB,13,00-0029592,G,Kevin Zeitler,Kevin,Zeitler,Back,,Out,,,,2026-12-06
 2026,REG,REG,GB,13,00-0039811,RB,MarShawn Lloyd,MarShawn,Lloyd,Coach's Decision,,Out,,,,2026-12-06
@@ -3928,13 +3929,14 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,GB,13,00-0039272,G,Donovan Jennings,Donovan,Jennings,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,GB,13,00-0036284,G,Mekhi Becton,Mekhi,Becton,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,GB,13,00-0037094,DT,Jonathan Ford,Jonathan,Ford,Calf,,Out,,,,2026-12-06
-2026,REG,REG,HOU,13,00-0038977,WR,Tank Dell,Tank,Dell,Shoulder,,Questionable,,,,2026-12-06
-2026,REG,REG,HOU,13,00-0039849,WR,Marvin Harrison Jr.,Marvin,Jr.,Hamstring,,Questionable,,,,2026-12-06
+2026,REG,REG,HOU,13,00-0038519,WR,Nikko Remigio,Nikko,Remigio,Concussion,,Out,,,,2026-12-06
+2026,REG,REG,HOU,13,00-0034836,OT,Braden Smith,Braden,Smith,Coach's Decision,,Out,,,,2026-12-06
+2026,REG,REG,HOU,13,00-0034399,G,Wyatt Teller,Wyatt,Teller,Coach's Decision,,Out,,,,2026-12-06
+2026,REG,REG,HOU,13,00-0039857,OT,Blake Fisher,Blake,Fisher,Coach's Decision,,Out,,,,2026-12-06
+2026,REG,REG,HOU,13,00-0037457,LB,Jake Hansen,Jake,Hansen,Back,,Out,,,,2026-12-06
+2026,REG,REG,HOU,13,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring,,Out,,,,2026-12-06
+2026,REG,REG,HOU,13,00-0038608,WR,Kayshon Boutte,Kayshon,Boutte,Hip,,Out,,,,2026-12-06
 2026,REG,REG,HOU,13,,LB,Jake Hummel,Jake,Hummel,Abdomen,,Out,,,,2026-12-05
-2026,REG,REG,HOU,13,00-0037457,LB,Jake Hansen,Jake,Hansen,Back,,Out,,,,2026-12-05
-2026,REG,REG,HOU,13,00-0038519,WR,Nikko Remigio,Nikko,Remigio,Concussion,,Out,,,,2026-12-05
-2026,REG,REG,HOU,13,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring,,Out,,,,2026-12-05
-2026,REG,REG,HOU,13,00-0038608,WR,Kayshon Boutte,Kayshon,Boutte,Hip,,Out,,,,2026-12-04
 2026,REG,REG,HOU,13,00-0035166,LB,Azeez Al-Shaair,Azeez,Al-Shaair,Groin,,Out,,,,2026-12-01
 2026,REG,REG,IND,13,,DT,Jerry Tillery,Jerry,Tillery,Calf,,Out,,,,2026-12-01
 2026,REG,REG,IND,13,,OT,Jalen Travis,Jalen,Travis,Knee,,Out,,,,2026-12-01
@@ -3983,7 +3985,6 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,LAC,13,00-0038573,WR,Derius Davis,Derius,Davis,Concussion,,Out,,,,2026-12-06
 2026,REG,REG,LAC,13,00-0038553,LB,Daiyan Henley,Daiyan,Henley,Knee,,Out,,,,2026-12-06
 2026,REG,REG,LAC,13,00-0041550,WR,Brenen Thompson,Brenen,Thompson,Hamstring,,Out,,,,2026-12-06
-2026,REG,REG,LAC,13,00-0037009,OT,Rashawn Slater,Rashawn,Slater,Ankle,,Out,,,,2026-12-01
 2026,REG,REG,LA,13,00-0033868,DE,Myles Garrett,Myles,Garrett,Hamstring,,Questionable,,,,2026-12-06
 2026,REG,REG,LA,13,00-0031381,WR,Davante Adams,Davante,Adams,Hamstring,,Out,,,,2026-12-06
 2026,REG,REG,LA,13,00-0039059,P,Ethan Evans,Ethan,Evans,Knee,,Questionable,,,,2026-12-05
@@ -3994,6 +3995,8 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,LA,13,00-0036237,DE,Larrell Murchison,Larrell,Murchison,Coach's Decision,,Out,,,,2026-12-03
 2026,REG,REG,LA,13,00-0041421,LB,Darryl Peterson III,Darryl,III,Coach's Decision,,Out,,,,2026-12-03
 2026,REG,REG,LA,13,00-0036093,G,Bill Murray,Bill,Murray,Achilles,,Out,,,,2026-11-29
+2026,REG,REG,MIA,13,00-0041159,DE,Rodney McGraw,Rodney,McGraw,Ankle,,Questionable,,,,2026-12-06
+2026,REG,REG,MIA,13,00-0041579,TE,Seydou Traore,Seydou,Traore,Calf,,Questionable,,,,2026-12-06
 2026,REG,REG,MIA,13,00-0036362,LB,Willie Gay Jr.,Willie,Jr.,Neck,,Out,,,,2026-12-06
 2026,REG,REG,MIA,13,,CB,JuJu Brents,JuJu,Brents,Neck,,Out,,,,2026-12-06
 2026,REG,REG,MIA,13,00-0032065,P,Bradley Pinion,Bradley,Pinion,Groin,,Out,,,,2026-12-06
@@ -4004,6 +4007,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,MIA,13,00-0038128,QB,Malik Willis,Malik,Willis,Abdomen,,Out,,,,2026-12-04
 2026,REG,REG,MIA,13,00-0034779,LB,Ronnie Harrison Jr.,Ronnie,Jr.,Wrist,,Out,,,,2026-12-01
 2026,REG,REG,MIA,13,00-0039880,WR,Malik Washington,Malik,Washington,Knee - ACL,,Out,,,,2026-12-01
+2026,REG,REG,MIN,13,00-0035272,LB,Andrew Van Ginkel,Andrew,Ginkel,Shoulder,,Questionable,,,,2026-12-06
 2026,REG,REG,MIN,13,00-0040506,WR,Myles Price,Myles,Price,Groin,,Out,,,,2026-12-06
 2026,REG,REG,MIN,13,00-0032950,QB,Carson Wentz,Carson,Wentz,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,MIN,13,00-0036222,CB,Isaiah Rodgers,Isaiah,Rodgers,Thigh,,Out,,,,2026-12-06
@@ -4027,7 +4031,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,NO,13,00-0040539,OT,Easton Kilty,Easton,Kilty,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,NO,13,00-0038601,OT,Asim Richards,Asim,Richards,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,NO,13,00-0039388,LB,Jaylan Ford,Jaylan,Ford,Coach's Decision,,Out,,,,2026-12-06
-2026,REG,REG,NYG,13,00-0041462,CB,Colton Hood,Colton,Hood,Concussion,,Out,,,,2026-12-06
+2026,REG,REG,NYG,13,00-0041462,CB,Colton Hood,Colton,Hood,Concussion,,Questionable,,,,2026-12-06
 2026,REG,REG,NYG,13,00-0041505,OT,Francis Mauigoa,Francis,Mauigoa,Neck,,Out,,,,2026-12-06
 2026,REG,REG,NYG,13,00-0040677,LB,Abdul Carter,Abdul,Carter,Neck,,Out,,,,2026-12-06
 2026,REG,REG,NYG,13,00-0039847,TE,Theo Johnson,Theo,Johnson,Coach's Decision,,Out,,,,2026-12-06
@@ -4040,6 +4044,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,NYJ,13,,WR,Omar Cooper Jr.,Omar,Jr.,Ankle,,Out,,,,2026-12-01
 2026,REG,REG,NYJ,13,,LB,David Bailey,David,Bailey,Knee,,Questionable,,,,2026-12-01
 2026,REG,REG,NYJ,13,,DT,David Onyemata,David,Onyemata,Abdomen,,Out,,,,2026-11-29
+2026,REG,REG,PHI,13,00-0039826,LB,Jeremiah Trotter Jr.,Jeremiah,Jr.,Concussion,,Questionable,,,,2026-12-06
 2026,REG,REG,PHI,13,00-0040891,QB,Cole Payton,Cole,Payton,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,PHI,13,00-0032580,CB,Jonathan Jones,Jonathan,Jones,Ankle,,Out,,,,2026-12-06
 2026,REG,REG,PHI,13,00-0040017,OT,Ajani Cornelius,Ajani,Cornelius,Coach's Decision,,Out,,,,2026-12-06
@@ -4048,13 +4053,16 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,PHI,13,00-0034351,TE,Dallas Goedert,Dallas,Goedert,Shoulder,,Out,,,,2026-12-06
 2026,REG,REG,PHI,13,00-0038555,RB,Tank Bigsby,Tank,Bigsby,Abdomen,,Out,,,,2026-12-05
 2026,REG,REG,PHI,13,00-0036389,QB,Jalen Hurts,Jalen,Hurts,Calf,,Out,,,,2026-12-05
-2026,REG,REG,PIT,13,00-0036252,WR,Michael Pittman Jr.,Michael,Jr.,Foot,,Questionable,,,,2026-12-06
-2026,REG,REG,PIT,13,00-0036894,TE,Pat Freiermuth,Pat,Freiermuth,Illness,,Questionable,,,,2026-12-06
-2026,REG,REG,PIT,13,00-0040160,LB,Jack Sawyer,Jack,Sawyer,Knee,,Out,,,,2026-12-05
-2026,REG,REG,PIT,13,00-0036504,CB,Brandin Echols,Brandin,Echols,Quadriceps,,Out,,,,2026-12-05
+2026,REG,REG,PIT,13,00-0041565,QB,Drew Allar,Drew,Allar,Coach's Decision,,Out,,,,2026-12-07
+2026,REG,REG,PIT,13,00-0040160,LB,Jack Sawyer,Jack,Sawyer,Knee,,Out,,,,2026-12-07
+2026,REG,REG,PIT,13,00-0041397,WR,Kaden Wetjen,Kaden,Wetjen,Coach's Decision,,Out,,,,2026-12-07
+2026,REG,REG,PIT,13,00-0037274,DT,Esezi Otomewo,Esezi,Otomewo,Coach's Decision,,Out,,,,2026-12-07
+2026,REG,REG,PIT,13,00-0041490,RB,Eli Heidenreich,Eli,Heidenreich,Coach's Decision,,Out,,,,2026-12-07
+2026,REG,REG,PIT,13,00-0036504,CB,Brandin Echols,Brandin,Echols,Quadriceps,,Out,,,,2026-12-07
 2026,REG,REG,PIT,13,00-0034277,S,DeShon Elliott,DeShon,Elliott,Knee,,Out,,,,2026-12-03
 2026,REG,REG,PIT,13,00-0040678,DT,Derrick Harmon,Derrick,Harmon,Foot,,Out,,,,2026-12-01
-2026,REG,REG,SF,13,00-0039360,S,Malik Mustapha,Malik,Mustapha,Forearm,,Questionable,,,,2026-12-06
+2026,REG,REG,SF,13,00-0039360,S,Malik Mustapha,Malik,Mustapha,Forearm,,Out,,,,2026-12-06
+2026,REG,REG,SF,13,00-0040711,DT,C.J. West,C.J.,West,Knee,,Questionable,,,,2026-12-06
 2026,REG,REG,SF,13,00-0039351,G,Dominick Puni,Dominick,Puni,Knee,,Out,,,,2026-12-06
 2026,REG,REG,SF,13,00-0040589,QB,Kurtis Rourke,Kurtis,Rourke,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,SF,13,00-0035719,WR,Deebo Samuel Sr.,Deebo,Sr.,Shoulder,,Out,,,,2026-12-06
@@ -4084,7 +4092,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,TEN,13,00-0038407,CB,Jaylon Jones,Jaylon,Jones,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,TEN,13,00-0040705,WR,Chimere Dike,Chimere,Dike,Shoulder,,Out,,,,2026-12-05
 2026,REG,REG,TEN,13,00-0040190,G,Jackson Slater,Jackson,Slater,Foot,,Out,,,,2026-12-05
-2026,REG,REG,WAS,13,00-0039910,QB,Jayden Daniels,Jayden,Daniels,Ankle,,Out,,,,2026-12-06
+2026,REG,REG,WAS,13,00-0039910,QB,Jayden Daniels,Jayden,Daniels,Ankle,,Questionable,,,,2026-12-06
 2026,REG,REG,WAS,13,00-0041117,QB,Athan Kaliakmanis,Athan,Kaliakmanis,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,WAS,13,00-0041178,RB,Robert Henry Jr.,Robert,Jr.,Coach's Decision,,Out,,,,2026-12-06
 2026,REG,REG,WAS,13,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee - Meniscus,,Out,,,,2026-12-06

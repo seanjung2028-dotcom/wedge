@@ -51,6 +51,9 @@ STATUS = {}
 for r in INJ.itertuples(index=False):
     STATUS[(core.nn(r.full_name), fx(r.team))] = r.report_status
 def status(name, team): return STATUS.get((core.nn(name), team), '')
+# Sun Dec 6 post-mortem: Wedge % gets an offset by position x market x side from the graded record (bt/fit_cat_cal.py); W13_CALCAT=0 turns it off.
+CALCAT = json.load(open(W + 'bt/cal_cat.json'))['cells'] if os.environ.get('W13_CALCAT', '1') == '1' else {}
+POSN = pd.read_csv(W + os.environ.get('W13_RES', 'res1205') + '/stats_player_week_2026.csv', low_memory=False, usecols=['player_display_name', 'position']).groupby('player_display_name').position.last().to_dict()
 # --- player game logs (2026, before Week 13)
 def logs(pid, stat):
     s = ST[(ST.player_id == pid) & (ST.week < 13)].sort_values('week')
@@ -126,6 +129,8 @@ for (code, name, stat), rungs, early in [(k_, v_, False) for k_, v_ in LAD.items
             if not (3 < ask < 97): continue
             if side == 'Yes': p, lo, hi, mk = d['p'], d['lo'], d['hi'], mid
             else: p, lo, hi, mk = 100 - d['p'], 100 - d['hi'], 100 - d['lo'], 100 - mid
+            off = CALCAT.get(f"{POSN.get(name, '')}|{stat}|{side}", {}).get('offset', 0.0)   # post-mortem calibration by line type (bt/cal_cat.json)
+            p, lo, hi = p + off, lo + off, hi + off
             be = ask + FEE
             rows.append({'k': k, 'side': side, 'ask': ask, 'pays': round(100 / ask, 2), 'be': be, 'mkt': round(mk, 1), 'lo': round(lo, 1), 'mid': round(p, 1), 'hi': round(hi, 1),
                          'edge_lo': round(lo - be, 1), 'edge_mid': round(p - be, 1), 'tick': tick, 'd': d})
@@ -542,7 +547,7 @@ for c in F['cards']:
 
 if os.environ.get('W13_RECHECK_AT'): F['recheck_at'] = os.environ['W13_RECHECK_AT']
 F['rules'] = RULES
-if V2: F.update({'rules_since': RV.SINCE, 'cap': RV.CAP, 'bar': RV.BAR, 'rules_text': RV.TEXT})
+if V2: F.update({'rules': RV.VERSION if V3 else RULES, 'edge': getattr(RV, 'EDGE', 0), 'rules_since': RV.SINCE, 'cap': RV.CAP, 'bar': RV.BAR, 'rules_text': RV.TEXT})
 BRAIN = {'at': AT, 'plays': {}, 'games': {}}
 for c in CARDS:
     if c.get('status') == 'Final':
