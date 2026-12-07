@@ -5,6 +5,7 @@ Sat Dec 5: Sunday's games have their research pass; Monday's DAL @ SEA stays an 
 Sun Dec 6: Sunday re-check on Sunday's prices, injuries and kickoff forecast; Monday's DAL @ SEA researched.
 Sun Dec 6, 8:25 AM: re-pull of prices, injuries (game-day reports), forecast and spreads; the folder's Injury Report now reads this week's ESPN list and official practice reports.
 Sun Dec 6, 3:00 PM: re-priced Sunday night's HOU @ PIT and Monday's DAL @ SEA; the games that had kicked off keep the 8:25 AM card; Sunday's finished games graded from ESPN's final box scores.
+Sun Dec 6, 6:40 PM: graded the 3:05 and 3:25 PM games (MIA @ DEN, PHI @ ARI, CAR @ MIN, BUF @ NE) from ESPN's final box scores; every Sunday daytime game is graded.
 History stays as written: 'Since Week 10 (v6)', 'Weeks 7–11', and the rules copy that says the current rules began on Sunday of Week 12."""
 import re
 CHK = 'Sun Dec 6 at 3:00 PM CT'

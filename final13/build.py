@@ -315,7 +315,7 @@ for r in g.sort_values(['gameday', 'gametime']).itertuples(index=False):
             if row['game'] == game: CSV.append(row)
         continue
     if game in DONE:
-        gc = grade(PRIOR[game], DONE[game]); CARDS.append(gc); RES = {p['line']: p['result'] for p in gc['plays']}
+        gc = grade(PRIOR[game], DONE[game]); CARDS.append(gc); RES = {p['line']: p.get('result') for p in gc['plays']}
         for row in (csv.DictReader(open(W + PREV + '/final_w13.csv')) if PREV else []):
             if row['game'] == game:
                 rr = RES.get(row['line']); row['result'] = f"{rr['outcome']} ({rr['text']}, {rr['profit_c']:+d}¢)" if rr else row['result']; CSV.append(row)

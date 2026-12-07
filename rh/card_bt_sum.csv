@@ -41,4 +41,4 @@ c79_final,Weeks 7–9 · final lines on rebuilt lines (check),check,check,,final
 p9_lean,"Week 9 · conditional leans, card as posted (before v6)",check,posted9,9.0,lean,10,11,47.6,47.6,49.6,51.2,1,0.1,,,,,
 b9_lean,"Week 9 · conditional leans, backtest",check,real,9.0,lean,0,0,,,,,0,,,,,,
 c79_lean,Weeks 7–9 · conditional leans on rebuilt lines (check),check,check,,lean,15,11,57.7,50.0,52.0,55.4,200,15.4,,,,,
-final_record,"Final lines · Weeks 1–10, 12, 13",record,record,,final,78,23,77.2,67.0,69.0,,1038,15.4,12.0,13,"1–10, 12, 13",11,"Backtested, brainstormed, and settled. Week 11 is not counted."
+final_record,"Final lines · Weeks 1–10, 12, 13",record,record,,final,85,32,72.6,67.8,69.8,,568,7.2,12.0,13,"1–10, 12, 13",11,"Backtested, brainstormed, and settled. Week 11 is not counted."
