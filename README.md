@@ -151,6 +151,7 @@ The owner asked for a second model that gathers each card's highest-chance lines
 - **02 The highest-chance lines:** stage 1 ranked by chance, with stage 2 shown beside each line. "Top of each ladder" (the hardest rung still at 70%+) or every rung.
 - **03 Combinations:** 2–5 legs, same game or across games, one line per player. Ranked by chance, then value; sortable by value or payout.
 - **04 The model:** both models, the 2026 test with its reliability table, and the rules on real prices with the status line.
+- Loading: the page fetches `ladder.js` itself when the boot didn't bring it (`window.WEDGE_LAD` in the index carries both URLs). Mon 9:17 AM a Cloudflare edge had cached the previous deploy's `runtime.js` under the new `?v=` URL (it raced the deploy), so the boot never loaded the ladder and members saw "Bolder Wedge failed to load". `runtime.js` now carries a build stamp, so its URL changes every build. Note: the zone's browser cache TTL (4 hours, seen as `max-age=14400`) overrides `_headers`' 10 minutes for `.js` files; lowering it to "Respect existing headers" in Cloudflare's Caching settings would shorten any future stale copy.
 - Week 13 live run: `pull1207a` (Mon 8:01 AM CT), DAL @ SEA. Anchor: Emanuel Wilson 10+ rushing yards (73¢, 76%). Locks: Pickens 4+ catches, Javonte Williams 40+ rushing yards.
 
 ## The model

@@ -36,8 +36,19 @@
   const bwSec = (n, t, sub) => { const s2 = el('section', 'v2-th-sec bw-sec'); const hd = el('div', 'v2-th-h'); hd.append(el('span', 'pf-label', n), el('h3', null, t)); if (sub) hd.append(el('p', null, sub)); s2.append(hd); return s2; };
   const bwTag = (t, cls) => el('span', 'bw-tag' + (cls ? ' ' + cls : ''), t);
 
+  // the ladder file normally comes with the card at boot; if it isn't here (a stale runtime cached by a browser or edge), fetch it now
+  let bwFetching = false;
+  function bwEnsure() {
+    if (window.WZ_LADDER !== undefined || bwFetching || !window.WEDGE_LAD) return false;
+    bwFetching = true;
+    const A = window.WEDGE_ACCESS || {}, full = !A.gating || (A.level || 0) >= 2;
+    const add = (src) => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.body.appendChild(sc); });
+    add(window.WEDGE_LAD[full ? 0 : 1]).catch(() => add(window.WEDGE_LAD[1])).catch(() => {}).then(() => { bwFetching = false; BW_IX = null; if (window.WZ_LADDER === undefined) window.WZ_LADDER = null; v2Bolder(); });
+    return true;
+  }
   function v2Bolder() {
     const root = $('#bw-root'); if (!root) return;
+    if (bwEnsure()) { root.replaceChildren(el('p', 'wx-empty', 'Loading Bolder Wedge…')); return; }
     const L = bwL();
     if (!L || L.locked || !L.games) { root.replaceChildren(el('p', 'wx-empty', L && L.locked ? 'Bolder Wedge is for members.' : 'Bolder Wedge failed to load.')); return; }
     const when = $('#bw-when'); if (when) when.textContent = `Prices checked ${L.at} · ${L.games.length} game${L.games.length === 1 ? '' : 's'} open`;

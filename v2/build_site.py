@@ -9,7 +9,7 @@ It is the same page the dashboard artifact serves (v2/out: index.html, wg.js, wg
     so the certify boxes never show; the record is updated by rebuilding and pushing.
 Run after every site update:  python3 /home/claude/wedger/v2/build_site.py
 """
-import hashlib, json, os, re, shutil, subprocess, sys
+import datetime, hashlib, json, os, re, shutil, subprocess, sys
 W = '/home/claude/wedger/'; R = W + 'rh/'; OUT = W + 'site/'; SRC = W + 'v2/out/'
 P16 = 'pub1116/'   # static datasets as published Mon Nov 16 (used when the workspace copy is missing)
 DS = {'lines': 'inband_w13.csv', 'lines_all': 'lines_all_w13.csv', 'props': 'props_cat_w13.csv', 'defense': 'defense_w13.csv', 'atd': 'atd_w13.csv',
@@ -334,7 +334,7 @@ def main():
     put('data/final-public.js', 'window.WZ_FINAL=' + json.dumps(public_card(card_obj), ensure_ascii=False, separators=(',', ':')) + ';\n')
     put('data/brain-public.js', 'window.WZ_BRAIN=' + json.dumps(public_brain(read_js_obj(SRC + 'brain.js', 'WZ_BRAIN')), ensure_ascii=False, separators=(',', ':')) + ';\n')
     shutil.copy2('/opt/npm-tools/node_modules/d3/dist/d3.min.js', OUT + 'vendor/d3.min.js')
-    open(OUT + 'runtime.js', 'w').write(RUNTIME.replace('__IDS__', json.dumps(list(DS))))
+    open(OUT + 'runtime.js', 'w').write(f'/* build {datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")} */\n' + RUNTIME.replace('__IDS__', json.dumps(list(DS))))
     favicons()
     # Versioned URLs: the browser can cache each file, and a new build is picked up immediately (the page itself is never cached).
     # Cloudflare's edge keeps a versioned file 10 minutes at most (_headers): if a first request for a new version reaches an edge
@@ -376,6 +376,7 @@ html,body{{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);f
 </div>
 <script>
 window.WEDGE_PREVIEWS = {json.dumps(pv)};
+window.WEDGE_LAD = {json.dumps(boot['lad'])};
 if (window.WedgeRuntime && window.d3) WedgeRuntime.boot({json.dumps(boot)});
 else {{ document.getElementById('wz-boot-msg').textContent = 'Wedge couldn’t load this week’s card.'; document.getElementById('wz-boot-sub').innerHTML = 'Check your connection, then <a href="" style="color:inherit">reload the page</a>.'; }}
 </script>
