@@ -2,7 +2,9 @@
 The Climb the Ladder model (ladder/) gathers each card's highest-chance lines, probability first and price second; the page lets a
 member climb the anchor line's ladder (swipe, step buttons or arrow keys) while up to two lock lines hold, with the combined chance,
 price, payout and value following every step, plus 2-5 leg combinations and the model's method and track record.
-Data: window.WZ_LADDER (v2/out/ladder.js), served like The Winning Edge (members only; the public copy is a stub)."""
+Data: window.WZ_LADDER (v2/out/ladder.js), served like The Winning Edge (members only; the public copy is a stub).
+Round 31 (Mon Dec 7, owner: "not satisfactory"): src/bolder.js and src/bolder.css rebuilt on the home page grid (brief.css); #bw-root is
+full-bleed (bx-full)."""
 import re
 V = '/home/claude/wedger/v2/'
 BTN = '<button type="button" class="v2-sn" data-page="bolder"><i>03</i>Bolder Wedge</button>'
@@ -12,7 +14,7 @@ def page(sub):
     return f'''<div class="rs-page v2-open" id="bolder" hidden>
   <header class="wx-band"><span class="wx-label"><i class="wx-dot" aria-hidden="true"></i>NFL / Week 13</span><h2>Bolder Wedge.</h2><p class="v2-cta" id="bw-when">Climb the ladder</p></header>
   {sub}
-  <div class="bw-root" id="bw-root"><p class="wx-empty">Loading Bolder Wedge…</p></div>
+  <div class="bw-root bx-full" id="bw-root"><p class="wx-empty">Loading Bolder Wedge…</p></div>
 </div>
 '''
 

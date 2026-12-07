@@ -299,8 +299,14 @@ def main():
     body = page.replace(links, '', 1) if page.startswith(links) else page
     body = re.sub(r'\s*<script src="final\.js"></script><script src="brain\.js"></script><script src="wg\.js"></script>\s*$', '\n', body)
     assert '<script src="wg.js">' not in body, 'page scripts not stripped'
+    # build id (Mon Dec 7): a stale copy of wg.css or wg.js served under a new ?v= URL (an edge still on the previous deploy, then
+    # kept by browsers for hours) is caught by the page itself: wg.css ends with --wg-build and wg.js with window.WG_BUILD, and
+    # the index checks both against BID (see write_index)
+    BID = hashlib.sha1((open(SRC + 'wg.js').read() + open(SRC + 'wg.css').read() + RUNTIME).encode()).hexdigest()[:12]
     for f in ('wg.js', 'wg.css'):
-        open(OUT + f, 'w').write(fix(open(SRC + f).read()))
+        t = fix(open(SRC + f).read())
+        t += f'\n;window.WG_BUILD = "{BID}";\n' if f == 'wg.js' else f'\n:root{{--wg-build:"{BID}"}}\n'
+        open(OUT + f, 'w').write(t)
     for k in used:
         src, dst = A[k]
         if not os.path.exists(src) and dst == 'assets/img/hero.jpg': continue   # no hero photo yet: the page shows its dark frame
@@ -377,7 +383,20 @@ html,body{{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);f
 <script>
 window.WEDGE_PREVIEWS = {json.dumps(pv)};
 window.WEDGE_LAD = {json.dumps(boot['lad'])};
-if (window.WedgeRuntime && window.d3) WedgeRuntime.boot({json.dumps(boot)});
+var WG_BOOT = {json.dumps(boot)};
+(function () {{   // stale-copy check (Mon Dec 7): a wrong wg.css gets a fresh copy at once; a wrong wg.js reloads the page once with a fresh copy
+  var BID = '{BID}', css = {json.dumps(ver('wg.css'))};
+  try {{
+    if (getComputedStyle(document.documentElement).getPropertyValue('--wg-build').replace(/["'\s]/g, '') !== BID) {{ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css + '&r=' + BID; document.head.appendChild(l); }}
+    var bust = sessionStorage.getItem('wg-bust') === BID; if (bust) WG_BOOT.wg += '&r=' + BID;
+    var check = function () {{ if (window.WG_BUILD !== BID && !bust) {{ try {{ sessionStorage.setItem('wg-bust', BID); }} catch (e) {{}} location.reload(); }} }};
+    var mo = new MutationObserver(function (ms) {{ ms.forEach(function (m) {{ m.addedNodes.forEach(function (nd) {{
+      if (nd.tagName === 'SCRIPT' && /wg\.js\?/.test(nd.src || '')) {{ mo.disconnect(); nd.addEventListener('load', function () {{ setTimeout(check, 0); }}); }}
+    }}); }}); }});
+    mo.observe(document.body, {{ childList: true }});
+  }} catch (e) {{}}
+}})();
+if (window.WedgeRuntime && window.d3) WedgeRuntime.boot(WG_BOOT);
 else {{ document.getElementById('wz-boot-msg').textContent = 'Wedge couldn’t load this week’s card.'; document.getElementById('wz-boot-sub').innerHTML = 'Check your connection, then <a href="" style="color:inherit">reload the page</a>.'; }}
 </script>
 </body>

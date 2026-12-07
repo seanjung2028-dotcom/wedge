@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="wg.css?v=d3e3daa9efab">
+<link rel="stylesheet" href="wg.css?v=ea23262dd0ee">
 <style>
 :root{--color-bg:#ffffff;--color-fg:#1f1e1d;--color-fg-muted:#6b6a68;--color-border-line:#e5e3df;--color-panel:#faf9f7;--color-ok:#2e7d4f;--color-warn:#b26a00;--color-bad:#c0392b;
 --cds-border:#dedcd8;--cds-chart-grid:#ecebe8;--cds-chart-muted:#c9c7c2;--cds-chart-reference:#8a8883;--cds-chart-status-critical:#d0453a;--cds-surface-popover:#fff;--cds-text-secondary:#6b6a68;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--cds-dur-slow:.2s;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-size-heading:18px;--cds-font-size-title:26px;--cds-font-weight-medium:500;
@@ -24,7 +24,7 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
 #wz-boot-sub{color:#9a9890;font-weight:400;font-size:13px;min-height:1.4em}
 </style>
 <script src="vendor/d3.min.js?v=6d64bd2f0944"></script>
-<script src="runtime.js?v=940ea78508c5"></script>
+<script src="runtime.js?v=438085d8ed24"></script>
 </head>
 <body>
 <div id="wz-boot" role="status"><div id="wz-boot-msg">Loading this week’s card…</div><div id="wz-boot-sub"></div></div>
@@ -527,7 +527,7 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
 <div class="rs-page v2-open" id="bolder" hidden>
   <header class="wx-band"><span class="wx-label"><i class="wx-dot" aria-hidden="true"></i>NFL / Week 13</span><h2>Bolder Wedge.</h2><p class="v2-cta" id="bw-when">Climb the ladder</p></header>
   <nav class="v2-subnav" aria-label="NFL pages"><span class="v2-sn-g">NFL · Week 13</span><button type="button" class="v2-sn" data-page="research"><i>01</i>Lines</button><button type="button" class="v2-sn" data-page="final"><i>02</i>The Winning Edge</button><button type="button" class="v2-sn" data-page="bolder"><i>03</i>Bolder Wedge</button><button type="button" class="v2-sn" data-page="thesis"><i>04</i>Research</button><span class="v2-sn-g">Database</span><button type="button" class="v2-sn" data-page="charts"><i>05</i>Charts &amp; Trends</button><button type="button" class="v2-sn" data-page="analysts"><i>06</i>Analysts</button><button type="button" class="v2-sn" data-page="results"><i>07</i>Results</button><span class="v2-sn-g">Live</span><button type="button" class="v2-sn" data-page="shop"><i>08</i>Line Shopping</button><button type="button" class="v2-sn" data-page="ask"><i>09</i>Analyst</button></nav>
-  <div class="bw-root" id="bw-root"><p class="wx-empty">Loading Bolder Wedge…</p></div>
+  <div class="bw-root bx-full" id="bw-root"><p class="wx-empty">Loading Bolder Wedge…</p></div>
 </div>
 <div class="rs-page v2-thesis v2-open" id="thesis" hidden>
   <header class="wx-band"><span class="wx-label"><i class="wx-dot" aria-hidden="true"></i>NFL / Week 13</span><h2>Research.</h2><p hidden><span id="v2-th-when"></span></p></header>
@@ -1240,9 +1240,22 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
 </div>
 </div>
 <script>
-window.WEDGE_PREVIEWS = {"research": "assets/locked/research.webp?v=041fb9e4cd", "final": "assets/locked/final.webp?v=b58ebf85f4", "bolder": "assets/locked/bolder.webp?v=fd6e99cd25", "thesis": "assets/locked/thesis.webp?v=3586874ec5", "charts": "assets/locked/charts.webp?v=a29f21772c", "analysts": "assets/locked/analysts.webp?v=1f50ea298c", "results": "assets/locked/results.webp?v=cc3ec5710c", "nba": "assets/locked/nba.webp?v=c8d10ede34", "nba-charts": "assets/locked/nba-charts.webp?v=5faf70cb68", "nba-results": "assets/locked/nba-results.webp?v=f4aca3bc49"};
+window.WEDGE_PREVIEWS = {"research": "assets/locked/research.webp?v=041fb9e4cd", "final": "assets/locked/final.webp?v=b58ebf85f4", "bolder": "assets/locked/bolder.webp?v=0b0a53b860", "thesis": "assets/locked/thesis.webp?v=3586874ec5", "charts": "assets/locked/charts.webp?v=a29f21772c", "analysts": "assets/locked/analysts.webp?v=1f50ea298c", "results": "assets/locked/results.webp?v=cc3ec5710c", "nba": "assets/locked/nba.webp?v=c8d10ede34", "nba-charts": "assets/locked/nba-charts.webp?v=5faf70cb68", "nba-results": "assets/locked/nba-results.webp?v=f4aca3bc49"};
 window.WEDGE_LAD = ["/p/t2/f9f2e15a7b510495/ladder.js", "data/ladder-public.js?v=86e88d45a96c"];
-if (window.WedgeRuntime && window.d3) WedgeRuntime.boot({"pub": "data/public.json?v=8d8cf20c6e9c", "t1": "/p/t1/52e502da7e72a97f/data.json", "fin": ["/p/t2/f9f2e15a7b510495/final.js", "data/final-public.js?v=747625fe2b50"], "brain": ["/p/t2/f9f2e15a7b510495/brain.js", "data/brain-public.js?v=e89dcb8d0cae"], "lad": ["/p/t2/f9f2e15a7b510495/ladder.js", "data/ladder-public.js?v=86e88d45a96c"], "wg": "wg.js?v=3c167fc29729", "at": "2026-12-07T14:01:58.634Z"});
+var WG_BOOT = {"pub": "data/public.json?v=59342e7a786d", "t1": "/p/t1/52e502da7e72a97f/data.json", "fin": ["/p/t2/f9f2e15a7b510495/final.js", "data/final-public.js?v=747625fe2b50"], "brain": ["/p/t2/f9f2e15a7b510495/brain.js", "data/brain-public.js?v=e89dcb8d0cae"], "lad": ["/p/t2/f9f2e15a7b510495/ladder.js", "data/ladder-public.js?v=86e88d45a96c"], "wg": "wg.js?v=4ef1f27855b4", "at": "2026-12-07T14:01:58.634Z"};
+(function () {   // stale-copy check (Mon Dec 7): a wrong wg.css gets a fresh copy at once; a wrong wg.js reloads the page once with a fresh copy
+  var BID = 'f1f7bbccc922', css = "wg.css?v=ea23262dd0ee";
+  try {
+    if (getComputedStyle(document.documentElement).getPropertyValue('--wg-build').replace(/["'\s]/g, '') !== BID) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css + '&r=' + BID; document.head.appendChild(l); }
+    var bust = sessionStorage.getItem('wg-bust') === BID; if (bust) WG_BOOT.wg += '&r=' + BID;
+    var check = function () { if (window.WG_BUILD !== BID && !bust) { try { sessionStorage.setItem('wg-bust', BID); } catch (e) {} location.reload(); } };
+    var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (nd) {
+      if (nd.tagName === 'SCRIPT' && /wg\.js\?/.test(nd.src || '')) { mo.disconnect(); nd.addEventListener('load', function () { setTimeout(check, 0); }); }
+    }); }); });
+    mo.observe(document.body, { childList: true });
+  } catch (e) {}
+})();
+if (window.WedgeRuntime && window.d3) WedgeRuntime.boot(WG_BOOT);
 else { document.getElementById('wz-boot-msg').textContent = 'Wedge couldn’t load this week’s card.'; document.getElementById('wz-boot-sub').innerHTML = 'Check your connection, then <a href="" style="color:inherit">reload the page</a>.'; }
 </script>
 </body>
