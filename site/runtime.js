@@ -84,7 +84,8 @@
         return loadScript(bust(C.fin[i])).then(function () { return loadScript(bust(C.brain[i])); });
       }); };
       var card = full ? loadCard(0).catch(function (e) { console.warn(e); A.level = Math.min(A.level, 1); return loadCard(1); }) : loadCard(1);
-      return card.then(function () { return loadScript(C.wg); });
+      var lad = function () { return C.lad ? loadScript(C.lad[full ? 0 : 1]).catch(function (e) { console.warn(e); return full ? loadScript(C.lad[1]).catch(function () {}) : null; }) : null; };
+      return card.then(lad).then(function () { return loadScript(C.wg); });
     })
       .then(function () { clearTimeout(slow); subs.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); if (veil) veil.remove(); })
       .catch(fail);

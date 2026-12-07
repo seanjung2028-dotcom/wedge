@@ -161,7 +161,8 @@ RUNTIME = r"""/* Wedge standalone runtime: stands in for the dashboard runtime a
         return loadScript(bust(C.fin[i])).then(function () { return loadScript(bust(C.brain[i])); });
       }); };
       var card = full ? loadCard(0).catch(function (e) { console.warn(e); A.level = Math.min(A.level, 1); return loadCard(1); }) : loadCard(1);
-      return card.then(function () { return loadScript(C.wg); });
+      var lad = function () { return C.lad ? loadScript(C.lad[full ? 0 : 1]).catch(function (e) { console.warn(e); return full ? loadScript(C.lad[1]).catch(function () {}) : null; }) : null; };
+      return card.then(lad).then(function () { return loadScript(C.wg); });
     })
       .then(function () { clearTimeout(slow); subs.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); if (veil) veil.remove(); })
       .catch(fail);
@@ -175,7 +176,7 @@ RUNTIME = r"""/* Wedge standalone runtime: stands in for the dashboard runtime a
 #                 data/final-public.js, brain-public.js: this week's games and scores, no plays
 #   Research (1)  p/t1/<hash>/data.json: every dataset, the analysts and the full record
 #   Inner (2)     p/t2/<hash>/final.js, brain.js: The Winning Edge card and its reasoning
-PREVIEW_PAGES = ['research', 'final', 'thesis', 'charts', 'analysts', 'results', 'nba', 'nba-charts', 'nba-results']
+PREVIEW_PAGES = ['research', 'final', 'bolder', 'thesis', 'charts', 'analysts', 'results', 'nba', 'nba-charts', 'nba-results']
 
 def key_of_result(r):
     return '|'.join(['w' + (r.get('week') or '6'), r['game'], 'Anytime Touchdown' if r['group'] == 'ATD filter picks' else r['market'], r['contract']])
@@ -322,8 +323,12 @@ def main():
     put('data/public.json', pub)
     # the card: Inner Circle gets it whole; everyone else gets the games and scores only
     fin_full = fix(open(SRC + 'final.js').read()); brain_full = fix(open(SRC + 'brain.js').read())
-    T2 = f'p/t2/{hx(PSALT + fin_full + brain_full)[:16]}/'
+    # Bolder Wedge (round 30): the ladder model's output, members only like The Winning Edge; everyone else gets a locked stub
+    lad_full = open(SRC + 'ladder.js').read() if os.path.exists(SRC + 'ladder.js') else 'window.WZ_LADDER=null;\n'
+    T2 = f'p/t2/{hx(PSALT + fin_full + brain_full + lad_full)[:16]}/'
     protect(T2 + 'final.js', fin_full, 'application/javascript; charset=utf-8', 2); protect(T2 + 'brain.js', brain_full, 'application/javascript; charset=utf-8', 2)
+    protect(T2 + 'ladder.js', lad_full, 'application/javascript; charset=utf-8', 2)
+    put('data/ladder-public.js', 'window.WZ_LADDER={"locked":true};\n')
     write_manifest()
     card_obj = read_js_obj(SRC + 'final.js', 'WZ_FINAL'); CARD_AT = card_obj.get('at', '')
     put('data/final-public.js', 'window.WZ_FINAL=' + json.dumps(public_card(card_obj), ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -337,7 +342,7 @@ def main():
     # (vendor and image files a year), and the runtime re-fetches a card whose time doesn't match this build's (boot 'at').
     ver = lambda f: f + '?v=' + hx(open(OUT + f, 'rb').read())[:12]
     boot = {'pub': ver('data/public.json'), 't1': '/' + T1, 'fin': ['/' + T2 + 'final.js', ver('data/final-public.js')],
-            'brain': ['/' + T2 + 'brain.js', ver('data/brain-public.js')], 'wg': ver('wg.js'), 'at': CARD_AT}
+            'brain': ['/' + T2 + 'brain.js', ver('data/brain-public.js')], 'lad': ['/' + T2 + 'ladder.js', ver('data/ladder-public.js')], 'wg': ver('wg.js'), 'at': CARD_AT}
     links = links.replace('href="wg.css"', 'href="' + ver('wg.css') + '"')
     def write_index(pv):
         html = f"""<!doctype html>

@@ -115,6 +115,44 @@ Two pages under NFL > Live. Both are open to every visitor; the server decides w
   - `ANALYST_MODEL` (default `claude-sonnet-5-5`), `ANTHROPIC_VERSION` (default `2023-06-01`).
   - `ANALYST_PER_IP_DAY` (default 25 questions per visitor per day) and `ANALYST_TOTAL_DAY` (default 400 a day for the whole site). Both need the `WEDGE` KV binding; without it there is no limit.
 
+
+## Bolder Wedge: the Climb the Ladder model (Mon Dec 7)
+
+The owner asked for a second model that gathers each card's highest-chance lines and finds value and leverage in combinations of them. It follows the "Climb the Ladder" spec (four PDFs: general, Model I quantitative, Model II qualitative, and the dual-model orchestration), and its page, **Bolder Wedge**, sits after The Winning Edge. Members only, like The Winning Edge.
+
+**Code** (`ladder/`):
+- `prep.py`: nflverse play-by-play 2023–26, weekly stats, snap counts, weekly rosters and the id crosswalk are downloaded to `ladder/raw/` (not synced) and turned into compact tables in `ladder/data/` (not synced). These are plays, games, team-games, player-games, and active-roster games: every week a skill player was on his team's active roster, whether or not he touched the ball.
+- `model.py` (Model I): a generative game simulation.
+  - Each offense's pass attempts and rushes come from an OLS on point-in-time tendencies (its own recent volume, what the opponent allows, margin, total), plus a residual drawn jointly from one real game.
+  - Targets and carries go out by Dirichlet-multinomial on each player's share over his active-roster games. Known outs' shares go to the active players in proportion to their own shares. A participation shock covers early exits.
+  - Catches come at a shrunk catch rate. Yards per catch and per carry come from the player's own plays, mixed with his position's league pool (n/(n+m)) and scaled by the opponent's yards allowed^β.
+  - Passing yards are the team's simulated receiving yards.
+  - Each outer refit re-estimates everything on a Bayesian game-cluster bootstrap. Live runs use 1,000 refits × 1,000 games per game (1,000,000 simulated games). Backtests used 30 × 300 per game, a reduced count disclosed on the page.
+- Model II: confirmed facts only. These are the week's active roster (nflverse weekly rosters, status ACT), ESPN's injury list at the price check (out, doubtful and reserve lists come off; questionable players stay), the starter from the last game, and the Kalshi-implied margin and total (`slate.game_lines`).
+- `backtest.py` / `evaluate.py` / `compare.py` / `calib.py` / `report.py`: walk-forward backtests and their scoring.
+  - Hyperparameters were chosen on 2024 Weeks 6–17 only: h_player 4, alpha 80, shock 0.5, other_floor 0.02.
+  - Calibration (Platt by stat family) was chosen and fitted on 2025, then locked.
+  - The untouched test is 2026 Weeks 1–13: 192 games, 91,410 rungs. Brier was 0.1340 against 0.1486 for each player's last-8-game rate, a skill of +9.8% (95% CI 8.6 to 10.8). Calibration slope 0.978, intercept 0.05.
+  - Rungs with a low end at 70%+ came in 87.5% of the time against 86.8% predicted.
+  - Caveat: the grid backtest takes each game's active roster from nflverse's weekly roster file, which records game-day status.
+- `kalshi.py` / `slate.py` / `select_bt.py`: the selection procedure on the Kalshi ladders saved before kickoff in Weeks 10–13 (`pull1114`, `pull1121`, `pull1128`, `pull1206b`), with what was known at each pull.
+  - **Findings:**
+    - On every listed rung, the market's own price beat Model I (Brier 0.1599 vs 0.1685).
+    - A logit blend of the two, fitted leave-one-week-out, put almost all the weight on the market. The weights fitted on all four weeks, in `ladder/blend.json`, are a=0.060, b(model)=0.084, c(market)=0.900.
+    - The page's chance is that market-informed blend.
+    - Stage-1 lines (low end ≥ 70%, any price) came in 82.5% against 83.6% predicted (6,289 rungs, average 86¢).
+    - Finals (≤ 75¢ and not above our number) came in **64% against 75% predicted** (188, -19.6 units). Anchors went 70% (predicted 76%, n=44), and anchor + two locks 39% (predicted 44%, n=23).
+    - The simulated same-game dependence did no better than independence (pairs: Brier 0.1086 vs 0.1086).
+  - **Status shown on the page:** chances are validated; an edge over market prices is not.
+- `run.py`: the live run. `python3 ladder/run.py <pull dir> <week> [B I]` writes `ladder/out/ladder_w<week>.json` and `v2/out/ladder.js` (`window.WZ_LADDER`).
+
+**Page** (`v2/r30_bolder.py`, `v2/src/bolder.js`, `v2/src/bolder.css`; `v2/build_site.py` serves `ladder.js` at T2 beside `final.js`, with a locked stub in `data/ladder-public.js`):
+- **01 Climb the ladder:** a game tab, a "Climb" select (any final; the anchor is the top final), and a rung track (swipe, ‹ › buttons, arrow keys). It shows the rung's chance, range, price, payout and projection, two lock selects (any final from any game, or none), and the combination's chance, price together, payout and value. Same-game joint chances come from 8,192-simulation bitsets: lift times the calibrated legs, capped at the smallest leg. Cross-game legs multiply.
+- **02 The highest-chance lines:** stage 1 ranked by chance, with stage 2 shown beside each line. "Top of each ladder" (the hardest rung still at 70%+) or every rung.
+- **03 Combinations:** 2–5 legs, same game or across games, one line per player. Ranked by chance, then value; sortable by value or payout.
+- **04 The model:** both models, the 2026 test with its reliability table, and the rules on real prices with the status line.
+- Week 13 live run: `pull1207a` (Mon 8:01 AM CT), DAL @ SEA. Anchor: Emanuel Wilson 10+ rushing yards (73¢, 76%). Locks: Pickens 4+ catches, Javonte Williams 40+ rushing yards.
+
 ## The model
 
 - **Wedge % (v6):** see `lens/v6.py` and `lens/core.py`.

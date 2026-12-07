@@ -1,0 +1,39 @@
+{
+ "method": "platt",
+ "fitted_on": "2025 regular season, walk-forward forecasts (weeks 1-18)",
+ "n": 130361,
+ "families": {
+  "attempts": {
+   "platt": [
+    -0.06986937212306739,
+    0.8967844154089754
+   ]
+  },
+  "catches": {
+   "platt": [
+    -0.07542151592002432,
+    1.0019656444729161
+   ]
+  },
+  "yards": {
+   "platt": [
+    -0.06808348692110755,
+    0.9739287706598277
+   ]
+  }
+ },
+ "selection": {
+  "raw": {
+   "brier": 0.1306,
+   "logloss": 0.4118
+  },
+  "platt": {
+   "brier": 0.1305,
+   "logloss": 0.4114
+  },
+  "iso": {
+   "brier": 0.1307,
+   "logloss": 0.4124
+  }
+ }
+}

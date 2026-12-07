@@ -1,0 +1,71 @@
+  /* ---------------- Bolder Wedge (round 30) ---------------- */
+  #bolder .bw-root { display: flex; flex-direction: column; gap: 56px; padding-bottom: 40px; }
+  #bolder .bw-status { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #000; background: #fff; }
+  #bolder .bw-stat { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #000; min-width: 0; }
+  #bolder .bw-stat:first-child { border-left: 0; }
+  #bolder .bw-stat b { font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+  #bolder .bw-stat small { font-size: 12.5px; line-height: 1.35; opacity: .66; }
+  #bolder .bw-sec { display: flex; flex-direction: column; gap: 22px; }
+  #bolder .bw-games { margin: 0; }
+  #bolder .bw-climb { display: flex; flex-direction: column; gap: 18px; }
+  #bolder .bw-climb-h { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  #bolder .bw-pick, #bolder .bw-lock, #bolder .bw-sort { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  #bolder .bw-pick select { min-width: min(520px, 100%); }
+  #bolder select { font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 0; max-width: 100%; }
+  #bolder .bw-ladder { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; align-items: stretch; }
+  #bolder .bw-step { all: unset; cursor: pointer; display: grid; place-items: center; border: 1px solid #000; background: #fff; color: #000; font-size: 24px; line-height: 1; }
+  #bolder .bw-step:disabled { opacity: .25; cursor: default; }
+  #bolder .bw-step:focus-visible, #bolder .bw-track:focus-visible, #bolder .bw-rung:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  #bolder .bw-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding: 2px 2px 8px; touch-action: pan-y; }
+  #bolder .bw-rung { all: unset; cursor: pointer; scroll-snap-align: center; position: relative; flex: 0 0 auto; min-width: 104px; padding: 14px 14px 12px; border: 1px solid #000; background: #fff; color: #000;
+    display: flex; flex-direction: column; gap: 4px; text-align: left; box-sizing: border-box; transition: background .15s, color .15s; }
+  #bolder .bw-rung .bw-rk { font-family: var(--bx-mono, var(--wx-mono)); font-size: 12px; letter-spacing: .04em; }
+  #bolder .bw-rung b { font-size: 24px; line-height: 1; }
+  #bolder .bw-rung small { font-size: 12px; opacity: .7; }
+  #bolder .bw-rung.is-final::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--color-ok, #1a8a3a); }
+  #bolder .bw-rung[aria-selected="true"] { background: #000; color: #fff; }
+  #bolder .bw-rung[aria-selected="true"] small { opacity: .85; }
+  #bolder .bw-pin { position: absolute; right: 8px; top: 8px; font-style: normal; font-family: var(--bx-mono, var(--wx-mono)); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+  #bolder .bw-climb-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px; align-items: start; }
+  #bolder .bw-stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  #bolder .bw-rungcard, #bolder .bw-combo, #bolder .bw-crow, #bolder .bw-mcard { border: 1px solid #000; background: #fff; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  #bolder .bw-rungcard h4 { margin: 0; font-size: 21px; line-height: 1.2; }
+  #bolder .bw-big { margin: 4px 0 0; } #bolder .bw-big b { font-size: 56px; line-height: 1; letter-spacing: -.02em; } #bolder .bw-big span { font-weight: 600; }
+  #bolder .bw-mono { margin: 0; font-family: var(--bx-mono, var(--wx-mono)); font-size: 12.5px; line-height: 1.5; }
+  #bolder .bw-note { margin: 0; font-size: 13px; line-height: 1.45; opacity: .7; }
+  #bolder .bw-locks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #bolder .bw-legs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  #bolder .bw-legs li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid rgb(0 0 0 / .14); }
+  #bolder .bw-legs li:first-child { border-top: 0; }
+  #bolder .bw-crow .bw-legs li { grid-template-columns: minmax(0, 1fr) auto; }
+  #bolder .bw-legs small { font-family: var(--bx-mono, var(--wx-mono)); font-size: 12px; opacity: .7; white-space: nowrap; }
+  #bolder .bw-li-n { font-family: var(--bx-mono, var(--wx-mono)); font-size: 12px; opacity: .55; }
+  #bolder .bw-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #000; padding-top: 12px; gap: 10px; }
+  #bolder .bw-nums div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #bolder .bw-nums small { font-size: 11.5px; opacity: .65; }
+  #bolder .bw-nums b { font-size: 24px; line-height: 1.1; }
+  #bolder .bw-tablewrap { overflow-x: auto; border: 1px solid #000; background: #fff; }
+  #bolder .bw-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #bolder .bw-table th { text-align: left; font-family: var(--bx-mono, var(--wx-mono)); font-weight: 400; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; padding: 12px 14px; border-bottom: 1px solid #000; white-space: nowrap; }
+  #bolder .bw-table td { padding: 11px 14px; border-top: 1px solid rgb(0 0 0 / .12); white-space: nowrap; }
+  #bolder .bw-table td:first-child { white-space: normal; min-width: 220px; }
+  #bolder .bw-table tr.is-final td:first-child { font-weight: 600; }
+  #bolder .bw-ok { color: var(--color-ok, #1a8a3a); font-weight: 600; } #bolder .bw-mu { opacity: .6; }
+  #bolder .bw-more { align-self: flex-start; }
+  #bolder .bw-ctl { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  #bolder .bw-combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  #bolder .bw-crow-h { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+  #bolder .bw-crow-h b { font-size: 30px; line-height: 1; } #bolder .bw-crow-h span:last-child { font-family: var(--bx-mono, var(--wx-mono)); font-size: 12.5px; }
+  #bolder .bw-mcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  #bolder .bw-mcard h4 { margin: 0; font-size: 17px; } #bolder .bw-mcard p { margin: 0; font-size: 14px; line-height: 1.55; }
+  #bolder .bw-rel { border: 1px solid rgb(0 0 0 / .2); } #bolder .bw-rel td, #bolder .bw-rel th { padding: 7px 10px; }
+  @media (max-width: 900px) {
+    #bolder .bw-status { grid-template-columns: 1fr 1fr; } #bolder .bw-stat:nth-child(3) { border-left: 0; } #bolder .bw-stat:nth-child(n+3) { border-top: 1px solid #000; }
+    #bolder .bw-climb-grid, #bolder .bw-mcards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    #bolder .bw-ladder { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 6px; }
+    #bolder .bw-locks { grid-template-columns: 1fr; } #bolder .bw-nums { grid-template-columns: 1fr 1fr; }
+    #bolder .bw-big b { font-size: 46px; }
+    #bolder .bw-rungcard, #bolder .bw-combo, #bolder .bw-crow, #bolder .bw-mcard { padding: 18px 16px; }
+  }

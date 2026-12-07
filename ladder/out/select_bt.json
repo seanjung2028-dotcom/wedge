@@ -1,0 +1,1451 @@
+{
+ "weeks": [
+  10,
+  11,
+  12,
+  13
+ ],
+ "pulls": [
+  "pull1114",
+  "pull1121",
+  "pull1128",
+  "pull1206b"
+ ],
+ "rungs": {
+  "n": 12367,
+  "brier_model": 0.1685032976911426,
+  "brier_market": 0.15994217676073422,
+  "by_stat": {
+   "passyd": {
+    "n": 741,
+    "model": 0.16889941222468036,
+    "market": 0.1593353576248313
+   },
+   "rec": {
+    "n": 3476,
+    "model": 0.14521883263513488,
+    "market": 0.13774581415420023
+   },
+   "recyd": {
+    "n": 5408,
+    "model": 0.1765318090314276,
+    "market": 0.16959027366863905
+   },
+   "rryd": {
+    "n": 416,
+    "model": 0.19399800768487835,
+    "market": 0.1913103966346154
+   },
+   "rushyd": {
+    "n": 2326,
+    "model": 0.17994753285007478,
+    "market": 0.16526381126397247
+   }
+  }
+ },
+ "blend_lowo": {
+  "10": {
+   "coef": [
+    0.1486738313596476,
+    0.16702847509399735,
+    0.8738192550942512
+   ],
+   "brier_model": 0.18165613267222147,
+   "brier_market": 0.16782861471861474,
+   "brier_blend": 0.1700214519529085
+  },
+  "11": {
+   "coef": [
+    0.08528133788788654,
+    0.07120117306180532,
+    0.8967476936965494
+   ],
+   "brier_model": 0.15859710953617248,
+   "brier_market": 0.15129167214191852,
+   "brier_blend": 0.15157159384615404
+  },
+  "12": {
+   "coef": [
+    -0.011599940078586448,
+    0.07733877591167097,
+    0.8594153593937999
+   ],
+   "brier_model": 0.16289361505996267,
+   "brier_market": 0.15385636411516854,
+   "brier_blend": 0.15451237323337277
+  },
+  "13": {
+   "coef": [
+    0.02897425373516579,
+    0.04341395695173766,
+    0.9553987632556997
+   ],
+   "brier_model": 0.1686880949230003,
+   "brier_market": 0.16537009136212624,
+   "brier_blend": 0.16501281099441228
+  }
+ },
+ "finals": {
+  "n": 188,
+  "hit": 0.6436170212765957,
+  "pred": 0.7464236393937411,
+  "avg_price": 71.74468085106383,
+  "units": -19.562156989335914,
+  "by_week": [
+   {
+    "week": 10,
+    "n": 120,
+    "hit": 0.633,
+    "pred": 0.754,
+    "price": 71.367
+   },
+   {
+    "week": 11,
+    "n": 21,
+    "hit": 0.667,
+    "pred": 0.731,
+    "price": 72.714
+   },
+   {
+    "week": 12,
+    "n": 14,
+    "hit": 0.643,
+    "pred": 0.737,
+    "price": 71.0
+   },
+   {
+    "week": 13,
+    "n": 33,
+    "hit": 0.667,
+    "pred": 0.732,
+    "price": 72.818
+   }
+  ]
+ },
+ "stage1_all_prices": {
+  "n": 6289,
+  "hit": 0.8246144061058992,
+  "pred": 0.835685331304683,
+  "avg_price": 85.51470822070281
+ },
+ "picks": {
+  "1": {
+   "n": 44,
+   "hit": 0.7045454545454546,
+   "pred": 0.7573025461476423,
+   "avg_payout": 1.363411610588899,
+   "units": -1.8531978824280593
+  },
+  "2": {
+   "n": 30,
+   "hit": 0.5,
+   "pred": 0.5753824760966644,
+   "avg_payout": 1.8610883158210407,
+   "units": -1.9691420714148185
+  },
+  "3": {
+   "n": 23,
+   "hit": 0.391304347826087,
+   "pred": 0.4390199989672686,
+   "avg_payout": 2.5671616874573555,
+   "units": 1.2367896471895206
+  }
+ },
+ "pick_rows": [
+  {
+   "week": 10,
+   "game": "BUF @ NYJ",
+   "n": 1,
+   "p": 0.7811650028093565,
+   "p_ind": 0.7811650028093565,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Braelon Allen 20+ rushing yards (75\u00a2, 78%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "BUF @ NYJ",
+   "n": 2,
+   "p": 0.5851637175198828,
+   "p_ind": 0.5932254877331926,
+   "hit": 0,
+   "cost": 0.5625,
+   "legs": [
+    "Braelon Allen 20+ rushing yards (75\u00a2, 78%)",
+    "Kenyon Sadiq 10+ receiving yards (75\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "BUF @ NYJ",
+   "n": 3,
+   "p": 0.43671099519855267,
+   "p_ind": 0.44623712457150017,
+   "hit": 0,
+   "cost": 0.421875,
+   "legs": [
+    "Braelon Allen 20+ rushing yards (75\u00a2, 78%)",
+    "Kenyon Sadiq 10+ receiving yards (75\u00a2, 76%)",
+    "DJ Moore 25+ receiving yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "CAR @ NO",
+   "n": 1,
+   "p": 0.7577850307096942,
+   "p_ind": 0.7577850307096942,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Darren Waller 2+ receptions (75\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "CAR @ NO",
+   "n": 2,
+   "p": 0.5618262928248866,
+   "p_ind": 0.5630345874191748,
+   "hit": 0,
+   "cost": 0.5549999999999999,
+   "legs": [
+    "Darren Waller 2+ receptions (75\u00a2, 76%)",
+    "Tetairoa McMillan 4+ receptions (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "CAR @ NO",
+   "n": 3,
+   "p": 0.4069027182525136,
+   "p_ind": 0.4126169926387767,
+   "hit": 0,
+   "cost": 0.40514999999999995,
+   "legs": [
+    "Darren Waller 2+ receptions (75\u00a2, 76%)",
+    "Tetairoa McMillan 4+ receptions (74\u00a2, 74%)",
+    "Chris Olave 50+ receiving yards (73\u00a2, 73%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "HOU @ CLE",
+   "n": 1,
+   "p": 0.7872030697544397,
+   "p_ind": 0.7872030697544397,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Woody Marks 40+ rushing yards (75\u00a2, 79%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "HOU @ CLE",
+   "n": 2,
+   "p": 0.5911256169155084,
+   "p_ind": 0.5998319875456126,
+   "hit": 1,
+   "cost": 0.5625,
+   "legs": [
+    "Woody Marks 40+ rushing yards (75\u00a2, 79%)",
+    "C.J. Stroud 200+ passing yards (75\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "HOU @ CLE",
+   "n": 3,
+   "p": 0.47280574256995705,
+   "p_ind": 0.4471062782647025,
+   "hit": 0,
+   "cost": 0.410625,
+   "legs": [
+    "Woody Marks 40+ rushing yards (75\u00a2, 79%)",
+    "C.J. Stroud 200+ passing yards (75\u00a2, 76%)",
+    "Kayshon Boutte 10+ receiving yards (73\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "JAX @ TEN",
+   "n": 1,
+   "p": 0.7770074836312391,
+   "p_ind": 0.7770074836312391,
+   "hit": 0,
+   "cost": 0.75,
+   "legs": [
+    "Tony Pollard 40+ rushing yards (75\u00a2, 78%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "JAX @ TEN",
+   "n": 2,
+   "p": 0.5884966893428714,
+   "p_ind": 0.589231222008009,
+   "hit": 0,
+   "cost": 0.5625,
+   "legs": [
+    "Tony Pollard 40+ rushing yards (75\u00a2, 78%)",
+    "Brenton Strange 20+ receiving yards (75\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "JAX @ TEN",
+   "n": 3,
+   "p": 0.44786119218495896,
+   "p_ind": 0.44575128195831276,
+   "hit": 0,
+   "cost": 0.421875,
+   "legs": [
+    "Tony Pollard 40+ rushing yards (75\u00a2, 78%)",
+    "Brenton Strange 20+ receiving yards (75\u00a2, 76%)",
+    "Jakobi Meyers 25+ receiving yards (75\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "KC @ ATL",
+   "n": 1,
+   "p": 0.7667044963806736,
+   "p_ind": 0.7667044963806736,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Josh Downs 10+ receiving yards (74\u00a2, 77%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "KC @ ATL",
+   "n": 2,
+   "p": 0.5867123646127216,
+   "p_ind": 0.5847838324176298,
+   "hit": 1,
+   "cost": 0.5549999999999999,
+   "legs": [
+    "Josh Downs 10+ receiving yards (74\u00a2, 77%)",
+    "Bijan Robinson 60+ rushing yards (75\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "KC @ ATL",
+   "n": 3,
+   "p": 0.44706649714988367,
+   "p_ind": 0.4436956502334795,
+   "hit": 0,
+   "cost": 0.40514999999999995,
+   "legs": [
+    "Josh Downs 10+ receiving yards (74\u00a2, 77%)",
+    "Bijan Robinson 60+ rushing yards (75\u00a2, 76%)",
+    "Emmett Johnson under 5 receptions (73\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "LAC @ BAL",
+   "n": 1,
+   "p": 0.7608727684728928,
+   "p_ind": 0.7608727684728928,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Omarion Hampton 20+ rushing yards (74\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "LAC @ BAL",
+   "n": 2,
+   "p": 0.5705610471996199,
+   "p_ind": 0.5725761934045681,
+   "hit": 0,
+   "cost": 0.5549999999999999,
+   "legs": [
+    "Omarion Hampton 20+ rushing yards (74\u00a2, 76%)",
+    "Kimani Vidal 10+ rushing yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "LAR @ ARI",
+   "n": 1,
+   "p": 0.8990081185491073,
+   "p_ind": 0.8990081185491073,
+   "hit": 1,
+   "cost": 0.73,
+   "legs": [
+    "CJ Daniels under 30 receiving yards (73\u00a2, 90%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "LAR @ ARI",
+   "n": 2,
+   "p": 0.8046548078565707,
+   "p_ind": 0.8046548078565707,
+   "hit": 1,
+   "cost": 0.5256,
+   "legs": [
+    "CJ Daniels under 30 receiving yards (73\u00a2, 90%)",
+    "Carson Beck under 20 rushing yards (72\u00a2, 90%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "LAR @ ARI",
+   "n": 3,
+   "p": 0.6800584144482481,
+   "p_ind": 0.6800584144482481,
+   "hit": 1,
+   "cost": 0.32061599999999996,
+   "legs": [
+    "CJ Daniels under 30 receiving yards (73\u00a2, 90%)",
+    "Carson Beck under 20 rushing yards (72\u00a2, 90%)",
+    "Carson Beck under 15 rushing yards (61\u00a2, 85%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "MIA @ IND",
+   "n": 1,
+   "p": 0.9029186830817678,
+   "p_ind": 0.9029186830817678,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Kyle McCord under 15 rushing yards (74\u00a2, 90%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "MIA @ IND",
+   "n": 2,
+   "p": 0.6984228313687026,
+   "p_ind": 0.6984228313687026,
+   "hit": 1,
+   "cost": 0.5032,
+   "legs": [
+    "Kyle McCord under 15 rushing yards (74\u00a2, 90%)",
+    "Anthony Gould under 3 receptions (68\u00a2, 77%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "MIA @ IND",
+   "n": 3,
+   "p": 0.5420690107768052,
+   "p_ind": 0.538859490513581,
+   "hit": 1,
+   "cost": 0.357272,
+   "legs": [
+    "Kyle McCord under 15 rushing yards (74\u00a2, 90%)",
+    "Anthony Gould under 3 receptions (68\u00a2, 77%)",
+    "Anthony Gould under 30 receiving yards (71\u00a2, 77%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "MIN @ GB",
+   "n": 1,
+   "p": 0.7672432586523033,
+   "p_ind": 0.7672432586523033,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Ben Yurosek under 25 receiving yards (75\u00a2, 77%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "MIN @ GB",
+   "n": 2,
+   "p": 0.5787933685716812,
+   "p_ind": 0.5786234753583623,
+   "hit": 1,
+   "cost": 0.5025000000000001,
+   "legs": [
+    "Ben Yurosek under 25 receiving yards (75\u00a2, 77%)",
+    "Aaron Jones Sr. 20+ rushing yards (67\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "MIN @ GB",
+   "n": 3,
+   "p": 0.4257335205524388,
+   "p_ind": 0.426371459928268,
+   "hit": 1,
+   "cost": 0.356775,
+   "legs": [
+    "Ben Yurosek under 25 receiving yards (75\u00a2, 77%)",
+    "Aaron Jones Sr. 20+ rushing yards (67\u00a2, 75%)",
+    "Justin Jefferson 60+ receiving yards (71\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "NE @ DET",
+   "n": 1,
+   "p": 0.7493609257305603,
+   "p_ind": 0.7493609257305603,
+   "hit": 0,
+   "cost": 0.73,
+   "legs": [
+    "Sam LaPorta 25+ receiving yards (73\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "NE @ DET",
+   "n": 2,
+   "p": 0.5641578869162323,
+   "p_ind": 0.5593551195589305,
+   "hit": 0,
+   "cost": 0.5402,
+   "legs": [
+    "Sam LaPorta 25+ receiving yards (73\u00a2, 75%)",
+    "Mack Hollins 20+ receiving yards (74\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "NE @ DET",
+   "n": 3,
+   "p": 0.4123096084923866,
+   "p_ind": 0.41665825641871707,
+   "hit": 0,
+   "cost": 0.399748,
+   "legs": [
+    "Sam LaPorta 25+ receiving yards (73\u00a2, 75%)",
+    "Mack Hollins 20+ receiving yards (74\u00a2, 75%)",
+    "Jameson Williams 3+ receptions (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "PIT @ CIN",
+   "n": 1,
+   "p": 0.7569884925540799,
+   "p_ind": 0.7569884925540799,
+   "hit": 1,
+   "cost": 0.72,
+   "legs": [
+    "Samaje Perine 10+ rushing yards (72\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "PIT @ CIN",
+   "n": 2,
+   "p": 0.5664833570427703,
+   "p_ind": 0.5706575648171642,
+   "hit": 1,
+   "cost": 0.5184,
+   "legs": [
+    "Samaje Perine 10+ rushing yards (72\u00a2, 76%)",
+    "Rico Dowdle 20+ rushing yards (72\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "PIT @ CIN",
+   "n": 3,
+   "p": 0.42184733211787345,
+   "p_ind": 0.4276353018581805,
+   "hit": 0,
+   "cost": 0.38361599999999996,
+   "legs": [
+    "Samaje Perine 10+ rushing yards (72\u00a2, 76%)",
+    "Rico Dowdle 20+ rushing yards (72\u00a2, 75%)",
+    "Darnell Washington 2+ receptions (74\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "SEA @ LV",
+   "n": 1,
+   "p": 0.8384739265287324,
+   "p_ind": 0.8384739265287324,
+   "hit": 1,
+   "cost": 0.72,
+   "legs": [
+    "Fernando Mendoza under 25 rushing yards (72\u00a2, 84%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "SEA @ LV",
+   "n": 2,
+   "p": 0.6442026266259905,
+   "p_ind": 0.6441552364845543,
+   "hit": 1,
+   "cost": 0.54,
+   "legs": [
+    "Fernando Mendoza under 25 rushing yards (72\u00a2, 84%)",
+    "AJ Barner 10+ receiving yards (75\u00a2, 77%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "SEA @ LV",
+   "n": 3,
+   "p": 0.48502882810253817,
+   "p_ind": 0.4850328484402576,
+   "hit": 0,
+   "cost": 0.3942,
+   "legs": [
+    "Fernando Mendoza under 25 rushing yards (72\u00a2, 84%)",
+    "AJ Barner 10+ receiving yards (75\u00a2, 77%)",
+    "Tre Tucker 2+ receptions (73\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "SF @ DAL",
+   "n": 1,
+   "p": 0.7997848202926428,
+   "p_ind": 0.7997848202926428,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Keenan Allen 10+ receiving yards (75\u00a2, 80%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "SF @ DAL",
+   "n": 2,
+   "p": 0.6019899741812851,
+   "p_ind": 0.6005685686172739,
+   "hit": 1,
+   "cost": 0.5625,
+   "legs": [
+    "Keenan Allen 10+ receiving yards (75\u00a2, 80%)",
+    "Jordan Watkins under 3 receptions (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 10,
+   "game": "SF @ DAL",
+   "n": 3,
+   "p": 0.4478005819623546,
+   "p_ind": 0.4507854755621892,
+   "hit": 1,
+   "cost": 0.410625,
+   "legs": [
+    "Keenan Allen 10+ receiving yards (75\u00a2, 80%)",
+    "Jordan Watkins under 3 receptions (75\u00a2, 75%)",
+    "Kaelon Black 20+ rushing yards (73\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "ARI @ KC",
+   "n": 1,
+   "p": 0.7361848291104646,
+   "p_ind": 0.7361848291104646,
+   "hit": 1,
+   "cost": 0.72,
+   "legs": [
+    "Trey McBride 5+ receptions (72\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "CIN @ WAS",
+   "n": 1,
+   "p": 0.730278701654271,
+   "p_ind": 0.730278701654271,
+   "hit": 0,
+   "cost": 0.73,
+   "legs": [
+    "Ja'Marr Chase 70+ receiving yards (73\u00a2, 73%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "LV @ DEN",
+   "n": 1,
+   "p": 0.7450047036422881,
+   "p_ind": 0.7450047036422881,
+   "hit": 0,
+   "cost": 0.74,
+   "legs": [
+    "J.K. Dobbins 15+ rushing yards (74\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "LV @ DEN",
+   "n": 2,
+   "p": 0.5481993174224618,
+   "p_ind": 0.5517133972889289,
+   "hit": 0,
+   "cost": 0.5476,
+   "legs": [
+    "J.K. Dobbins 15+ rushing yards (74\u00a2, 75%)",
+    "Ashton Jeanty 20+ rushing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "LV @ DEN",
+   "n": 3,
+   "p": 0.4015088583147604,
+   "p_ind": 0.4056228027544598,
+   "hit": 0,
+   "cost": 0.399748,
+   "legs": [
+    "J.K. Dobbins 15+ rushing yards (74\u00a2, 75%)",
+    "Ashton Jeanty 20+ rushing yards (74\u00a2, 74%)",
+    "Courtland Sutton 20+ receiving yards (73\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "MIA @ BUF",
+   "n": 1,
+   "p": 0.7409726991860826,
+   "p_ind": 0.7409726991860826,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Khalil Shakir 20+ receiving yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "MIN @ SF",
+   "n": 1,
+   "p": 0.7241941348212241,
+   "p_ind": 0.7241941348212241,
+   "hit": 1,
+   "cost": 0.72,
+   "legs": [
+    "Aaron Jones Sr. 20+ rushing yards (72\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "NO @ CHI",
+   "n": 1,
+   "p": 0.7520949647125604,
+   "p_ind": 0.7520949647125604,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Devaughn Vele 10+ receiving yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "NO @ CHI",
+   "n": 2,
+   "p": 0.5666700242567683,
+   "p_ind": 0.5425711290918321,
+   "hit": 1,
+   "cost": 0.54,
+   "legs": [
+    "Devaughn Vele 10+ receiving yards (75\u00a2, 75%)",
+    "Tyler Shough 200+ passing yards (72\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "NO @ CHI",
+   "n": 3,
+   "p": 0.39692350619301603,
+   "p_ind": 0.38394206484826987,
+   "hit": 1,
+   "cost": 0.378,
+   "legs": [
+    "Devaughn Vele 10+ receiving yards (75\u00a2, 75%)",
+    "Tyler Shough 200+ passing yards (72\u00a2, 72%)",
+    "Travis Etienne Jr. 20+ rushing yards (70\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "NYJ @ LAC",
+   "n": 1,
+   "p": 0.7468081996342584,
+   "p_ind": 0.7468081996342584,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Braelon Allen 20+ rushing yards (74\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "PIT @ PHI",
+   "n": 1,
+   "p": 0.7418172358604943,
+   "p_ind": 0.7418172358604943,
+   "hit": 0,
+   "cost": 0.74,
+   "legs": [
+    "Rico Dowdle 25+ rushing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "PIT @ PHI",
+   "n": 2,
+   "p": 0.5475106770967567,
+   "p_ind": 0.549733223676808,
+   "hit": 0,
+   "cost": 0.5476,
+   "legs": [
+    "Rico Dowdle 25+ rushing yards (74\u00a2, 74%)",
+    "Joe Milton III 150+ passing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "PIT @ PHI",
+   "n": 3,
+   "p": 0.4244433021269804,
+   "p_ind": 0.4034414841451366,
+   "hit": 0,
+   "cost": 0.399748,
+   "legs": [
+    "Rico Dowdle 25+ rushing yards (74\u00a2, 74%)",
+    "Joe Milton III 150+ passing yards (74\u00a2, 74%)",
+    "Makai Lemon 15+ receiving yards (73\u00a2, 73%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "TB @ DET",
+   "n": 1,
+   "p": 0.7432500576545968,
+   "p_ind": 0.7432500576545968,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Sam LaPorta 20+ receiving yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "TB @ DET",
+   "n": 2,
+   "p": 0.5368724728169771,
+   "p_ind": 0.5365467178579342,
+   "hit": 1,
+   "cost": 0.5327999999999999,
+   "legs": [
+    "Sam LaPorta 20+ receiving yards (74\u00a2, 74%)",
+    "Kenny Gainwell 10+ rushing yards (72\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "TB @ DET",
+   "n": 3,
+   "p": 0.3825899509641798,
+   "p_ind": 0.3810243319009235,
+   "hit": 1,
+   "cost": 0.37828799999999996,
+   "legs": [
+    "Sam LaPorta 20+ receiving yards (74\u00a2, 74%)",
+    "Kenny Gainwell 10+ rushing yards (72\u00a2, 72%)",
+    "Bucky Irving 50+ rushing yards (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "TEN @ DAL",
+   "n": 1,
+   "p": 0.7242410210009047,
+   "p_ind": 0.7242410210009047,
+   "hit": 1,
+   "cost": 0.72,
+   "legs": [
+    "Cam Ward 200+ passing yards (72\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 11,
+   "game": "TEN @ DAL",
+   "n": 2,
+   "p": 0.5519209781587922,
+   "p_ind": 0.5156926529692196,
+   "hit": 0,
+   "cost": 0.5112,
+   "legs": [
+    "Cam Ward 200+ passing yards (72\u00a2, 72%)",
+    "Gunnar Helm 15+ receiving yards (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "ATL @ MIN",
+   "n": 1,
+   "p": 0.758474816465182,
+   "p_ind": 0.758474816465182,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Beaux Collins under 30 receiving yards (75\u00a2, 76%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "ATL @ MIN",
+   "n": 2,
+   "p": 0.5418514430542315,
+   "p_ind": 0.5414273017128676,
+   "hit": 1,
+   "cost": 0.5325,
+   "legs": [
+    "Beaux Collins under 30 receiving yards (75\u00a2, 76%)",
+    "Tai Felton under 4 receptions (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "ATL @ MIN",
+   "n": 3,
+   "p": 0.3801357296591057,
+   "p_ind": 0.3804820302399848,
+   "hit": 1,
+   "cost": 0.37274999999999997,
+   "legs": [
+    "Beaux Collins under 30 receiving yards (75\u00a2, 76%)",
+    "Tai Felton under 4 receptions (71\u00a2, 71%)",
+    "Justin Jefferson under 110 receiving yards (70\u00a2, 70%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "BAL @ HOU",
+   "n": 1,
+   "p": 0.7131119983032321,
+   "p_ind": 0.7131119983032321,
+   "hit": 1,
+   "cost": 0.71,
+   "legs": [
+    "David Montgomery under 60 rushing yards (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "LV @ CLE",
+   "n": 1,
+   "p": 0.7186661072804168,
+   "p_ind": 0.7186661072804168,
+   "hit": 1,
+   "cost": 0.71,
+   "legs": [
+    "Quinshon Judkins under 80 rushing yards (71\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "NE @ LAC",
+   "n": 1,
+   "p": 0.7955005820195009,
+   "p_ind": 0.7955005820195009,
+   "hit": 0,
+   "cost": 0.69,
+   "legs": [
+    "DJ Uiagalelei under 20 rushing yards (69\u00a2, 80%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "NE @ LAC",
+   "n": 2,
+   "p": 0.586982568574512,
+   "p_ind": 0.586982568574512,
+   "hit": 0,
+   "cost": 0.49679999999999996,
+   "legs": [
+    "DJ Uiagalelei under 20 rushing yards (69\u00a2, 80%)",
+    "Tommy DeVito under 30 rushing yards (72\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "NYG @ IND",
+   "n": 1,
+   "p": 0.7454276138406741,
+   "p_ind": 0.7454276138406741,
+   "hit": 0,
+   "cost": 0.68,
+   "legs": [
+    "Anthony Richardson Sr. under 50 rushing yards (68\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "NYJ @ MIA",
+   "n": 1,
+   "p": 0.7160570391214194,
+   "p_ind": 0.7160570391214194,
+   "hit": 1,
+   "cost": 0.71,
+   "legs": [
+    "Kyle McCord under 15 rushing yards (71\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "SEA @ SF",
+   "n": 1,
+   "p": 0.774382310903034,
+   "p_ind": 0.774382310903034,
+   "hit": 0,
+   "cost": 0.74,
+   "legs": [
+    "Mac Jones under 15 rushing yards (74\u00a2, 77%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "TEN @ JAX",
+   "n": 1,
+   "p": 0.7301440141488935,
+   "p_ind": 0.7301440141488935,
+   "hit": 0,
+   "cost": 0.73,
+   "legs": [
+    "Josh Cameron under 5 receptions (73\u00a2, 73%)"
+   ]
+  },
+  {
+   "week": 12,
+   "game": "WAS @ ARI",
+   "n": 1,
+   "p": 0.7503992720302898,
+   "p_ind": 0.7503992720302898,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Josh Johnson under 25 rushing yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "BUF @ NE",
+   "n": 1,
+   "p": 0.7434671280092019,
+   "p_ind": 0.7434671280092019,
+   "hit": 0,
+   "cost": 0.74,
+   "legs": [
+    "Tommy DeVito under 30 rushing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "BUF @ NE",
+   "n": 2,
+   "p": 0.5517933775868202,
+   "p_ind": 0.5527268728037921,
+   "hit": 0,
+   "cost": 0.5476,
+   "legs": [
+    "Tommy DeVito under 30 rushing yards (74\u00a2, 74%)",
+    "Mack Hollins 2+ receptions (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "BUF @ NE",
+   "n": 3,
+   "p": 0.3943817963660385,
+   "p_ind": 0.39418912366848224,
+   "hit": 0,
+   "cost": 0.388796,
+   "legs": [
+    "Tommy DeVito under 30 rushing yards (74\u00a2, 74%)",
+    "Mack Hollins 2+ receptions (74\u00a2, 74%)",
+    "Hunter Henry 15+ receiving yards (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "CAR @ MIN",
+   "n": 1,
+   "p": 0.7415600089961026,
+   "p_ind": 0.7415600089961026,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Aaron Jones Sr. 25+ rushing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "CAR @ MIN",
+   "n": 2,
+   "p": 0.5475150465521063,
+   "p_ind": 0.5490647543878497,
+   "hit": 1,
+   "cost": 0.5476,
+   "legs": [
+    "Aaron Jones Sr. 25+ rushing yards (74\u00a2, 74%)",
+    "Darren Waller 10+ receiving yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "CAR @ MIN",
+   "n": 3,
+   "p": 0.39232801290575137,
+   "p_ind": 0.4022915180515523,
+   "hit": 1,
+   "cost": 0.399748,
+   "legs": [
+    "Aaron Jones Sr. 25+ rushing yards (74\u00a2, 74%)",
+    "Darren Waller 10+ receiving yards (74\u00a2, 74%)",
+    "Chuba Hubbard 50+ rushing yards (73\u00a2, 73%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "CIN @ CLE",
+   "n": 1,
+   "p": 0.7432603805075517,
+   "p_ind": 0.7432603805075517,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Quinshon Judkins 30+ rushing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "CIN @ CLE",
+   "n": 2,
+   "p": 0.542644096265511,
+   "p_ind": 0.5473614498696694,
+   "hit": 1,
+   "cost": 0.5402,
+   "legs": [
+    "Quinshon Judkins 30+ rushing yards (74\u00a2, 74%)",
+    "Chase Brown 25+ rushing yards (73\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "CIN @ CLE",
+   "n": 3,
+   "p": 0.39324338354809574,
+   "p_ind": 0.39161189218185083,
+   "hit": 1,
+   "cost": 0.383542,
+   "legs": [
+    "Quinshon Judkins 30+ rushing yards (74\u00a2, 74%)",
+    "Chase Brown 25+ rushing yards (73\u00a2, 74%)",
+    "Chase Brown 10+ receiving yards (71\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "DET @ ATL",
+   "n": 1,
+   "p": 0.7119146513567381,
+   "p_ind": 0.7119146513567381,
+   "hit": 1,
+   "cost": 0.71,
+   "legs": [
+    "Kyle Pitts Sr. 3+ receptions (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "DET @ ATL",
+   "n": 2,
+   "p": 0.5050708594091072,
+   "p_ind": 0.5058006427404363,
+   "hit": 0,
+   "cost": 0.5041,
+   "legs": [
+    "Kyle Pitts Sr. 3+ receptions (71\u00a2, 71%)",
+    "Jahmyr Gibbs 80+ rushing yards (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "GB @ NO",
+   "n": 1,
+   "p": 0.7536426743604313,
+   "p_ind": 0.7536426743604313,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Audric Estime 10+ rushing yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "GB @ NO",
+   "n": 2,
+   "p": 0.5538411872618194,
+   "p_ind": 0.5540885873642225,
+   "hit": 0,
+   "cost": 0.5249999999999999,
+   "legs": [
+    "Audric Estime 10+ rushing yards (75\u00a2, 75%)",
+    "Spencer Rattler under 25 rushing yards (70\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "HOU @ PIT",
+   "n": 1,
+   "p": 0.7366644056375125,
+   "p_ind": 0.7366644056375125,
+   "hit": 1,
+   "cost": 0.73,
+   "legs": [
+    "Woody Marks 15+ rushing yards (73\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "HOU @ PIT",
+   "n": 2,
+   "p": 0.5380295081316672,
+   "p_ind": 0.537102556196964,
+   "hit": 1,
+   "cost": 0.5256,
+   "legs": [
+    "Woody Marks 15+ rushing yards (73\u00a2, 74%)",
+    "Mason Rudolph 125+ passing yards (72\u00a2, 73%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "JAX @ CHI",
+   "n": 1,
+   "p": 0.7505592335908317,
+   "p_ind": 0.7505592335908317,
+   "hit": 0,
+   "cost": 0.75,
+   "legs": [
+    "Trevor Lawrence 175+ passing yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "JAX @ CHI",
+   "n": 2,
+   "p": 0.5523413274046629,
+   "p_ind": 0.5584697052794607,
+   "hit": 0,
+   "cost": 0.5549999999999999,
+   "legs": [
+    "Trevor Lawrence 175+ passing yards (75\u00a2, 75%)",
+    "Chris Rodriguez Jr. 30+ rushing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "JAX @ CHI",
+   "n": 3,
+   "p": 0.4074571388399593,
+   "p_ind": 0.41339033075544945,
+   "hit": 0,
+   "cost": 0.41069999999999995,
+   "legs": [
+    "Trevor Lawrence 175+ passing yards (75\u00a2, 75%)",
+    "Chris Rodriguez Jr. 30+ rushing yards (74\u00a2, 74%)",
+    "Caleb Williams 175+ passing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "LAC @ TB",
+   "n": 1,
+   "p": 0.7514729658520016,
+   "p_ind": 0.7514729658520016,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Chris Godwin Jr. 10+ receiving yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "MIA @ DEN",
+   "n": 1,
+   "p": 0.7431309240516071,
+   "p_ind": 0.7431309240516071,
+   "hit": 1,
+   "cost": 0.74,
+   "legs": [
+    "Caleb Douglas 20+ receiving yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "MIA @ DEN",
+   "n": 2,
+   "p": 0.5503552597375316,
+   "p_ind": 0.5514889974433479,
+   "hit": 1,
+   "cost": 0.5476,
+   "legs": [
+    "Caleb Douglas 20+ receiving yards (74\u00a2, 74%)",
+    "Jonah Coleman under 100 rushing yards (74\u00a2, 74%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "PHI @ ARI",
+   "n": 1,
+   "p": 0.7503417407422455,
+   "p_ind": 0.7503417407422455,
+   "hit": 1,
+   "cost": 0.75,
+   "legs": [
+    "Saquon Barkley 30+ rushing yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "PHI @ ARI",
+   "n": 2,
+   "p": 0.5581278361717115,
+   "p_ind": 0.560708549784455,
+   "hit": 0,
+   "cost": 0.5549999999999999,
+   "legs": [
+    "Saquon Barkley 30+ rushing yards (75\u00a2, 75%)",
+    "Trey McBride 5+ receptions (74\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "PHI @ ARI",
+   "n": 3,
+   "p": 0.4128024455958264,
+   "p_ind": 0.4111071350638469,
+   "hit": 0,
+   "cost": 0.40514999999999995,
+   "legs": [
+    "Saquon Barkley 30+ rushing yards (75\u00a2, 75%)",
+    "Trey McBride 5+ receptions (74\u00a2, 75%)",
+    "Harrison Wallace III 2+ receptions (73\u00a2, 73%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "SF @ NYG",
+   "n": 1,
+   "p": 0.7133214366202295,
+   "p_ind": 0.7133214366202295,
+   "hit": 0,
+   "cost": 0.71,
+   "legs": [
+    "Malik Nabers 40+ receiving yards (71\u00a2, 71%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "WAS @ TEN",
+   "n": 1,
+   "p": 0.7504501022345288,
+   "p_ind": 0.7504501022345288,
+   "hit": 0,
+   "cost": 0.75,
+   "legs": [
+    "Chig Okonkwo 20+ receiving yards (75\u00a2, 75%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "WAS @ TEN",
+   "n": 2,
+   "p": 0.5391577220197735,
+   "p_ind": 0.5414771147518019,
+   "hit": 0,
+   "cost": 0.54,
+   "legs": [
+    "Chig Okonkwo 20+ receiving yards (75\u00a2, 75%)",
+    "Gunnar Helm 10+ receiving yards (72\u00a2, 72%)"
+   ]
+  },
+  {
+   "week": 13,
+   "game": "WAS @ TEN",
+   "n": 3,
+   "p": 0.4854514099249519,
+   "p_ind": 0.3899904563720542,
+   "hit": 0,
+   "cost": 0.38880000000000003,
+   "legs": [
+    "Chig Okonkwo 20+ receiving yards (75\u00a2, 75%)",
+    "Gunnar Helm 10+ receiving yards (72\u00a2, 72%)",
+    "Gunnar Helm 2+ receptions (72\u00a2, 72%)"
+   ]
+  }
+ ],
+ "joint": {
+  "2": {
+   "n": 2160,
+   "hit": 0.8768518518518519,
+   "pred_joint": 0.8741158024770862,
+   "pred_independent": 0.8735736119061105,
+   "brier_joint": 0.10858516218171385,
+   "brier_independent": 0.10858359562040851
+  },
+  "3": {
+   "n": 5760,
+   "hit": 0.8180555555555555,
+   "pred_joint": 0.8180503075743933,
+   "pred_independent": 0.8165440255758705,
+   "brier_joint": 0.14982392410823517,
+   "brier_independent": 0.14982153299542908
+  }
+ },
+ "reliability_stage1": [
+  {
+   "b": "(0.7, 0.8]",
+   "n": 2146,
+   "pred": 0.755,
+   "hit": 0.742,
+   "price": 77.364
+  },
+  {
+   "b": "(0.8, 0.85]",
+   "n": 1237,
+   "pred": 0.826,
+   "hit": 0.816,
+   "price": 84.427
+  },
+  {
+   "b": "(0.85, 0.9]",
+   "n": 1386,
+   "pred": 0.875,
+   "hit": 0.859,
+   "price": 89.528
+  },
+  {
+   "b": "(0.9, 0.95]",
+   "n": 1485,
+   "pred": 0.921,
+   "hit": 0.916,
+   "price": 94.245
+  },
+  {
+   "b": "(0.95, 1.0]",
+   "n": 35,
+   "pred": 0.956,
+   "hit": 0.971,
+   "price": 94.371
+  }
+ ]
+}
