@@ -101,7 +101,7 @@
   }
   function v2Res(r, small) {
     const cls = { Won: 'is-won', Lost: 'is-lost' }[r.outcome] || 'is-void';
-    const t = r.outcome === 'Void' ? 'Void · did not play' : `${r.outcome} · ${r.text}` + (small ? '' : ` · ${v2Units(r)}`);
+    const t = r.outcome === 'Void' ? (r.void === 'injury' ? (small ? 'Void · injury' : 'Void · ' + String(r.text || '').replace(/^Void:\s*/, '')) : 'Void · did not play') : `${r.outcome} · ${r.text}` + (small ? '' : ` · ${v2Units(r)}`);
     return el('span', 'v2-res ' + cls + (small ? ' sm' : ''), t);
   }
   const v2Rec = (c) => { const g = c.plays.filter((p) => p.result && p.result.outcome !== 'Void'); const w = g.filter((p) => p.result.outcome === 'Won').length; return g.length ? `${w}–${g.length - w}` : ''; };
