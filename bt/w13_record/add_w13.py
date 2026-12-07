@@ -18,6 +18,8 @@ _G = pd.read_csv(os.path.join(os.path.dirname(STATS), 'games.csv')); _G = _G[(_G
 _FINAL = {f"{core.fx(x.away_team)} @ {core.fx(x.home_team)}" for x in _G.itertuples(index=False)}
 _BX = {g: b for g, b in (json.load(open(W + BOX))['games'].items() if BOX else []) if b['status'] == 'STATUS_FINAL'}
 CARDS.append((W + 'bt/w13_sun_board/final_w13.json', SUN_EARLY & (_FINAL | set(_BX))))
+# Sunday night: HOU @ PIT's card as posted at 6:47 PM CT (rules v3.1; bt/w13_sun_night_board), graded once final.
+CARDS.append((W + 'bt/w13_sun_night_board/final_w13.json', {'HOU @ PIT'} & (_FINAL | set(_BX))))
 COL = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'),
        'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries')}
 s = pd.read_csv(STATS, low_memory=False); s = s[(s.week == 13) & (s.season_type == 'REG')]

@@ -663,7 +663,7 @@ RESEARCH.update({
     ('HOU @ PIT', 'DK Metcalf under 50 receiving yards (No)'): _r([
         'Under 50 in 7 of 11 games, and gusts near 40 mph are expected to cut the passing.',
         'Against it: 54 three games ago; Michael Pittman Jr. (questionable) is expected to play.'], [ESPN, NFLV, SNAP, WX]),
-    # DAL @ SEA (Monday; Seattle, 48°F, dry, wind 12 mph with gusts near 30). Saturday: Jadarian Price (torn ACL) is out for the season, so Zach Charbonnet is Seattle's lead back;
+    # DAL @ SEA (Monday; Seattle, 49°F, dry, wind 14 mph with gusts near 35). Saturday: Jadarian Price (torn ACL) is out for the season, so Zach Charbonnet is Seattle's lead back;
     # Dallas is without Jake Ferguson, Jonathan Mingo and KaVontae Turpin; Cooper Kupp was cleared. Dak Prescott and Sam Darnold start.
     ('DAL @ SEA', 'Zach Charbonnet 60+ rushing yards (Yes)'): _r([
         'With Jadarian Price out for the season he is Seattle’s lead back, and Dallas allows the most yards a carry in the league (5.10) and 145 rushing yards a game. 77, 94 and 58 in his last three on 15–20 carries.',
@@ -769,3 +769,7 @@ RESEARCH[('HOU @ PIT', 'Dalton Schultz under 40 receiving yards (No)')] = _r([
 RESEARCH[('HOU @ PIT', 'Xavier Hutchinson 10+ receiving yards (Yes)')] = _r([
     '10+ in all 11 games while playing about 80% of the snaps.',
     'Against it: 11 and 13 in two of his last three on three targets each, Dell and Harrison are back, and rain with gusts near 40 mph is expected.'], [ESPN, NFLV, SNAP, WX])
+# Mon Dec 7, 8:02 AM CT re-price (rules v3.2: probability first; price drops a final only over 75c or above our own number).
+RESEARCH[('DAL @ SEA', 'Zach Charbonnet under 25 receiving yards (No)')] = _r([
+    'Under 25 in all four games he has played (12 at most), on three or fewer catches each time; Seattle throws to its backs less than most teams.',
+    'Against it: only four games of evidence, and with Jadarian Price out for the season he is the lead back, which can add passing-down snaps.'], [ESPN, NFLV, SNAP, WX])

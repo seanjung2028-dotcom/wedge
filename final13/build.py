@@ -400,6 +400,7 @@ for r in g.sort_values(['gameday', 'gametime']).itertuples(index=False):
     for p in [p for p in plays if p['decision'] == 'Pass']:
         passed.insert(0, {'name': p['line'], 'why': p['cond'], 'move': 'Re-check if the news changes.', 'thesis': True, 'lens': p['lens'], **({'kind': 'research'} if V2 else {})}); plays.remove(p)
     plays.sort(key=lambda p: (p['decision'] != 'Final line', p['side'] != 'Yes', -(p['edge_lo'] if p['decision'] == 'Final line' else p['edge_mid'])))
+    if V3: plays.sort(key=lambda p: (p['decision'] != 'Final line', -p['lo'], -p['mid'], p['price']))   # v3.2: chance first, price breaks ties
     # one line per player, four per game: the rest go to the passed list so one game's read isn't stacked
     seen, keep, cut = set(), [], []
     for p in plays:
@@ -437,7 +438,7 @@ for r in g.sort_values(['gameday', 'gametime']).itertuples(index=False):
         if rs and rs.get('decision') and rs['decision'] != p['decision']: p['decision'] = rs['decision']; p['cond'] = rs['why']
     eplays = [p for p in eplays if p['decision'] != 'Pass']
     eplays.sort(key=lambda p: (p['decision'] != 'Final line', p['side'] != 'Yes', -(p['edge_lo'] if p['decision'] == 'Final line' else p['edge_mid'])))
-    if V2: eplays.sort(key=lambda p: (p['decision'] != 'Final line', -p['lo'], -p['mid']))
+    if V2: eplays.sort(key=lambda p: (p['decision'] != 'Final line', -p['lo'], -p['mid'], p['price']))
     seen = {p['player'] for p in plays}; ekeep = []
     for p in eplays:
         if p['player'] in seen or len(ekeep) >= 4:

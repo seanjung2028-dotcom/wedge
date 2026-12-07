@@ -23,9 +23,9 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,BAL,13,,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee,,Out,,,,2026-12-01,Out,out
 2026,REG,REG,BAL,13,,PK,Tyler Loop,Tyler,Loop,Groin,,Out,,,,2026-12-01,Injured Reserve,"Head coach Jesse Minter told reporters Monday that the Ravens will make a decision after the Week 13 bye on whether to activate Loop (groin) from injured reserve, Jamison Hensley of ESPN.com reports."
 2026,REG,REG,BAL,13,,QB,Lamar Jackson,Lamar,Jackson,Thumb,,Out,,,,2026-11-30,Injured Reserve,"GM Eric DeCosta said Monday that Jackson is in the ""early stages"" of his rehab process following right thumb surgery, and that the Ravens will evaluate the QB's chances of returning this season over the next three weeks, Ryan Mink of the team's official site reports."
+2026,REG,REG,BUF,13,00-0039901,WR,Keon Coleman,Keon,Coleman,Coach's Decision,,Out,,,,2026-12-07,Out,"Coleman will be active for the team's Week 14 matchup with the Packers, Lance Lysowski of The Buffalo News reports."
 2026,REG,REG,BUF,13,00-0037254,LB,Terrel Bernard,Terrel,Bernard,Hip,,Questionable,,,,2026-12-06,Questionable,Bernard (hip) is probable to return to Sunday's game against the Patriots.
 2026,REG,REG,BUF,13,00-0040724,DT,T.J. Sanders,T.J.,Sanders,Shoulder,,Out,,,,2026-12-06,Out,Sanders (shoulder) is inactive for Sunday's game against the Patriots.
-2026,REG,REG,BUF,13,00-0039901,WR,Keon Coleman,Keon,Coleman,Coach's Decision,,Out,,,,2026-12-06,Out,Coleman is inactive for Sunday's game against the Patriots in a coach's decision.
 2026,REG,REG,BUF,13,00-0041086,S,Jalon Kilgore,Jalon,Kilgore,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,BUF,13,,DE,Mike Danna,Mike,Danna,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,BUF,13,00-0041548,OT,Jude Bowry,Jude,Bowry,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
@@ -95,6 +95,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,GB,13,00-0039272,G,Donovan Jennings,Donovan,Jennings,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,GB,13,00-0036284,G,Mekhi Becton,Mekhi,Becton,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,GB,13,00-0037094,DT,Jonathan Ford,Jonathan,Ford,Calf,,Out,,,,2026-12-06,Injured Reserve,Ford (calf) has been downgraded to out for Sunday's game against the Saints.
+2026,REG,REG,HOU,13,00-0040745,OT,Aireontae Ersery,Aireontae,Ersery,Groin,,Questionable,,,,2026-12-07,Questionable,"Ersery (groin) has been ruled out for the remainder of Sunday night's contest against the Steelers, Aaron Wilson of KPRC 2 Houston reports."
 2026,REG,REG,HOU,13,00-0038519,WR,Nikko Remigio,Nikko,Remigio,Concussion,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,HOU,13,00-0034836,OT,Braden Smith,Braden,Smith,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,HOU,13,00-0034399,G,Wyatt Teller,Wyatt,Teller,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
@@ -103,7 +104,6 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,HOU,13,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,HOU,13,00-0038608,WR,Kayshon Boutte,Kayshon,Boutte,Hip,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,HOU,13,,LB,Jake Hummel,Jake,Hummel,Abdomen,,Out,,,,2026-12-05,Injured Reserve,The Texans placed Hummel (abdomen) on injured reserve Saturday.
-2026,REG,REG,HOU,13,00-0035166,LB,Azeez Al-Shaair,Azeez,Al-Shaair,Groin,,Out,,,,2026-12-01,Injured Reserve,"Al-Shaair underwent surgery Monday to repair a groin injury and will be sidelined for the rest of the regular season, Aaron Wilson of KPRC 2 Houston reports."
 2026,REG,REG,IND,13,,DT,Jerry Tillery,Jerry,Tillery,Calf,,Out,,,,2026-12-01,Out,out
 2026,REG,REG,IND,13,,OT,Jalen Travis,Jalen,Travis,Knee,,Out,,,,2026-12-01,Out,out
 2026,REG,REG,IND,13,,CB,Charvarius Ward,Charvarius,Ward,Knee,,Out,,,,2026-12-01,Out,out
@@ -171,8 +171,6 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,MIA,13,00-0036248,OT,Austin Jackson,Austin,Jackson,Elbow,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,MIA,13,00-0041077,TE,Justin Joly,Justin,Joly,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,MIA,13,00-0038128,QB,Malik Willis,Malik,Willis,Abdomen,,Out,,,,2026-12-04,Injured Reserve,"Head coach Jeff Hafley said Friday that Willis (groin/core) has had a good week, including a good day Thursday, but the Dolphins are still employing a wait-and-see approach with regard to the QB's chances of returning from IR when he's eligible to do so after Week 13, Travis Wingfield of the Dolphins' official site reports."
-2026,REG,REG,MIA,13,00-0034779,LB,Ronnie Harrison Jr.,Ronnie,Jr.,Wrist,,Out,,,,2026-12-01,Injured Reserve,The Dolphins placed Harrison (wrist) on injured reserve Tuesday.
-2026,REG,REG,MIA,13,00-0039880,WR,Malik Washington,Malik,Washington,Knee - ACL,,Out,,,,2026-12-01,Injured Reserve,The Dolphins placed Washington (knee) on injured reserve Tuesday.
 2026,REG,REG,MIN,13,00-0035272,LB,Andrew Van Ginkel,Andrew,Ginkel,Shoulder,,Questionable,,,,2026-12-06,Questionable,Van Ginkel (shoulder) is questionable to return to Sunday's contest against the Panthers.
 2026,REG,REG,MIN,13,00-0040506,WR,Myles Price,Myles,Price,Groin,,Out,,,,2026-12-06,Out,"Price (groin) is inactive for Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports."
 2026,REG,REG,MIN,13,00-0032950,QB,Carson Wentz,Carson,Wentz,Coach's Decision,,Out,,,,2026-12-06,Out,"Wentz (coach's decision) is inactive but will serve as the emergency third quarterback Sunday against the Panthers, Craig Peters of the Vikings' official site reports."
@@ -219,6 +217,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,PHI,13,00-0034351,TE,Dallas Goedert,Dallas,Goedert,Shoulder,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,PHI,13,00-0038555,RB,Tank Bigsby,Tank,Bigsby,Abdomen,,Out,,,,2026-12-05,Injured Reserve,Bigsby (abdomen) has been ruled out for Sunday's game at Arizona.
 2026,REG,REG,PHI,13,00-0036389,QB,Jalen Hurts,Jalen,Hurts,Calf,,Out,,,,2026-12-05,Injured Reserve,"The NFL and NFLPA have launched an independent review of how the Eagles handled Hurts' blood clot diagnosis, Brooks Kubena, Jonathan Jones and Zach Berman of The Athletic report."
+2026,REG,REG,PIT,13,00-0036139,RB,Rico Dowdle,Rico,Dowdle,Concussion,,Questionable,,,,2026-12-07,Questionable,"Dowdle (concussion) has been ruled out for the rest of Sunday night's contest versus Houston, Burt Lauten of the team's official website reports."
 2026,REG,REG,PIT,13,00-0041565,QB,Drew Allar,Drew,Allar,Coach's Decision,,Out,,,,2026-12-07,Out,Allar (coach's decision) is inactive but will serve as the Steelers' emergency third quarterback for Sunday night's matchup versus Houston.
 2026,REG,REG,PIT,13,00-0040160,LB,Jack Sawyer,Jack,Sawyer,Knee,,Out,,,,2026-12-07,Out,inactive
 2026,REG,REG,PIT,13,00-0041397,WR,Kaden Wetjen,Kaden,Wetjen,Coach's Decision,,Out,,,,2026-12-07,Out,inactive
@@ -258,7 +257,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,TEN,13,00-0038407,CB,Jaylon Jones,Jaylon,Jones,Coach's Decision,,Out,,,,2026-12-06,Out,inactive
 2026,REG,REG,TEN,13,00-0040705,WR,Chimere Dike,Chimere,Dike,Shoulder,,Out,,,,2026-12-05,Injured Reserve,"The Titans placed Dike (shoulder) on injured reserve Saturday, Jim Wyatt of the Titans' official site reports."
 2026,REG,REG,TEN,13,00-0040190,G,Jackson Slater,Jackson,Slater,Foot,,Out,,,,2026-12-05,Injured Reserve,"Slater (foot) is officially listed as out for Sunday's game versus the Commanders, Jim Wyatt of the Titans' official site reports."
-2026,REG,REG,WAS,13,00-0039910,QB,Jayden Daniels,Jayden,Daniels,Ankle,,Questionable,,,,2026-12-06,Questionable,"Daniels' (ankle) is set to undergo additional testing on his left ankle, Tashan Reed of The Washington Post reports."
+2026,REG,REG,WAS,13,00-0039910,QB,Jayden Daniels,Jayden,Daniels,Ankle,,Questionable,,,,2026-12-07,Questionable,"Daniels, who is believed to have suffered an ankle sprain during Sunday's 27-20 loss to the Titans, is slated to undergo an MRI on Monday, Ian Rapoport of NFL Network reports."
 2026,REG,REG,WAS,13,00-0041117,QB,Athan Kaliakmanis,Athan,Kaliakmanis,Coach's Decision,,Out,,,,2026-12-06,Out,Kaliakmanis (coach's decision) is inactive but will serve as the Commanders' emergency third quarterback against the Titans on Sunday.
 2026,REG,REG,WAS,13,00-0041178,RB,Robert Henry Jr.,Robert,Jr.,Coach's Decision,,Out,,,,2026-12-06,Out,Henry (coach's decision) is inactive for Sunday's game against the Titans.
 2026,REG,REG,WAS,13,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee - Meniscus,,Out,,,,2026-12-06,Out,inactive
