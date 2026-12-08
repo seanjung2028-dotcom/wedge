@@ -28,7 +28,7 @@ def apply(s, js):
     out = []
     for v in (s, js):
         for i_, k in enumerate(KEEP): v = v.replace(k, f'@@K{i_}@@')
-        v = re.sub(r'\bWeek 13\b', 'Week 14', v)
+        v = re.sub(r'\bWeek 13\b(?! · Best cards)(?!: \d+ of \d+ final lines hit)', 'Week 14', v)   # the home page's Recent hits are last week's graded cards
         for i_, k in enumerate(KEEP): v = v.replace(f'@@K{i_}@@', k)
         out.append(v)
     return out[0], out[1]
