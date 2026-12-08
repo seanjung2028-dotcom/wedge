@@ -298,6 +298,7 @@ def grade(c, x):
         m = re.search(r'(\d+)\+? (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr']) or re.search(r'under (\d+) (rushing yards|receiving yards|receptions|rush \+ rec yards|rushing attempts|passing attempts)', p['thr'])
         k = int(m.group(1)); col, unit = COLS[m.group(2)]
         s_ = ST10[ST10.player_display_name == p['player']]
+        if not len(s_): s_ = ST10[ST10.player_display_name.fillna('').map(_enm) == _enm(p['player'])]   # Tue Dec 8: 'Kyle Pitts Sr.' is 'Kyle Pitts' in nflverse
         if not len(s_) and c['game'] in EB:
             e_ = EB[c['game']].get(_enm(p['player']))
             if e_ is None: continue   # not in ESPN's box: wait for snap counts
@@ -305,7 +306,7 @@ def grade(c, x):
             yes = v >= k; won = yes if p['side'] == 'Yes' else not yes
             p['result'] = {'outcome': 'Won' if won else 'Lost', 'actual': v, 'text': f'{v:g} {unit}', 'profit_c': (100 - p['price']) if won else -p['price'], 'src': 'ESPN box score'}
             continue
-        if not len(s_) and p['player'] not in PLAYED10: p['result'] = {'outcome': 'Void', 'actual': None, 'text': 'no stats recorded (did not play)', 'profit_c': 0}; continue
+        if not len(s_) and _enm(p['player']) not in {_enm(x) for x in PLAYED10}: p['result'] = {'outcome': 'Void', 'actual': None, 'text': 'no stats recorded (did not play)', 'profit_c': 0}; continue
         if not len(s_): v = 0.0
         else: s_ = s_.iloc[0].fillna(0); v = float(s_.rushing_yards) + float(s_.receiving_yards) if col == 'rr' else float(s_[col])
         yes = v >= k; won = yes if p['side'] == 'Yes' else not yes

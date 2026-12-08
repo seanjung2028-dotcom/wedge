@@ -1,0 +1,112 @@
+{
+"at": "2026-12-08T07:26 CT",
+"src": "Open-Meteo hourly forecast, kickoff hour and the two after (max precipitation chance and gusts over the three)",
+"indoor": [
+"TEN@DET",
+"LAC@LV"
+],
+"MIN@NE": {
+"code": 2,
+"gust": 12,
+"precip_in": 0,
+"precip_prob": 17,
+"temp": 37,
+"wind": 4
+},
+"TB@BAL": {
+"code": 2,
+"gust": 16,
+"precip_in": 0,
+"precip_prob": 4,
+"temp": 54,
+"wind": 8
+},
+"NO@CAR": {
+"code": 3,
+"gust": 12,
+"precip_in": 0,
+"precip_prob": 30,
+"temp": 55,
+"wind": 5
+},
+"KC@CIN": {
+"code": 53,
+"gust": 24,
+"precip_in": 0.024,
+"precip_prob": 73,
+"temp": 48,
+"wind": 5
+},
+"ATL@CLE": {
+"code": 51,
+"gust": 30,
+"precip_in": 0.004,
+"precip_prob": 62,
+"temp": 47,
+"wind": 14
+},
+"CHI@MIA": {
+"code": 3,
+"gust": 22,
+"precip_in": 0,
+"precip_prob": 35,
+"temp": 78,
+"wind": 17
+},
+"DEN@NYJ": {
+"code": 0,
+"gust": 11,
+"precip_in": 0,
+"precip_prob": 2,
+"temp": 51,
+"wind": 7
+},
+"IND@PHI": {
+"code": 0,
+"gust": 13,
+"precip_in": 0,
+"precip_prob": 2,
+"temp": 54,
+"wind": 8
+},
+"HOU@WSH": {
+"code": 1,
+"gust": 16,
+"precip_in": 0,
+"precip_prob": 6,
+"temp": 54,
+"wind": 9
+},
+"NYG@SEA": {
+"code": 3,
+"gust": 7,
+"precip_in": 0,
+"precip_prob": 33,
+"temp": 45,
+"wind": 4
+},
+"LAR@SF": {
+"code": 0,
+"gust": 7,
+"precip_in": 0,
+"precip_prob": 0,
+"temp": 57,
+"wind": 3
+},
+"BUF@GB": {
+"code": 3,
+"gust": 11,
+"precip_in": 0,
+"precip_prob": 3,
+"temp": 32,
+"wind": 4
+},
+"PIT@JAX": {
+"code": 3,
+"gust": 30,
+"precip_in": 0,
+"precip_prob": 40,
+"temp": 68,
+"wind": 12
+}
+}

@@ -20,6 +20,8 @@ _BX = {g: b for g, b in (json.load(open(W + BOX))['games'].items() if BOX else [
 CARDS.append((W + 'bt/w13_sun_board/final_w13.json', SUN_EARLY & (_FINAL | set(_BX))))
 # Sunday night: HOU @ PIT's card as posted at 6:47 PM CT (rules v3.1; bt/w13_sun_night_board), graded once final.
 CARDS.append((W + 'bt/w13_sun_night_board/final_w13.json', {'HOU @ PIT'} & (_FINAL | set(_BX))))
+# Monday night: DAL @ SEA's card as posted Mon Dec 7 8:02 AM CT (rules v3.2; bt/w13_mon_board), graded once final.
+CARDS.append((W + 'bt/w13_mon_board/final_w13.json', {'DAL @ SEA'} & (_FINAL | set(_BX))))
 COL = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'),
        'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries')}
 s = pd.read_csv(STATS, low_memory=False); s = s[(s.week == 13) & (s.season_type == 'REG')]

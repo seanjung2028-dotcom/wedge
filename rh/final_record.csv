@@ -87,27 +87,32 @@ FR085,13,Week 13 card,CAR @ MIN,MIN,Justin Jefferson under 9 receptions (No),73,
 FR086,13,Week 13 card,CAR @ MIN,CAR,Tetairoa McMillan under 80 receiving yards (No),73,77.6,Lost,W13: 94 rec yds,-73
 FR087,13,Week 13 card,CAR @ MIN,CAR,Tommy Tremble under 30 receiving yards (No),75,82.1,Lost,W13: 40 rec yds,-75
 FR088,13,Week 13 card,CIN @ CLE,CLE,Quinshon Judkins 30+ rushing yards (Yes),74,77.1,Won,W13: 57 rush yds,26
-FR089,13,Week 13 card,DET @ ATL,ATL,Bijan Robinson under 110 rushing yards (No),70,74.2,Won,W13: 18 rush yds,30
-FR090,13,Week 13 card,DET @ ATL,DET,Jameson Williams under 80 receiving yards (No),72,72.6,Won,W13: 28 rec yds,28
-FR091,13,Week 13 card,DET @ ATL,ATL,Kyle Pitts Sr. under 50 receiving yards (No),70,75.9,Won,W13: 44 rec yds,30
-FR092,13,Week 13 card,DET @ ATL,DET,Sam LaPorta under 60 receiving yards (No),71,73.2,Won,W13: 23 rec yds,29
-FR093,13,Week 13 card,JAX @ CHI,CHI,Caleb Williams under 30 rushing yards (No),72,79.2,Won,W13: -2 rush yds,28
-FR094,13,Week 13 card,JAX @ CHI,CHI,D'Andre Swift under 60 rushing yards (No),68,75.9,Won,W13: 35 rush yds,32
-FR095,13,Week 13 card,JAX @ CHI,CHI,Kalif Raymond under 40 receiving yards (No),75,75.2,Won,W13: 8 rec yds,25
-FR096,13,Week 13 card,KC @ LAR,KC,Josh Downs 20+ receiving yards (Yes),75,74.0,Won,W13: 86 rec yds,25
-FR097,13,Week 13 card,KC @ LAR,LAR,Kyren Williams under 80 rush + rec yards (No),69,71.9,Won,W13: 15 rush + rec yds,31
-FR098,13,Week 13 card,KC @ LAR,KC,Patrick Mahomes under 20 rushing yards (No),75,79.9,Lost,W13: 26 rush yds,-75
-FR099,13,Week 13 card,KC @ LAR,LAR,Tutu Atwell under 2 receptions (No),74,74.5,Won,W13: 1 rec,26
-FR100,13,Week 13 card,LAC @ TB,TB,Cade Otton 15+ receiving yards (Yes),71,73.7,Won,W13: 58 rec yds,29
-FR101,13,Week 13 card,LAC @ TB,LAC,Omarion Hampton under 20 receiving yards (No),74,74.3,Won,W13: 0 rec yds,26
-FR102,13,Week 13 card,MIA @ DEN,MIA,Caleb Douglas under 5 receptions (No),75,75.7,Won,W13: 4 rec,25
-FR103,13,Week 13 card,MIA @ DEN,MIA,Chris Bell under 30 receiving yards (No),71,73.9,Lost,W13: 33 rec yds,-71
-FR104,13,Week 13 card,MIA @ DEN,MIA,Kevin Coleman Jr. under 20 receiving yards (No),70,73.1,Won,W13: 19 rec yds,30
-FR105,13,Week 13 card,MIA @ DEN,DEN,Pat Bryant 2+ receptions (Yes),70,80.4,Won,W13: 8 rec,30
-FR106,13,Week 13 card,PHI @ ARI,PHI,Makai Lemon 3+ receptions (Yes),72,73.3,Won,W13: 3 rec,28
-FR107,13,Week 13 card,PHI @ ARI,PHI,Will Shipley under 30 rushing yards (No),71,72.2,Lost,W13: 31 rush yds,-71
-FR108,13,Week 13 card,SF @ NYG,SF,Christian McCaffrey under 50 receiving yards (No),74,73.4,Won,W13: 43 rec yds,26
-FR109,13,Week 13 card,SF @ NYG,NYG,Darnell Mooney under 3 receptions (No),72,73.9,Lost,W13: 3 rec,-72
-FR110,13,Week 13 card,SF @ NYG,NYG,Devin Singletary under 60 rushing yards (No),74,77.6,Won,W13: 21 rush yds,26
-FR111,13,Week 13 card,SF @ NYG,SF,Kaelon Black under 50 rushing yards (No),73,72.3,Won,W13: 25 rush yds,27
-FR112,13,Week 13 card,WSH @ TEN,TEN,Gunnar Helm 2+ receptions (Yes),72,76.7,Lost,W13: 0 rec,-72
+FR089,13,Week 13 card,DAL @ SEA,SEA,AJ Barner 15+ receiving yards (Yes),71,75.8,Won,W13: 34 rec yds,29
+FR090,13,Week 13 card,DAL @ SEA,SEA,Cooper Kupp 2+ receptions (Yes),73,76.0,Lost,W13: 1 rec,-73
+FR091,13,Week 13 card,DAL @ SEA,DAL,George Pickens 4+ receptions (Yes),75,77.9,Lost,W13: 3 rec,-75
+FR092,13,Week 13 card,DAL @ SEA,DAL,Javonte Williams under 80 rushing yards (No),74,80.1,Won,W13: 32 rush yds,26
+FR093,13,Week 13 card,DAL @ SEA,SEA,Zach Charbonnet under 25 receiving yards (No),75,77.0,Won,W13: 14 rec yds,25
+FR094,13,Week 13 card,DET @ ATL,ATL,Bijan Robinson under 110 rushing yards (No),70,74.2,Won,W13: 18 rush yds,30
+FR095,13,Week 13 card,DET @ ATL,DET,Jameson Williams under 80 receiving yards (No),72,72.6,Won,W13: 28 rec yds,28
+FR096,13,Week 13 card,DET @ ATL,ATL,Kyle Pitts Sr. under 50 receiving yards (No),70,75.9,Won,W13: 44 rec yds,30
+FR097,13,Week 13 card,DET @ ATL,DET,Sam LaPorta under 60 receiving yards (No),71,73.2,Won,W13: 23 rec yds,29
+FR098,13,Week 13 card,JAX @ CHI,CHI,Caleb Williams under 30 rushing yards (No),72,79.2,Won,W13: -2 rush yds,28
+FR099,13,Week 13 card,JAX @ CHI,CHI,D'Andre Swift under 60 rushing yards (No),68,75.9,Won,W13: 35 rush yds,32
+FR100,13,Week 13 card,JAX @ CHI,CHI,Kalif Raymond under 40 receiving yards (No),75,75.2,Won,W13: 8 rec yds,25
+FR101,13,Week 13 card,KC @ LAR,KC,Josh Downs 20+ receiving yards (Yes),75,74.0,Won,W13: 86 rec yds,25
+FR102,13,Week 13 card,KC @ LAR,LAR,Kyren Williams under 80 rush + rec yards (No),69,71.9,Won,W13: 15 rush + rec yds,31
+FR103,13,Week 13 card,KC @ LAR,KC,Patrick Mahomes under 20 rushing yards (No),75,79.9,Lost,W13: 26 rush yds,-75
+FR104,13,Week 13 card,KC @ LAR,LAR,Tutu Atwell under 2 receptions (No),74,74.5,Won,W13: 1 rec,26
+FR105,13,Week 13 card,LAC @ TB,TB,Cade Otton 15+ receiving yards (Yes),71,73.7,Won,W13: 58 rec yds,29
+FR106,13,Week 13 card,LAC @ TB,LAC,Omarion Hampton under 20 receiving yards (No),74,74.3,Won,W13: 0 rec yds,26
+FR107,13,Week 13 card,MIA @ DEN,MIA,Caleb Douglas under 5 receptions (No),75,75.7,Won,W13: 4 rec,25
+FR108,13,Week 13 card,MIA @ DEN,MIA,Chris Bell under 30 receiving yards (No),71,73.9,Lost,W13: 33 rec yds,-71
+FR109,13,Week 13 card,MIA @ DEN,MIA,Kevin Coleman Jr. under 20 receiving yards (No),70,73.1,Won,W13: 19 rec yds,30
+FR110,13,Week 13 card,MIA @ DEN,DEN,Pat Bryant 2+ receptions (Yes),70,80.4,Won,W13: 8 rec,30
+FR111,13,Week 13 card,PHI @ ARI,PHI,Makai Lemon 3+ receptions (Yes),72,73.3,Won,W13: 3 rec,28
+FR112,13,Week 13 card,PHI @ ARI,PHI,Will Shipley under 30 rushing yards (No),71,72.2,Lost,W13: 31 rush yds,-71
+FR113,13,Week 13 card,SF @ NYG,SF,Christian McCaffrey under 50 receiving yards (No),74,73.4,Won,W13: 43 rec yds,26
+FR114,13,Week 13 card,SF @ NYG,NYG,Darnell Mooney under 3 receptions (No),72,73.9,Lost,W13: 3 rec,-72
+FR115,13,Week 13 card,SF @ NYG,NYG,Devin Singletary under 60 rushing yards (No),74,77.6,Won,W13: 21 rush yds,26
+FR116,13,Week 13 card,SF @ NYG,SF,Kaelon Black under 50 rushing yards (No),73,72.3,Won,W13: 25 rush yds,27
+FR117,13,Week 13 card,WSH @ TEN,TEN,Gunnar Helm 2+ receptions (Yes),72,76.7,Lost,W13: 0 rec,-72
