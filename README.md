@@ -151,6 +151,16 @@ The owner asked for a second model that gathers each card's highest-chance lines
 - **02 The highest-chance lines:** stage 1 ranked by chance, with stage 2 shown beside each line. "Top of each ladder" (the hardest rung still at 70%+) or every rung.
 - **03 Combinations:** 2–5 legs, same game or across games, one line per player. Ranked by chance, then value; sortable by value or payout.
 - **04 The model:** both models, the 2026 test with its reliability table, and the rules on real prices with the status line.
+- **Layout (round 33, Wed Dec 9, from the owner's design notes):** this replaces round 31's climber with the index column.
+  - Header: "Bolder Wedge." with "Bet on this week’s overperformers". The price-check line is gone.
+  - **This week…** shows the three highest-chance parlays of an anchor and two locks (3 final lines, one per player, same rules), ranked only by the chance all legs come in (`L.top`, from `ladder/why.py`). Each shows its legs, the chance all legs come in, price together, pays and value, plus **Learn more**. When fewer than three exist, the last slot says more post as Sunday's ladders list. On Wed Dec 9 only MIN @ NE had finals, so there were two.
+  - **Learn more** opens the player view:
+    - The player's name, big.
+    - **Why?** (a third of the width): three dropdowns (Historical performance, This week’s matchup, Game script). They're written in the page from `L.why`, the numbers `ladder/why.py` adds, and the counts follow the selected rung.
+    - The ladder (two thirds), with our projection in Wedge green: bear, base and bull (10th, 50th and 90th percentile) placed along the rungs by value, plus a band between bear and bull.
+    - Below: the ticket (chance all legs come in, price together, pays, value, and "Back to the model’s rungs" once climbed) beside the locks. Clicking a lock puts its ladder in the view, and every leg keeps its own rung.
+  - Then every combination (Learn more on each), every line at 70%+ (Learn more on rungs of a final's ladder), the model section (tightened), the four numbers moved to the very bottom, and the fine print. The index column ("Game", "Line to climb") and the stage's status sentence are gone.
+  - `ladder/why.py` runs at the end of `ladder/run.py`; standalone: `python3 ladder/why.py <week>`. It adds `why` (per player and stat: 2026 log, season and last-four averages, volume, share of team volume over the last four, efficiency, the opponent's allowance to his position with rank, last four and per volume, the game's Kalshi margin, total and implied points, the simulation's expected passes and runs, and the projection) and `top`.
 - **Layout (round 31, Mon Dec 7, owner: "not satisfactory"):** rebuilt on the home page's grid (`brief.css`): full-bleed black rules, a narrow index column and three equal columns, section heads in the home page's two-column form. From the top:
   - four numbers on how far to trust the page;
   - **Climb the ladder** in three columns: the game and the final lines as a list (no dropdown); the ladder, a bar per rung showing its chance, with the 70% bar as a dashed rule across them (black bars clear it, grey bars don't, the rung you're on is inverted), then the rung's chance, price, payout and range; and the ticket, with the rung, two lock rows (each opens a native picker) and the combined chance, price, payout and value;

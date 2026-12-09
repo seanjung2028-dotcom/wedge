@@ -12,7 +12,7 @@ BTN = '<button type="button" class="v2-sn" data-page="bolder"><i>03</i>Bolder We
 
 def page(sub):
     return f'''<div class="rs-page v2-open" id="bolder" hidden>
-  <header class="wx-band"><span class="wx-label"><i class="wx-dot" aria-hidden="true"></i>NFL / Week 13</span><h2>Bolder Wedge.</h2><p class="v2-cta" id="bw-when">Climb the ladder</p></header>
+  <header class="wx-band"><span class="wx-label"><i class="wx-dot" aria-hidden="true"></i>NFL / Week 13</span><h2>Bolder Wedge.</h2><p class="v2-cta bw-desc">Bet on this week’s overperformers</p></header>
   {sub}
   <div class="bw-root bx-full" id="bw-root"><p class="wx-empty">Loading Bolder Wedge…</p></div>
 </div>

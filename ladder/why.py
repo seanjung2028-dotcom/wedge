@@ -1,0 +1,112 @@
+"""Bolder Wedge's "Why?" facts and "This week…" parlays (Wed Dec 9, owner's design notes).
+
+For every final line's player and stat, the facts behind the three dropdowns on the player view:
+  - history: his 2026 games at this stat (value, volume, opponent), season and last-four averages;
+  - matchup: what this week's opponent allows to his position at this stat (per game, rank of 32, last four, per carry/target);
+  - script: the game's Kalshi margin and total (implied points), the model's expected team passes and runs (inputs.mu, the same volume the
+    simulation is centered on), his share of that volume over his last four games and what it comes to, and his efficiency.
+The page writes the sentences (and the counts at whichever rung is selected) from these numbers.
+"This week…": the three highest-chance parlays of one anchor and two locks (3 final lines, one per player, same rules as every combination),
+ranked only by the chance all legs come in. If fewer than three exist, the page shows what there is.
+Run after ladder/run.py (run.py calls it); standalone: python3 ladder/why.py <week>  (rewrites ladder/out/ladder_w<week>.json and v2/out/ladder.js)."""
+import sys, json
+import numpy as np, pandas as pd
+sys.path.insert(0, '/home/claude/wedger/ladder')
+import kalshi as K
+W = '/home/claude/wedger/'
+COL = {'rec': ('rec', 'targets'), 'recyd': ('ryd', 'targets'), 'rushyd': ('rush_yd', 'carries'), 'rryd': ('rry', 'touches'), 'passyd': ('pyd', 'att')}
+NFLV = {v: k for k, v in K.SITE.items()}          # site code -> nflverse code (LAR -> LA, WSH -> WAS)
+nv = lambda t: NFLV.get(t, t)
+r1 = lambda x: None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), 1)
+
+
+def tables():
+    pg = pd.read_parquet(W + 'ladder/data/player_games.parquet')
+    tg = pd.read_parquet(W + 'ladder/data/team_games.parquet')
+    gm = pd.read_parquet(W + 'ladder/data/games.parquet')[['game_id', 'season', 'week']]
+    pg = pg.merge(tg[['game_id', 'posteam', 'defteam']], on=['game_id', 'posteam'], how='left')
+    pg['rry'] = pg.ryd + pg.rush_yd
+    pg['touches'] = pg.carries + pg.targets
+    tg = tg.merge(gm, on='game_id')
+    return pg, tg
+
+
+def allowed(pg, season, pos, col):
+    """Per defense, season to date: what it allowed per game to this position at this stat (and per volume)."""
+    vol = {'ryd': 'targets', 'rec': 'targets', 'rush_yd': 'carries', 'rry': 'touches', 'pyd': 'att'}[col]
+    x = pg[(pg.season == season) & (pg.pos == pos)].groupby(['game_id', 'defteam', 'week'])[[col, vol]].sum().reset_index()
+    per = x.groupby('defteam').agg(g=(col, 'size'), avg=(col, 'mean'), v=(vol, 'sum'), s=(col, 'sum'))
+    per['per_vol'] = per.s / per.v.replace(0, np.nan)
+    per['rank'] = per.avg.rank(ascending=False, method='min').astype(int)   # 1 = allows the most
+    l4 = x.sort_values('week').groupby('defteam').tail(4).groupby('defteam')[col].mean()
+    return per, l4, float(x[col].mean())
+
+
+def facts(out, week):
+    pg, tg = tables()
+    season = 2026
+    want = {}
+    for g in out['games']:
+        fin = set(g['ladders'].keys())
+        for l in g['lines']:
+            if l['id'] in fin: want[(l['pid'], l['stat'])] = (g, l)
+    why, cache = {}, {}
+    for (pid, stat), (g, l) in want.items():
+        col, vol = COL[stat]
+        team = nv(l['team']); a, h = g['game'].split(' @ '); opp_site = h if l['team'] == a else a; opp = nv(opp_site)
+        me = pg[(pg.player_id == pid) & (pg.season == season) & (pg.played == 1)].sort_values('week')
+        if not len(me): continue
+        pos = l.get('pos') or me.pos.iloc[-1]
+        log = [[int(r.week), r.defteam if isinstance(r.defteam, str) else '', r1(getattr(r, col)), r1(getattr(r, vol))] for r in me.itertuples()]
+        last4 = me.tail(4)
+        team_l4 = tg[(tg.posteam == team) & (tg.season == season) & (tg.game_id.isin(last4.game_id))]
+        tvol = {'targets': team_l4.n_tgt.sum(), 'carries': team_l4.n_rush.sum(), 'att': team_l4.n_pass.sum(), 'touches': team_l4.n_rush.sum() + team_l4.n_tgt.sum()}[vol]
+        share = float(last4[vol].sum() / tvol) if tvol else None
+        eff_base = me.tail(8)
+        eff = float(eff_base[col].sum() / eff_base[vol].sum()) if eff_base[vol].sum() else None
+        key = (pos, col)
+        if key not in cache: cache[key] = allowed(pg, season, pos, col)
+        per, l4a, lg = cache[key]
+        oa = per.loc[opp] if opp in per.index else None
+        # game: Kalshi margin (home minus away) and total -> implied points; the model's expected passes and runs for each side
+        inp = g['inputs']; margin_home, total = inp.get('margin'), inp.get('total')
+        m_team = None if margin_home is None else (margin_home if l['team'] == h else -margin_home)
+        mu = inp.get('mu', {}); mt, mo = mu.get(l['team']), mu.get(opp_site)
+        ts = tg[(tg.posteam == team) & (tg.season == season)]
+        tgt_rate = float(ts.n_tgt.sum() / ts.n_pass.sum()) if ts.n_pass.sum() else 0.9
+        team_vol = None
+        if mt: team_vol = {'targets': mt[0] * tgt_rate, 'carries': mt[1], 'att': mt[0], 'touches': mt[1] + mt[0] * tgt_rate}[vol]
+        why[f'{pid}|{stat}'] = {
+            'name': l['name'], 'team': l['team'], 'opp': opp_site, 'pos': pos, 'stat': stat, 'vol': vol,
+            'log': log, 'avg': r1(me[col].mean()), 'avg4': r1(last4[col].mean()), 'vol4': r1(last4[vol].mean()),
+            'share': None if share is None else round(share, 3), 'eff': None if eff is None else round(eff, 3),
+            'opp_allow': None if oa is None else {'avg': r1(oa.avg), 'rank': int(oa['rank']), 'n': int(len(per)), 'lg': r1(lg), 'l4': r1(l4a.get(opp)),
+                                                  'per_vol': None if pd.isna(oa.per_vol) else round(float(oa.per_vol), 3), 'g': int(oa.g)},
+            'game': {'margin': m_team, 'total': total, 'pts': None if m_team is None else r1((total + m_team) / 2), 'opp_pts': None if m_team is None else r1((total - m_team) / 2),
+                     'mu': mt, 'mu_season': [r1(ts.n_pass.mean()), r1(ts.n_rush.mean())], 'team_vol': r1(team_vol),
+                     'exp_vol': None if team_vol is None or share is None else r1(team_vol * share)},
+            'proj': {'p10': r1(l['p10']), 'med': r1(l['med']), 'p90': r1(l['p90'])}}
+    return why
+
+
+def top3(out):
+    """The three highest-chance parlays of one anchor and two locks: 3 final lines, one per player, ranked only by the chance all come in."""
+    c3 = sorted([c for c in out['combos'] if c['n'] == 3], key=lambda c: -c['p'])
+    return [c['legs'] for c in c3[:3]]
+
+
+def apply(out, week):
+    out['why'] = facts(out, week)
+    out['top'] = top3(out)
+    return out
+
+
+if __name__ == '__main__':
+    week = int(sys.argv[1])
+    out = json.load(open(W + f'ladder/out/ladder_w{week}.json'))
+    out = apply(out, week)
+    js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), default=float)
+    open(W + f'ladder/out/ladder_w{week}.json', 'w').write(js)
+    open(W + 'v2/out/ladder.js', 'w').write('window.WZ_LADDER=' + js + ';\n')
+    print('why', len(out['why']), 'top', out['top'], 'bytes', len(js))
+    for k, v in list(out['why'].items())[:2]: print(k, json.dumps(v)[:900])

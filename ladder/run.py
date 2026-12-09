@@ -86,6 +86,8 @@ if __name__ == '__main__':
     out['status'] = ('Status: chances validated; an edge over the market’s prices is not yet shown. On saved prices, high-chance lines came in at the rate we gave them, '
                      f"but the finals that looked cheap against our number came in {round(f.get('hit', 0) * 100)}% of the time against {round(f.get('pred', 0) * 100)}% predicted. "
                      'Treat the value column as an estimate, not an edge.') if not edge else 'Status: chances validated, and the finals on saved prices came in at about the rate predicted.'
+    import why as WY   # Wed Dec 9: the player view's Why? facts and the This week… parlays
+    out = WY.apply(out, week)
     os.makedirs(W + 'ladder/out', exist_ok=True)
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), default=float)
     open(W + f'ladder/out/ladder_w{week}.json', 'w').write(js)
