@@ -160,6 +160,13 @@ The owner asked for a second model that gathers each card's highest-chance lines
     - The ladder (two thirds), with our projection in Wedge green: bear, base and bull (10th, 50th and 90th percentile) placed along the rungs by value, plus a band between bear and bull.
     - Below: the ticket (chance all legs come in, price together, pays, value, and "Back to the model’s rungs" once climbed) beside the locks. Clicking a lock puts its ladder in the view, and every leg keeps its own rung.
   - Then every combination (Learn more on each), every line at 70%+ (Learn more on rungs of a final's ladder), the model section (tightened), the four numbers moved to the very bottom, and the fine print. The index column ("Game", "Line to climb") and the stage's status sentence are gone.
+  - Round 33b (Wed Dec 9, 1:40 PM, owner):
+    - Parlay No. 1's player view is open when the page loads.
+    - The Combinations and Every line heads are compact, with the title right beside its label.
+    - The player view puts the ladder on the left with the ticket beside it, so every step shows in the ticket's numbers. The locks sit below the ladder, with Why? beside them.
+    - Lock rows are compact: the name in bold and the line on one line, the chance and price small below.
+    - Empty parlay slots say "N/A".
+  - **Owner's rule (Wed Dec 9):** the parlays are always the week's highest-probability ones across every NFL game and player with ladders at the latest pull, not one game. `why.top3` ranks every 3-leg combination, same game and across games. If no parlay qualifies, the slots say N/A.
   - `ladder/why.py` runs at the end of `ladder/run.py`; standalone: `python3 ladder/why.py <week>`. It adds `why` (per player and stat: 2026 log, season and last-four averages, volume, share of team volume over the last four, efficiency, the opponent's allowance to his position with rank, last four and per volume, the game's Kalshi margin, total and implied points, the simulation's expected passes and runs, and the projection) and `top`.
 - **Layout (round 31, Mon Dec 7, owner: "not satisfactory"):** rebuilt on the home page's grid (`brief.css`): full-bleed black rules, a narrow index column and three equal columns, section heads in the home page's two-column form. From the top:
   - four numbers on how far to trust the page;

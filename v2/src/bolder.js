@@ -85,6 +85,8 @@
     const det = el('section', 'bw-sec bw-detail'); det.id = 'bw-detail'; det.hidden = !BW.sel;
     root.replaceChildren(week, det, bwComboSec(), bwPoolSec(), bwMethodSec(L), bwStatus(L),
       bwKids(el('div', 'bw-fine'), [el('p', null, `Prices: Kalshi asks, ${L.at}. Chances are our model’s estimates, not promises; a parlay’s price here is its legs bought together. 21+. Gambling problem? Call 1-800-GAMBLER.`)]));
+    if (!BW.sel && L.top && L.top.length) bwSelect(L.top[0], 'top', 0);   // the week's first parlay is open from the start (owner, Wed Dec 9)
+    det.hidden = !BW.sel;
     bwTop(); bwDetail(); bwCombos(); bwPool();
     v2InkSoon();
   }
@@ -106,19 +108,22 @@
   }
   function bwTop() {
     const box = $('#bolder .bw-week .bw-top'), L = bwL(); if (!box || !L) return;
-    const top = L.top || [];
-    if (!top.length) { box.replaceChildren(bwEmpty('No parlay of three final lines yet: they post as Kalshi lists the week’s ladders.')); return; }
+    const top = (L.top || []).slice(0, 3);
     box.replaceChildren(...top.map((ids, i) => bwParlayCard(ids, i)));
-    if (top.length < 3) box.append(bwKids(el('div', 'bw-pc bw-pc-wait'), [bwK(`No. ${top.length + 1}`), el('p', null, 'More parlays post as Kalshi lists Sunday’s ladders.')]));
+    for (let i = top.length; i < 3; i++) box.append(bwKids(el('div', 'bw-pc bw-pc-wait'), [bwK(`No. ${i + 1}`), el('p', null, 'N/A')]));   // no other parlay this week (owner: just N/A)
   }
 
   // ---- the player view
-  function bwOpen(legIds, from, i) {
+  function bwSelect(legIds, from, i) {
     const legs = legIds.map(bwLine).filter(Boolean);
-    if (!legs.length) return;
+    if (!legs.length) return false;
     legIds.forEach((id) => { BW.rung[id] = id; });   // the model's rungs to start
-    const focus = legs.slice().sort((a, b) => b.p - a.p)[0].id;
+    const focus = legs.slice().sort((a, b) => b.p - a.p)[0].id;   // the leg most likely to come in leads the view
     BW.sel = { key: legIds.join(','), legs: legIds.slice(), focus, from, i: i || 0 };
+    return true;
+  }
+  function bwOpen(legIds, from, i) {
+    if (!bwSelect(legIds, from, i)) return;
     $('#bw-detail').hidden = false;
     bwTop(); bwCombos(); bwDetail();
     bwScrollTo('#bw-detail');
@@ -180,11 +185,11 @@
       const l = bwCur(id); if (!l) return;
       const row = bwBtn('bw-lk', null, () => { BW.sel.focus = id; bwDetail(); bwScrollTo('#bw-detail'); });
       row.setAttribute('aria-label', `Show the ladder for ${l.label}`);
-      row.append(bwKids(el('span', 'bw-lk-t'), [el('b', null, l.name), el('span', null, bwCap(bwWhat(l))), el('small', null, `${bwPct(l.p)} · ${l.ask}¢${l.g.game !== f.g.game ? ' · ' + l.g.game : ''}`)]), el('span', 'bw-lk-go', 'View ladder'));
+      row.append(bwKids(el('span', 'bw-lk-t'), [bwKids(el('span', 'bw-lk-1'), [el('b', null, l.name), el('span', null, bwWhat(l))]), el('small', null, `${bwPct(l.p)} · ${l.ask}¢${l.g.game !== f.g.game ? ' · ' + l.g.game : ''}`)]), el('span', 'bw-lk-go', 'View ladder'));
       locks.append(row);
     });
     if (BW.sel.legs.length < 2) locks.append(el('p', 'bw-empty', 'No lock on this ticket.'));
-    box.replaceChildren(head, bwKids(el('div', 'bw-d-grid'), [why, ladBox, tk, locks]));
+    box.replaceChildren(head, bwKids(el('div', 'bw-d-grid'), [ladBox, tk, locks, why]));
     // our projection on the ladder, then keep the ladder where it was and glide the rung you're on into view
     const t2 = box.querySelector('.bw-track');
     requestAnimationFrame(() => {
@@ -253,8 +258,8 @@
   }
 
   // ---- More combinations
-  function bwHead(name, title, lede) {
-    return bwKids(el('header', 'bw-h'), [bwKids(el('div', 'bw-h-k'), [bwK(name)]), bwKids(el('div', 'bw-h-t'), [el('h3', null, title), lede ? el('p', null, lede) : null])]);
+  function bwHead(name, title, lede) {   // compact: the label, then the title right beside it (owner, Wed Dec 9)
+    return bwKids(el('header', 'bw-hs'), [bwK(name), bwKids(el('div', null), [el('h3', null, title), lede ? el('p', null, lede) : null])]);
   }
   function bwSeg(label, opts, cur, fn) {
     const s = el('div', 'bw-seg'); s.setAttribute('role', 'group'); s.setAttribute('aria-label', label);
