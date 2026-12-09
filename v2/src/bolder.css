@@ -44,7 +44,8 @@
   .bx #bolder .bw-detail[hidden] { display: none; }
   .bx #bolder .bw-d-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 36px var(--bx-pad) 28px; border-bottom: 1px solid #000; }
   .bx #bolder .bw-d-name { margin: 0; font: 700 clamp(48px, 6.4vw, 104px)/.88 var(--bx-sans); letter-spacing: -.055em; }
-  .bx #bolder .bw-d-sub { margin: 16px 0 0; font-size: 17px; line-height: 1.35; }
+  .bx #bolder .bw-d-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px clamp(18px, 2vw, 32px); min-width: 0; }
+  .bx #bolder .bw-d-sub { margin: 0; font-size: 19px; line-height: 1.3; }
   .bx #bolder .bw-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .bx #bolder .bw-tag { display: inline-flex; align-items: center; padding: 6px 9px; border: 1px solid #000; font: 400 10.5px/1 var(--bx-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #000; background: #fff; }
   .bx #bolder .bw-tag.is-final { background: #000; color: #fff; }

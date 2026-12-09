@@ -136,7 +136,7 @@
     const cur = rungs.findIndex((r) => r.id === BW.rung[fid]), r = rungs[cur], st = bwState(L, r);
     const old = box.querySelector('.bw-track'), oldLeft = old ? old.scrollLeft : null, sameLadder = old && old.dataset.f === fid;
     const head = bwKids(el('header', 'bw-d-h'), [
-      bwKids(el('div', null), [el('h2', 'bw-d-name', f.name), el('p', 'bw-d-sub', `${bwCap(bwWhat(r))} · ${f.g.game}${f.g.kick ? ' · ' + f.g.kick : ''}`)]),
+      bwKids(el('div', 'bw-d-t'), [el('h2', 'bw-d-name', f.name), el('p', 'bw-d-sub', `${bwCap(bwWhat(r))} · ${f.g.game}${f.g.kick ? ' · ' + f.g.kick : ''}`)]),   // the line on the same line as the name (owner, Wed Dec 9)
       bwKids(el('div', 'bw-tags'), [BW.sel.from === 'top' ? el('span', 'bw-tag', `Parlay No. ${BW.sel.i + 1}`) : null, el('span', 'bw-tag ' + st.cls, st.t)])]);
     // Why?
     const w = (L.why || {})[`${f.pid}|${f.stat}`];
