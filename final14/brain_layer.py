@@ -9,7 +9,7 @@ INJ_URL = 'https://www.espn.com/nfl/injuries'
 # ---- quarterbacks, Week 14 (nflverse starts through Week 13; ESPN injury report Tue Dec 8, 7:26 AM CT). A backup
 # starter does not take a game off the board: it is a research factor (BACKUP below; brain/rules.py qb_hold).
 QB = {
-    'MIN @ NE': (True, 'Kirk Cousins has started Minnesota’s last four games. Drake Maye (lower leg) is out, so Tommy DeVito starts for New England for a third straight game (ESPN, Tue Dec 8).'),
+    'MIN @ NE': (True, 'Kirk Cousins has started Minnesota’s last four games. Drake Maye (lower leg) is out, so Tommy DeVito starts for New England for a third straight game (ESPN, Wed Dec 9).'),
     'TB @ BAL': (True, 'Baker Mayfield (TB) starts; Jacoby Brissett has started Baltimore’s last three games with Lamar Jackson (thumb) on injured reserve.'),
     'NO @ CAR': (True, 'Tyler Shough (shoulder) is out, so Spencer Rattler starts for New Orleans again; Bryce Young (CAR) starts.'),
     'KC @ CIN': (True, 'Patrick Mahomes (KC) and Joe Burrow (CIN) start; neither carries a designation (ESPN, Tue Dec 8).'),
@@ -185,10 +185,10 @@ def interaction(plays):
     return out or ['The lines here don’t share a single failure path.']
 
 # ==== Week 14 research (Independent Sports Research v1, game first) ========================================================
-ESPN = {'t': 'ESPN NFL injuries, Tue Dec 8 7:26 AM CT (Monday’s estimated practice reports for Thursday’s game)', 'u': INJ_URL}
+ESPN = {'t': 'ESPN NFL injuries, Wed Dec 9 6:16 AM CT (Tuesday’s practice reports for Thursday’s game)', 'u': INJ_URL}
 NFLV = {'t': 'nflverse player stats, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
 SNAP = {'t': 'nflverse snap counts, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/snap_counts'}
-WX = {'t': 'Open-Meteo kickoff forecast, Tue Dec 8, 7:26 AM CT', 'u': 'https://open-meteo.com/'}
+WX = {'t': 'Open-Meteo kickoff forecast, Wed Dec 9, 6:16 AM CT', 'u': 'https://open-meteo.com/'}
 def _r(notes, src, decision=None, why=None):
     d = {'notes': notes, 'src': src}
     if decision: d['decision'] = decision; d['why'] = why
@@ -198,7 +198,7 @@ RESEARCH_PLAYER = {}   # (game, player, side) -> notes for every rung of that si
 RESEARCH_MARKET = {}   # lines the model doesn't price, at the market's own number, kept only on a research case
 def _pp(game, player, side, why, notes, src):
     RESEARCH_PLAYER[(game, player, side)] = _r(notes, src, 'Pass', why)
-# ---- Thursday, MIN @ NE (Tue Dec 8, ~7:30 AM CT). Kalshi has only this game's player ladders so far; the Sunday and Monday games have
+# ---- Thursday, MIN @ NE (Tue Dec 8, ~7:30 AM CT; Wed Dec 9, 6:16 AM: Addison full and off the report, Douglas limited again, Van Ginkel out for the season). Kalshi has only this game's player ladders so far; the Sunday and Monday games have
 # game lines only. Read: ESPN's injury report (Monday's estimated practice; final designations come Wednesday), nflverse logs and snap counts
 # through Week 13, and the game's Kalshi lines (Minnesota by 5, total 39.6, 37°F and light wind at Gillette). New England is on its backup:
 # Drake Maye (lower leg) is out and A.J. Brown (hamstring) is on injured reserve, so Tommy DeVito (22–25 attempts in each start) throws to
@@ -210,13 +210,13 @@ RESEARCH.update({
     ('MIN @ NE', 'Rhamondre Stevenson 10+ receiving yards (Yes)'): _r([
         'He is the lead back again: 74% and 84% of the snaps the last two weeks, with five targets in each (31 and 24 yards). Minnesota is a 5-point favorite, so New England may be throwing late.',
         'Against it: 10+ in 5 of his last 8; the misses (0, 8 and 1) came on light weeks, and Minnesota allows the fewest running-back catches of any defense here (3.2 a game).'], [ESPN, NFLV, SNAP]),
-    ('MIN @ NE', 'DeMario Douglas 15+ receiving yards (Yes)'): _r([
-        'He was limited in Monday’s walkthrough (ankle) and is questionable; final designations come Wednesday.',
-        'When healthy he clears it most weeks (76 last week on seven targets), but he had 4 and 18 in DeVito’s other two starts.'], [ESPN, NFLV]),
-    ('MIN @ NE', 'Aaron Jones Sr. under 3 receptions (No)'): _r([
-        'Under 3 in 6 of his last 7 (1–2 catches), splitting the backfield with Jordan Mason (12–14 carries) while Cousins throws to Jefferson and Hockenson.',
-        'Against it: he caught three in Week 12, and New England allows 4.1 running-back catches a game.'], [ESPN, NFLV]),
-    ('MIN @ NE', 'Justin Jefferson under 110 receiving yards (No)'): _r([
-        'Under 110 in 11 of 12 games, but the one that wasn’t came last week: 13 catches for 219 on 19 targets.',
-        'Against it: New England has allowed 100+ to a receiver in 6 of 12 games, and if Jordan Addison (thumb) is limited or out, more targets go to Jefferson.'], [ESPN, NFLV]),
+    ('MIN @ NE', 'DeMario Douglas 20+ receiving yards (Yes)'): _r([
+        'He was limited again in Tuesday’s practice (ankle) and is questionable; final designations come Wednesday afternoon.',
+        'Healthy, he clears 20 in about half his games (76 last week on seven targets), but he had 4 and 18 in DeVito’s other two starts.'], [ESPN, NFLV]),
+    ('MIN @ NE', 'T.J. Hockenson under 6 receptions (No)'): _r([
+        'Under 6 in 9 of his 11 games, with 4–5 catches in five of his last six; Jefferson took 19 targets last week.',
+        'Against it: he caught 6 in Week 11 and 13 in Week 4, and New England has allowed 10 catches to tight ends twice.'], [ESPN, NFLV]),
+    ('MIN @ NE', 'Mack Hollins 15+ receiving yards (Yes)'): _r([
+        '15+ in all eight of his games (18–87), and in each of DeVito’s three starts (48, 32, 42) on 69–92% of the snaps; with A.J. Brown on injured reserve he’s a starter.',
+        'Against it: DeVito’s passing is thin (22–25 attempts), and Henry, Raridon, Douglas and Stevenson split what’s there.'], [ESPN, NFLV, SNAP]),
 })
