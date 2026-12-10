@@ -3,7 +3,7 @@
   // two locks each, ranked only by the chance all legs come in). "Learn more" opens the player view: the name; Why? (three dropdowns) beside
   // the ladder, with our bear/base/bull projection in green; Your Ticket beside the ladder; Lock Shopping (add or remove any of the week's
   // final lines, no limit) beside Why?. Then more combinations, every line at 70%+, how it works, and the four numbers at the very bottom.
-  const BW = { sel: null, rung: {}, legs: 2, scope: 'same', sort: 'p', pool: 'top', more: 6, shop: 'all', shopN: 8 };   // combinations open on two legs (This week… shows the three-leg ones)
+  const BW = { sel: null, rung: {}, legs: 2, scope: 'same', sort: 'p', pool: 'top', more: 6, shop: 'all', shopN: 8, src: 'both' };   // combinations open on two legs (This week… shows the three-leg ones)
   const BW_TB = { cross: ['Across games', 'Legs from more than one game. Games play out on their own, so their chances multiply.'],
     same: ['Same game', 'Every leg from one game. Legs in a game rise and fall together, and our simulation counts that.'] };
   const bwL = () => window.WZ_LADDER || null;
@@ -23,14 +23,27 @@
   const bwOrd = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
   const bwRk = (r) => (r.side === 'Yes' ? `${r.k}+` : `Under ${r.k}`);
   const bwWhat = (r) => `${r.side === 'Yes' ? r.k + '+' : 'under ' + r.k} ${BW_STAT[r.stat] || r.stat}`;
-  const bwIdx = () => { const L = bwL(), m = {}; if (!L) return m; L.games.forEach((g) => g.lines.forEach((l) => { m[l.id] = Object.assign({ g }, l); })); return m; };
+  // the Lines page's finals (L.card, owner Thu Dec 10) are their own legs, id 'C:<rung>': the card's number and price on the Bolder rung's
+  // simulation bitset; a final on both lists stays Bolder's (it has a ladder)
+  const bwIdx = () => {
+    const L = bwL(), m = {}; if (!L) return m;
+    L.games.forEach((g) => g.lines.forEach((l) => { m[l.id] = Object.assign({ g }, l); }));
+    const fin = new Set(L.finals || []);
+    (L.card || []).forEach((c) => {
+      if (!c.id || !m[c.id]) return;
+      if (fin.has(c.id)) { m[c.id].alsoCard = true; return; }
+      m['C:' + c.id] = Object.assign({}, m[c.id], { id: 'C:' + c.id, bid: c.id, p: c.p, lo: c.lo, hi: c.hi, ask: c.ask, card: true, draft: !!c.draft, final: false });
+    });
+    return m;
+  };
   let BW_IX = null;
   const bwLine = (id) => { if (!BW_IX) BW_IX = bwIdx(); return BW_IX[id] || null; };
   const bwBits = {};
   function bwBitsOf(l) {
-    if (!l || !l.g || !l.g.bits[l.id]) return null;
-    if (!bwBits[l.id]) { const s = atob(l.g.bits[l.id]), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); bwBits[l.id] = a; }
-    return bwBits[l.id];
+    const k = l && (l.bid || l.id);
+    if (!l || !l.g || !l.g.bits[k]) return null;
+    if (!bwBits[k]) { const s = atob(l.g.bits[k]), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); bwBits[k] = a; }
+    return bwBits[k];
   }
   const bwPop = (a) => { let n = 0; for (let i = 0; i < a.length; i++) { let v = a[i]; v -= (v >> 1) & 0x55; v = (v & 0x33) + ((v >> 2) & 0x33); n += (v + (v >> 4)) & 0x0f; } return n; };
   // joint chance: legs in the same game share simulated games (their dependence comes from the simulation), applied to the
@@ -204,10 +217,11 @@
     BW.sel.legs.forEach((id) => {
       const l = bwCur(id); if (!l) return;
       const li = el('li', id === fid ? 'is-focus' : null); li.dataset.id = id;
-      const txt = [bwKids(el('span', 'bw-lk-1'), [el('b', null, l.name), el('span', null, bwWhat(l))]), el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}`)];
+      const txt = [bwKids(el('span', 'bw-lk-1'), [el('b', null, l.name), el('span', null, bwWhat(l))]), el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.card ? (l.draft ? ' · Lines page, early draft' : ' · Lines page') : ''}`)];
       if (id === fid) li.append(bwKids(el('span', 'bw-tk-l'), txt), el('span', 'bw-tk-on', 'On the ladder'));
       else {
-        const nm = bwKids(bwBtn('bw-tk-l', null, () => view(id)), txt); nm.setAttribute('aria-label', `Show the ladder for ${l.name}, ${bwWhat(l)}`);
+        const nm = l.card ? bwKids(el('span', 'bw-tk-l'), txt) : bwKids(bwBtn('bw-tk-l', null, () => view(id)), txt);
+        if (!l.card) nm.setAttribute('aria-label', `Show the ladder for ${l.name}, ${bwWhat(l)}`);
         const x = bwBtn('bw-x', '×', () => bwToggle(id, 'tk')); x.setAttribute('aria-label', `Remove ${l.name}, ${bwWhat(l)}, from your ticket`);
         li.append(nm, x);
       }
@@ -218,25 +232,35 @@
     const tk = bwKids(el('div', 'bw-ticket'), [bwKids(el('div', 'bw-tk-h'), [el('h4', 'bw-mh', 'Your Ticket'), bwK(legs.length === 1 ? '1 leg' : `${legs.length} legs`)]), tl,
       bwKids(el('div', 'bw-tk-sum'), [el('span', null, legs.length === 1 ? 'Chance it comes in' : 'Chance all legs come in'), el('b', null, bwPct(jp))]), tdl,
       moved ? bwBtn('bw-reset', 'Back to the model’s ticket', () => { BW.sel.legs = BW.sel.orig.slice(); BW.sel.legs.forEach((id) => { BW.rung[id] = id; }); if (!BW.sel.legs.includes(BW.sel.focus)) BW.sel.focus = BW.sel.orig[0]; bwDetail(true); }) : null]);
-    const pool = (L.finals || []).filter((id) => id !== fid).map((id) => ({ id, l: BW.sel.legs.includes(id) ? bwCur(id) : bwLine(id) })).filter((x) => x.l);
+    // the week's finals from both lists: the Lines page's (the card, at its number) and Bolder Wedge's (the simulation's), not the ladder in view
+    const onLadder = (l) => l.pid === f.pid && l.stat === f.stat && l.side === f.side;
+    const pool = [...(L.finals || []).filter((id) => id !== fid).map((id) => ({ id, src: 'bolder' })),
+      ...(L.card || []).filter((c) => c.id && bwLine('C:' + c.id)).map((c) => ({ id: 'C:' + c.id, src: 'card' }))]
+      .map((x) => Object.assign(x, { l: BW.sel.legs.includes(x.id) ? bwCur(x.id) : bwLine(x.id) })).filter((x) => x.l && !(x.src === 'card' && onLadder(x.l)));
+    const srcs = [...new Set(pool.map((x) => x.src))];
+    if (BW.src !== 'both' && !srcs.includes(BW.src)) BW.src = 'both';
     const games = [...new Set(pool.map((x) => x.l.g.game))];
     if (BW.shop !== 'all' && !games.includes(BW.shop)) BW.shop = 'all';
-    const shown = pool.filter((x) => BW.shop === 'all' || x.l.g.game === BW.shop).sort((a, b) => b.l.p - a.l.p || a.l.ask - b.l.ask);
+    const shown = pool.filter((x) => (BW.shop === 'all' || x.l.g.game === BW.shop) && (BW.src === 'both' || x.src === BW.src)).sort((a, b) => b.l.p - a.l.p || a.l.ask - b.l.ask);
     const locks = bwKids(el('div', 'bw-locks bw-shop'), [bwKids(el('div', 'bw-shop-h'), [el('h4', 'bw-mh', 'Lock Shopping'),
-      el('p', null, pool.length ? `Add any of this week’s final lines to your ticket as locks, as many as you like. ${pool.length} to choose from.` : 'No other final line this week yet.')])]);
-    if (games.length > 1) locks.append(bwKids(el('div', 'bw-ctl bw-shop-ctl'), [bwKids(el('div', 'bw-ctl-i'), [bwK('Games'),
-      bwSeg('Games', [['all', 'All games'], ...(games.includes(f.g.game) ? [[f.g.game, f.g.game]] : [])], BW.shop, (v) => { BW.shop = v; BW.shopN = 8; bwDetail(true); })])]));
+      el('p', null, pool.length ? `Add any of this week’s final lines to your ticket as locks, as many as you like: the Lines page’s at its number, and Bolder Wedge’s from its simulation. ${pool.length} to choose from.` : 'No other final line this week yet.')])]);
+    const ctl = el('div', 'bw-ctl bw-shop-ctl');
+    if (srcs.length > 1) ctl.append(bwKids(el('div', 'bw-ctl-i'), [bwK('Finals'),
+      bwSeg('Finals from', [['both', 'All'], ['card', 'Lines page'], ['bolder', 'Bolder Wedge']], BW.src, (v) => { BW.src = v; BW.shopN = 8; bwDetail(true); })]));
+    if (games.length > 1) ctl.append(bwKids(el('div', 'bw-ctl-i'), [bwK('Games'),
+      bwSeg('Games', [['all', 'All games'], ...(games.includes(f.g.game) ? [[f.g.game, f.g.game]] : [])], BW.shop, (v) => { BW.shop = v; BW.shopN = 8; bwDetail(true); })]));
+    if (ctl.childNodes.length) locks.append(ctl);
     const ul = el('ul', 'bw-shop-list');
-    shown.slice(0, BW.shopN).forEach(({ id, l }) => {
+    shown.slice(0, BW.shopN).forEach(({ id, l, src }) => {
       const on = BW.sel.legs.includes(id);
       const li = el('li', on ? 'is-on' : null); li.dataset.id = id;
       const b = bwBtn('bw-add', on ? 'Remove' : 'Add', () => bwToggle(id, 'shop')); b.setAttribute('aria-pressed', String(on));
       b.setAttribute('aria-label', `${on ? 'Remove' : 'Add'} ${l.name}, ${bwWhat(l)}, ${on ? 'from' : 'to'} your ticket`);
       li.append(bwKids(el('span', 'bw-lk-t'), [bwKids(el('span', 'bw-lk-1'), [el('b', null, l.name), el('span', null, bwWhat(l))]),
-        el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.g.kick ? ' · ' + l.g.kick : ''}`)]), b);
+        el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.g.kick ? ' · ' + l.g.kick : ''} · ${src === 'card' ? (l.draft ? 'Lines page, early draft' : 'Lines page') : l.alsoCard ? 'Bolder Wedge and Lines page' : 'Bolder Wedge'}`)]), b);
       ul.append(li);
     });
-    if (shown.length) locks.append(ul);
+    if (shown.length) locks.append(ul); else if (pool.length) locks.append(bwEmpty('No final line fits these filters.'));
     if (shown.length > BW.shopN) locks.append(bwBtn('bw-more bw-shop-more', `Show ${Math.min(8, shown.length - BW.shopN)} more of ${shown.length}`, () => { BW.shopN += 8; bwDetail(true); }));
     box.replaceChildren(head, bwKids(el('div', 'bw-d-grid'), [ladBox, tk, locks, why]));
     // our projection on the ladder, then keep the ladder where it was and glide the rung you're on into view

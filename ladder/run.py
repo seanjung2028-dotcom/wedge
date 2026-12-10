@@ -43,6 +43,8 @@ if __name__ == '__main__':
     for r in ij['rows']:
         inj.setdefault(NICK.get(r.split('|')[0].split(' ')[-1]), []).append(r)
     cut = 300 + week
+    import why as WY
+    CARD = WY.card_keys(week)   # Thu Dec 10: the Lines page's finals keep their bitsets too, for Lock Shopping
     games, all_lines, nid = [], [], 0
     t0 = time.time()
     for game in sorted(lad.game.unique()):
@@ -58,6 +60,7 @@ if __name__ == '__main__':
             ladders[f['id']] = [l['id'] for l in rungs]
         locks = [l for l in fin[1:] if anchor and l['player_id'] != anchor['player_id']][:2]
         keep_ids = {i for v in ladders.values() for i in v} | {l['id'] for l in fin}
+        keep_ids |= {l['id'] for l in lines if (l['name'], l['stat'], l['side'], l['k']) in CARD}
         shown = [l for l in lines if l['id'] in keep_ids or l['p'] >= 0.5]
         games.append({'game': sgame(game), 'kick': kick_of(S, game, week), 'inputs': {**inputs, 'qb': inputs['qb'], 'mu': {site(t): v for t, v in inputs['mu'].items()},
                       'out': {site(t): v for t, v in inputs['out'].items()}, 'questionable': {site(t): v for t, v in inputs['questionable'].items()}},

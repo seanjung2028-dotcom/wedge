@@ -9,7 +9,7 @@ The page writes the sentences (and the counts at whichever rung is selected) fro
 "This week…": the three highest-chance parlays of one anchor and two locks (3 final lines, one per player, same rules as every combination),
 ranked only by the chance all legs come in. If fewer than three exist, the page shows what there is.
 Run after ladder/run.py (run.py calls it); standalone: python3 ladder/why.py <week>  (rewrites ladder/out/ladder_w<week>.json and v2/out/ladder.js)."""
-import sys, json
+import sys, json, re
 import numpy as np, pandas as pd
 sys.path.insert(0, '/home/claude/wedger/ladder')
 import kalshi as K
@@ -101,10 +101,41 @@ def top3_by(out, scope):
     return [c['legs'] for c in c3[:3]]
 
 
+ST_WORD = {'receiving yards': 'recyd', 'rushing yards': 'rushyd', 'receptions': 'rec', 'passing yards': 'passyd', 'rush + rec yards': 'rryd', 'rushing + receiving yards': 'rryd'}
+
+
+def card_finals(week):
+    """Owner, Thu Dec 10: Lock Shopping also offers the Lines page's final lines (the card's, Sunday's early drafts included), at the card's
+    own number and price. Each is matched to its rung of the Bolder ladders (player, stat, side and threshold) for the simulation's bitsets."""
+    try: N = json.load(open(W + f'final{week}/final_w{week}.json'))
+    except FileNotFoundError: return []
+    out = []
+    for c in N.get('cards', []):
+        for p in c['plays']:
+            if p['decision'] != 'Final line': continue
+            m = re.match(r"(.+?) (under )?(\d+)\+? (.+?) \((Yes|No)\)$", p['line'])
+            if not m or m.group(4) not in ST_WORD: continue
+            out.append({'game': c['game'], 'line': p['line'], 'player': p['player'], 'stat': ST_WORD[m.group(4)], 'side': p['side'], 'k': int(m.group(3)),
+                        'p': round(p['mid'] / 100, 4), 'lo': round(p['lo'] / 100, 4), 'hi': round(p['hi'] / 100, 4), 'ask': p['price'], 'be': p['be'],
+                        'draft': bool(c.get('draft_note'))})
+    return out
+
+
+def card_keys(week):
+    return {(c['player'], c['stat'], c['side'], c['k']) for c in card_finals(week)}
+
+
+def card_map(out, week):
+    """The card's finals with the ladder line each one matches (None when Kalshi's ladder for it isn't in the run)."""
+    ix = {(l['name'], l['stat'], l['side'], l['k']): l['id'] for g in out['games'] for l in g['lines']}
+    return [{**c, 'id': ix.get((c['player'], c['stat'], c['side'], c['k']))} for c in card_finals(week)]
+
+
 def apply(out, week):
     out['why'] = facts(out, week)
     out['top'] = top3(out)
     out['top_cross'], out['top_same'] = top3_by(out, 'cross'), top3_by(out, 'same')
+    out['card'] = card_map(out, week)
     return out
 
 
@@ -115,5 +146,5 @@ if __name__ == '__main__':
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), default=float)
     open(W + f'ladder/out/ladder_w{week}.json', 'w').write(js)
     open(W + 'v2/out/ladder.js', 'w').write('window.WZ_LADDER=' + js + ';\n')
-    print('why', len(out['why']), 'top', out['top'], 'cross', out['top_cross'], 'same', out['top_same'], 'bytes', len(js))
+    print('why', len(out['why']), 'top', out['top'], 'cross', out['top_cross'], 'same', out['top_same'], 'card', len(out['card']), sum(1 for c in out['card'] if c['id']), 'bytes', len(js))
     for k, v in list(out['why'].items())[:2]: print(k, json.dumps(v)[:900])
