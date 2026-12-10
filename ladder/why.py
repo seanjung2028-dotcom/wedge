@@ -95,9 +95,16 @@ def top3(out):
     return [c['legs'] for c in c3[:3]]
 
 
+def top3_by(out, scope):
+    """Owner, Thu Dec 10: This week… lists across-games and same-game parlays separately, the three highest-chance 3-leg ones of each."""
+    c3 = sorted([c for c in out['combos'] if c['n'] == 3 and c['scope'] == scope], key=lambda c: -c['p'])
+    return [c['legs'] for c in c3[:3]]
+
+
 def apply(out, week):
     out['why'] = facts(out, week)
     out['top'] = top3(out)
+    out['top_cross'], out['top_same'] = top3_by(out, 'cross'), top3_by(out, 'same')
     return out
 
 
@@ -108,5 +115,5 @@ if __name__ == '__main__':
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), default=float)
     open(W + f'ladder/out/ladder_w{week}.json', 'w').write(js)
     open(W + 'v2/out/ladder.js', 'w').write('window.WZ_LADDER=' + js + ';\n')
-    print('why', len(out['why']), 'top', out['top'], 'bytes', len(js))
+    print('why', len(out['why']), 'top', out['top'], 'cross', out['top_cross'], 'same', out['top_same'], 'bytes', len(js))
     for k, v in list(out['why'].items())[:2]: print(k, json.dumps(v)[:900])

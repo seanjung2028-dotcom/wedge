@@ -1,6 +1,6 @@
   /* ---------------- Bolder Wedge (round 33 layout, Wed Dec 9: the owner's design notes) ----------------
      Full-width black rules and square corners, like the home page. "This week…" (three parlays) opens the page; Learn more opens the
-     player view (name; Why? beside the ladder; the ticket beside the locks). Our projection is the only green on the page. */
+     player view (name; Your Ticket beside the ladder; Lock Shopping beside Why?). Our projection is the only green on the page. */
   .bx #bolder { --bw-hair: rgba(0, 0, 0, .16); --bw-mu: #4A4A4A; --bw-out: #C4C4C4; --bw-tint: #F4F4F4; --bw-neg: #B3261E; --bw-g: var(--bx-g, #009A44); }
   .wg-paper.wg-paper.bx #bolder > .bw-root { margin: 0 !important; }
   .bx #bolder .wx-band .bw-desc { font-size: 17px; font-weight: 400; line-height: 1.4; color: var(--bw-mu); letter-spacing: 0; text-transform: none; }
@@ -205,6 +205,39 @@
   .bx #bolder .bw-fine { padding: 22px var(--bx-pad) 48px; }
   .bx #bolder .bw-fine p { margin: 0; max-width: 72em; font: 400 11.5px/1.6 var(--bx-mono); color: var(--bw-mu); }
 
+  /* round 34 (owner, Thu Dec 10): This week… in two lists, across games then same game; Your Ticket lists its legs; Lock Shopping */
+  .bx #bolder .bw-tb-h { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: clamp(24px, 3vw, 48px); padding: 20px var(--bx-pad) 18px; border-top: 1px solid #000; }
+  .bx #bolder .bw-tb-same .bw-tb-h { border-top-width: 4px; margin-top: 40px; }
+  .bx #bolder .bw-tb-h h4 { margin: 0; font: 700 clamp(22px, 2vw, 28px)/1 var(--bx-sans); letter-spacing: -.03em; white-space: nowrap; }
+  .bx #bolder .bw-tb-h p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--bw-mu); max-width: 46em; }
+  .bx #bolder .bw-tk-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .bx #bolder .bw-tk-h .bw-k { color: var(--bw-mu); white-space: nowrap; }
+  .bx #bolder .bw-tk-legs { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid #000; }
+  .bx #bolder .bw-tk-legs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bw-hair); }
+  .bx #bolder .bw-tk-l { all: unset; box-sizing: border-box; display: block; min-width: 0; }
+  .bx #bolder button.bw-tk-l { cursor: pointer; }
+  .bx #bolder button.bw-tk-l:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .bx #bolder button.bw-tk-l:focus-visible, .bx #bolder .bw-x:focus-visible, .bx #bolder .bw-add:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  .bx #bolder .bw-tk-l .bw-lk-1 b { font-size: 15px; }
+  .bx #bolder .bw-tk-l .bw-lk-1 span { font-size: 14px; }
+  .bx #bolder .bw-tk-l small { display: block; margin-top: 4px; font: 400 11px/1.2 var(--bx-mono); color: var(--bw-mu); }
+  .bx #bolder .bw-tk-on { font: 400 10.5px/1.2 var(--bx-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bw-mu); text-align: right; }
+  .bx #bolder .bw-x { all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #000; font: 400 18px/1 var(--bx-sans); }
+  .bx #bolder .bw-x:hover { background: #000; color: #fff; }
+  .bx #bolder .bw-shop-h p { margin: 8px 0 0; font-size: 15px; line-height: 1.4; color: var(--bw-mu); max-width: 40em; }
+  .bx #bolder .bw-shop-ctl { margin: 18px 0 0; }
+  .bx #bolder .bw-shop-list { list-style: none; margin: 16px calc(-1 * var(--bx-pad)) 0; padding: 0; border-top: 1px solid #000; }
+  .bx #bolder .bw-shop-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 11px var(--bx-pad); border-bottom: 1px solid var(--bw-hair); }
+  .bx #bolder .bw-shop-list li:last-child { border-bottom: 0; }
+  .bx #bolder .bw-shop-list li.is-on { background: var(--bw-tint); }
+  .bx #bolder .bw-add { all: unset; box-sizing: border-box; cursor: pointer; min-width: 96px; padding: 10px 14px; text-align: center; border: 1px solid #000; background: #fff;
+    font: 500 12px/1 var(--bx-sans); letter-spacing: .06em; text-transform: uppercase; }
+  .bx #bolder .bw-add:hover { background: var(--bw-tint); }
+  .bx #bolder .bw-add[aria-pressed="true"] { background: #000; color: #fff; }
+  .bx #bolder .bw-add[aria-pressed="true"]:focus-visible { outline-color: #000; }
+  .bx #bolder .bw-shop-more { margin: 0 calc(-1 * var(--bx-pad)) -28px; width: calc(100% + 2 * var(--bx-pad)); }
+  .bx #bolder .bw-shop-list + .bw-shop-more { border-top: 1px solid #000; }
+
   @media (max-width: 1100px) {
     .bx #bolder .bw-status { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bx #bolder .bw-stat:nth-child(2n) { border-right: 0; }
@@ -224,6 +257,7 @@
     .bx #bolder .bw-d-lad, .bx #bolder .bw-locks { border-right: 0; }
     .bx #bolder .bw-ticket { border-top: 1px solid #000; }
     .bx #bolder .bw-hs { grid-template-columns: 1fr; row-gap: 10px; }
+    .bx #bolder .bw-tb-h { grid-template-columns: 1fr; row-gap: 8px; }
   }
   @media (max-width: 700px) {
     .bx #bolder .bw-stat { padding: 18px var(--bx-pad) 20px; }
