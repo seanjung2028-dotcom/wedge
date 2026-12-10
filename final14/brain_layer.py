@@ -185,10 +185,10 @@ def interaction(plays):
     return out or ['The lines here don’t share a single failure path.']
 
 # ==== Week 14 research (Independent Sports Research v1, game first) ========================================================
-ESPN = {'t': 'ESPN NFL injuries, Wed Dec 9 6:16 AM CT (Tuesday’s practice reports for Thursday’s game)', 'u': INJ_URL}
+ESPN = {'t': 'ESPN NFL injuries, Thu Dec 10 11:23 AM CT (final designations for Thursday’s game)', 'u': INJ_URL}
 NFLV = {'t': 'nflverse player stats, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
 SNAP = {'t': 'nflverse snap counts, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/snap_counts'}
-WX = {'t': 'Open-Meteo kickoff forecast, Wed Dec 9, 6:16 AM CT', 'u': 'https://open-meteo.com/'}
+WX = {'t': 'Open-Meteo kickoff forecast, Thu Dec 10, 11:23 AM CT', 'u': 'https://open-meteo.com/'}
 def _r(notes, src, decision=None, why=None):
     d = {'notes': notes, 'src': src}
     if decision: d['decision'] = decision; d['why'] = why
@@ -198,7 +198,9 @@ RESEARCH_PLAYER = {}   # (game, player, side) -> notes for every rung of that si
 RESEARCH_MARKET = {}   # lines the model doesn't price, at the market's own number, kept only on a research case
 def _pp(game, player, side, why, notes, src):
     RESEARCH_PLAYER[(game, player, side)] = _r(notes, src, 'Pass', why)
-# ---- Thursday, MIN @ NE (Tue Dec 8, ~7:30 AM CT; Wed Dec 9, 6:16 AM: Addison full and off the report, Douglas limited again, Van Ginkel out for the season). Kalshi has only this game's player ladders so far; the Sunday and Monday games have
+# ---- Thursday, MIN @ NE (Tue Dec 8, ~7:30 AM CT; Wed Dec 9, 6:16 AM: Addison full and off the report, Douglas limited again, Van Ginkel out for the season;
+# Thu Dec 10, 11:23 AM final designations: Douglas has none and plays; Minnesota's Isaiah Rodgers (CB) and Myles Price (WR) are out, Blake Cashman (LB) questionable;
+# 36°F, wind 6 mph at kickoff). Kalshi has only this game's player ladders so far; the Sunday and Monday games have
 # game lines only. Read: ESPN's injury report (Monday's estimated practice; final designations come Wednesday), nflverse logs and snap counts
 # through Week 13, and the game's Kalshi lines (Minnesota by 5, total 39.6, 37°F and light wind at Gillette). New England is on its backup:
 # Drake Maye (lower leg) is out and A.J. Brown (hamstring) is on injured reserve, so Tommy DeVito (22–25 attempts in each start) throws to
@@ -211,7 +213,7 @@ RESEARCH.update({
         'He is the lead back again: 74% and 84% of the snaps the last two weeks, with five targets in each (31 and 24 yards). Minnesota is a 5-point favorite, so New England may be throwing late.',
         'Against it: 10+ in 5 of his last 8; the misses (0, 8 and 1) came on light weeks, and Minnesota allows the fewest running-back catches of any defense here (3.2 a game).'], [ESPN, NFLV, SNAP]),
     ('MIN @ NE', 'DeMario Douglas 20+ receiving yards (Yes)'): _r([
-        'He was limited again in Tuesday’s practice (ankle) and is questionable; final designations come Wednesday afternoon.',
+        'He carries no injury designation for Thursday (ankle), so he plays.',
         'Healthy, he clears 20 in about half his games (76 last week on seven targets), but he had 4 and 18 in DeVito’s other two starts.'], [ESPN, NFLV]),
     ('MIN @ NE', 'T.J. Hockenson under 6 receptions (No)'): _r([
         'Under 6 in 9 of his 11 games, with 4–5 catches in five of his last six; Jefferson took 19 targets last week.',
@@ -219,4 +221,14 @@ RESEARCH.update({
     ('MIN @ NE', 'Mack Hollins 15+ receiving yards (Yes)'): _r([
         '15+ in all eight of his games (18–87), and in each of DeVito’s three starts (48, 32, 42) on 69–92% of the snaps; with A.J. Brown on injured reserve he’s a starter.',
         'Against it: DeVito’s passing is thin (22–25 attempts), and Henry, Raridon, Douglas and Stevenson split what’s there.'], [ESPN, NFLV, SNAP]),
+    ('MIN @ NE', 'Jordan Mason under 70 rushing yards (No)'): _r([
+        'Under 70 in all eight of his games (20–68); he splits the work with Aaron Jones Sr. (14 and 11 carries last week), and his one close call was 68 on 15 carries in Week 7.',
+        'Against it: Minnesota is favored by 5, so a lead could mean more late carries, and New England allows 93 running-back rushing yards a game, with 153 to Jahmyr Gibbs and 100 to Omarion Hampton.'], [ESPN, NFLV, SNAP]),
+    ('MIN @ NE', 'Gavin Bartholomew under 2 receptions (No)'): _r([
+        'With T.J. Hockenson active (no designation), he has one catch in each of those games (Weeks 4, 7, 11 and 13) on 12–27% of the snaps.',
+        'Against it: his 5- and 3-catch games came when Hockenson was hurt early (Week 5) or out (Week 10); an early Hockenson injury flips this.'], [ESPN, NFLV, SNAP]),
+    ('MIN @ NE', 'Eli Raridon under 30 receiving yards (No)'): _r([
+        'Over 30 in four of his last six and in both of DeVito’s last two starts (69 and 61 on three targets each), on 61% of the snaps; his yards come on few catches, so one long one beats the under.',
+        'Our Henry read already counts on Raridon’s role growing, so the card can’t also bet against it.'], [ESPN, NFLV, SNAP], 'Pass',
+        'Research pass: over 30 in four of his last six, including 69 and 61 in DeVito’s last two starts on 61% of the snaps.'),
 })
