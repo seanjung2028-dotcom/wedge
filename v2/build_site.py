@@ -18,7 +18,7 @@ DS = {'lines': 'inband_w14.csv', 'lines_all': 'lines_all_w14.csv', 'props': 'pro
       'nba_outlook': '../nba/nba_outlook.csv', 'nba_ctx': '../nba/nba_ctx.csv', 'pick_prices': 'pick_prices.csv', 'nba_results': '../nba/nba_results.csv',
       'proj': 'proj_w14.csv', 'bt_weeks': 'bt_weeks.csv', 'bt_props': 'bt_props.csv', 'mom_summary': 'mom_summary.csv', 'team_mom': 'team_mom.csv',
       'defhist': 'defhist_w14.csv', 'cats': 'cats.csv', 'research': 'research.csv', 'inj': W + 'v2/data/inj_w14.csv',
-      'card_bt': 'card_bt.csv', 'card_bt_sum': 'card_bt_sum.csv', 'final_record': 'final_record.csv', 'frec': 'frec.csv'}
+      'card_bt': 'card_bt.csv', 'card_bt_sum': 'card_bt_sum.csv', 'final_record': 'final_record.csv', 'frec': 'frec.csv', 'parlay_record': 'parlay_record.csv'}
 def ds_path(k, v):
     f = v if v.startswith('/') else R + v
     if os.path.exists(f): return f
@@ -322,7 +322,7 @@ def main():
     full = json.dumps({'ds': ds, 'certs': {'picks': certs}, 'analysts': a}, ensure_ascii=False, separators=(',', ':'))
     rec, pub_certs = public_record(ds['results'], set(certs))
     # round 26: the final-line record is public in full (Results is open to everyone; Home links to it, losses included)
-    pub = json.dumps({'ds': {'results': rec, 'frec': ds['frec'], 'final_record': ds['final_record'], 'card_bt_sum': ds['card_bt_sum']}, 'certs': {'picks': pub_certs}, 'analysts': {'order': a.get('order', []), 'picks': {}}}, ensure_ascii=False, separators=(',', ':'))
+    pub = json.dumps({'ds': {'results': rec, 'frec': ds['frec'], 'final_record': ds['final_record'], 'card_bt_sum': ds['card_bt_sum'], 'parlay_record': ds['parlay_record']}, 'certs': {'picks': pub_certs}, 'analysts': {'order': a.get('order', []), 'picks': {}}}, ensure_ascii=False, separators=(',', ':'))
     # PSALT rotates every paid-file URL (Sun Dec 6: the paywall went on, so copies browsers cached while the site was open stop matching)
     PSALT = 'g1'
     T1 = f'p/t1/{hx(PSALT + full)[:16]}/data.json'; protect(T1, full, 'application/json; charset=utf-8', 1)

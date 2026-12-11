@@ -5,8 +5,8 @@ Wed Dec 9, 6:15 AM: re-pull; the Sunday and Monday games now have yards, passing
 Thursday's game has its research pass on Monday's estimated practice reports; final designations come Wednesday.
 History stays as written: the record's weeks, the rules' start dates and the Bolder Wedge test window (KEEP)."""
 import re
-CHK = 'Thu Dec 10 at 11:21 AM CT'
-INJ = 'Thu Dec 10 at 11:23 AM CT'
+CHK = 'Fri Dec 11 at 6:38 AM CT'
+INJ = 'Fri Dec 11 at 6:39 AM CT'
 KEEP = ['Since Week 10 (v6)', 'Weeks 7–11', 'Weeks 7-11', 'Sunday of Week 12', 'Week 12 Sunday', 'Wednesday–Friday of Week 12', 'Weeks 1–10, 12, 13',
         'every 2026 game through Week 13', 'from Week 13 Monday', 'Week 13 Monday', 'Monday of Week 13']
 
@@ -22,10 +22,10 @@ def apply(s, js):
     jr("const CERT_WEEK = 'w13';", "const CERT_WEEK = 'w14';", 1)
     jr("{ week: 13, game:", "{ week: 14, game:", 2)
     i = s.index('Kalshi prices checked Mon Dec 7 at 8:02 AM CT for Monday’s DAL @ SEA;'); j = s.index('Monday’s on Saturday’s.', i) + len('Monday’s on Saturday’s.')
-    s = s[:i] + (f"Kalshi prices checked {CHK}. Thursday’s MIN @ NE has every ladder; the Sunday and Monday games have receiving, rushing, passing and touchdown ladders (receptions and most attempts still to post). "
-                 "Thursday’s game has its research pass on the final injury designations; Sunday’s and Monday’s cards are early drafts until theirs (final designations come Friday). Week 13 is closed: every game is graded.") + s[j:]
+    s = s[:i] + (f"Kalshi prices checked {CHK}. Thursday’s MIN @ NE is final and graded (MIN 10, NE 9); the Sunday and Monday games now have every ladder, receptions included. "
+                 "Sunday’s and Monday’s cards are early drafts until their final injury designations, which come Friday afternoon. Week 13 is closed: every game is graded.") + s[j:]
     sr("Injury designations: ESPN, Mon Dec 7 at 8:02 AM CT (final designations: Friday for Sunday’s games, Saturday for Monday’s; game-day reports and Sunday night's inactives); lines for players ruled out are off the board.",
-       f"Injury designations: ESPN, {INJ} (final designations for Thursday’s game; Sunday’s come Friday); lines for players ruled out are off the board.")
+       f"Injury designations: ESPN, {INJ} (Thursday’s practice reports; Sunday’s final designations come Friday afternoon); lines for players ruled out are off the board.")
     out = []
     for v in (s, js):
         for i_, k in enumerate(KEEP): v = v.replace(k, f'@@K{i_}@@')

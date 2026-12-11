@@ -185,10 +185,10 @@ def interaction(plays):
     return out or ['The lines here don’t share a single failure path.']
 
 # ==== Week 14 research (Independent Sports Research v1, game first) ========================================================
-ESPN = {'t': 'ESPN NFL injuries, Thu Dec 10 11:23 AM CT (final designations for Thursday’s game)', 'u': INJ_URL}
+ESPN = {'t': 'ESPN NFL injuries, Fri Dec 11 6:39 AM CT (Thursday’s practice reports; final designations for Sunday come Friday afternoon)', 'u': INJ_URL}
 NFLV = {'t': 'nflverse player stats, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
 SNAP = {'t': 'nflverse snap counts, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/snap_counts'}
-WX = {'t': 'Open-Meteo kickoff forecast, Thu Dec 10, 11:23 AM CT', 'u': 'https://open-meteo.com/'}
+WX = {'t': 'Open-Meteo kickoff forecast, Fri Dec 11, 6:39 AM CT', 'u': 'https://open-meteo.com/'}
 def _r(notes, src, decision=None, why=None):
     d = {'notes': notes, 'src': src}
     if decision: d['decision'] = decision; d['why'] = why

@@ -95,4 +95,6 @@ if __name__ == '__main__':
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), default=float)
     open(W + f'ladder/out/ladder_w{week}.json', 'w').write(js)
     open(W + 'v2/out/ladder.js', 'w').write('window.WZ_LADDER=' + js + ';\n')
+    import parlays as PL   # Fri Dec 11: This week…'s parlays saved under the pull's time, for the parlay record on Results
+    print('parlay snapshot', PL.snapshot(json.loads(js), pull, week))
     print('finals', len(finals), 'combos', len(combos), 'bytes', len(js), f'{time.time() - t0:.0f}s')

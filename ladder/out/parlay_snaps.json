@@ -1,0 +1,434 @@
+[
+{
+"week": 14,
+"at": "2026-12-10T17:23:06.141Z",
+"at_label": "Thu Dec 10 at 11:23 AM CT",
+"pull": "pull1210",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4282,
+"cost": 0.3996,
+"payout": 2.503,
+"ev": 0.0716,
+"legs": [
+{
+"id": "L3351",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 74,
+"p": 0.7571,
+"label": "Spencer Rattler under 30 rushing yards"
+},
+{
+"id": "L2945",
+"name": "Tommy DeVito",
+"pid": "00-0038476",
+"team": "NE",
+"game": "MIN @ NE",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 75,
+"p": 0.756,
+"label": "Tommy DeVito under 30 rushing yards"
+},
+{
+"id": "L1573",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 72,
+"p": 0.7482,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4268,
+"cost": 0.4051,
+"payout": 2.468,
+"ev": 0.0534,
+"legs": [
+{
+"id": "L3351",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 74,
+"p": 0.7571,
+"label": "Spencer Rattler under 30 rushing yards"
+},
+{
+"id": "L2945",
+"name": "Tommy DeVito",
+"pid": "00-0038476",
+"team": "NE",
+"game": "MIN @ NE",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 75,
+"p": 0.756,
+"label": "Tommy DeVito under 30 rushing yards"
+},
+{
+"id": "L2988",
+"name": "Corey Kiner",
+"pid": "00-0040556",
+"team": "NE",
+"game": "MIN @ NE",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 73,
+"p": 0.7449,
+"label": "Corey Kiner 10+ rushing yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4219,
+"cost": 0.3889,
+"payout": 2.571,
+"ev": 0.0848,
+"legs": [
+{
+"id": "L3351",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 74,
+"p": 0.7571,
+"label": "Spencer Rattler under 30 rushing yards"
+},
+{
+"id": "L1573",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 72,
+"p": 0.7482,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+},
+{
+"id": "L2988",
+"name": "Corey Kiner",
+"pid": "00-0040556",
+"team": "NE",
+"game": "MIN @ NE",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 73,
+"p": 0.7449,
+"label": "Corey Kiner 10+ rushing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.3992,
+"cost": 0.3832,
+"payout": 2.609,
+"ev": 0.0417,
+"legs": [
+{
+"id": "L2945",
+"name": "Tommy DeVito",
+"pid": "00-0038476",
+"team": "NE",
+"game": "MIN @ NE",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 75,
+"p": 0.756,
+"label": "Tommy DeVito under 30 rushing yards"
+},
+{
+"id": "L2988",
+"name": "Corey Kiner",
+"pid": "00-0040556",
+"team": "NE",
+"game": "MIN @ NE",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 73,
+"p": 0.7449,
+"label": "Corey Kiner 10+ rushing yards"
+},
+{
+"id": "L3024",
+"name": "Aaron Jones Sr.",
+"pid": "00-0033293",
+"team": "MIN",
+"game": "MIN @ NE",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 25,
+"ask": 70,
+"p": 0.7068,
+"label": "Aaron Jones Sr. 25+ rushing yards"
+}
+]
+}
+]
+},
+{
+"week": 14,
+"at": "2026-12-11T12:38:11.046Z",
+"at_label": "Fri Dec 11 at 6:38 AM CT",
+"pull": "pull1211",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4247,
+"cost": 0.3942,
+"payout": 2.537,
+"ev": 0.0773,
+"legs": [
+{
+"id": "L4245",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 75,
+"p": 0.7768,
+"label": "Spencer Rattler under 30 rushing yards"
+},
+{
+"id": "L1385",
+"name": "Jonah Coleman",
+"pid": "00-0041496",
+"team": "DEN",
+"game": "DEN @ NYJ",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 90,
+"ask": 72,
+"p": 0.7408,
+"label": "Jonah Coleman under 90 rushing yards"
+},
+{
+"id": "L3632",
+"name": "Max Klare",
+"pid": "00-0041510",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 20,
+"ask": 73,
+"p": 0.7379,
+"label": "Max Klare under 20 receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4225,
+"cost": 0.3942,
+"payout": 2.537,
+"ev": 0.0717,
+"legs": [
+{
+"id": "L4245",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 75,
+"p": 0.7768,
+"label": "Spencer Rattler under 30 rushing yards"
+},
+{
+"id": "L1385",
+"name": "Jonah Coleman",
+"pid": "00-0041496",
+"team": "DEN",
+"game": "DEN @ NYJ",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 90,
+"ask": 72,
+"p": 0.7408,
+"label": "Jonah Coleman under 90 rushing yards"
+},
+{
+"id": "L2055",
+"name": "Darius Cooper",
+"pid": "00-0040024",
+"team": "PHI",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rec",
+"side": "No",
+"k": 4,
+"ask": 73,
+"p": 0.7341,
+"label": "Darius Cooper under 4 receptions"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4208,
+"cost": 0.3997,
+"payout": 2.502,
+"ev": 0.0529,
+"legs": [
+{
+"id": "L4245",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 30,
+"ask": 75,
+"p": 0.7768,
+"label": "Spencer Rattler under 30 rushing yards"
+},
+{
+"id": "L3632",
+"name": "Max Klare",
+"pid": "00-0041510",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 20,
+"ask": 73,
+"p": 0.7379,
+"label": "Max Klare under 20 receiving yards"
+},
+{
+"id": "L2055",
+"name": "Darius Cooper",
+"pid": "00-0040024",
+"team": "PHI",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rec",
+"side": "No",
+"k": 4,
+"ask": 73,
+"p": 0.7341,
+"label": "Darius Cooper under 4 receptions"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.3825,
+"cost": 0.3732,
+"payout": 2.68,
+"ev": 0.025,
+"legs": [
+{
+"id": "L3632",
+"name": "Max Klare",
+"pid": "00-0041510",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 20,
+"ask": 73,
+"p": 0.7379,
+"label": "Max Klare under 20 receiving yards"
+},
+{
+"id": "L3500",
+"name": "Blake Corum",
+"pid": "00-0039738",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "rec",
+"side": "No",
+"k": 4,
+"ask": 72,
+"p": 0.7223,
+"label": "Blake Corum under 4 receptions"
+},
+{
+"id": "L3642",
+"name": "Konata Mumpfield",
+"pid": "00-0040590",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 70,
+"ask": 71,
+"p": 0.7168,
+"label": "Konata Mumpfield under 70 receiving yards"
+}
+]
+}
+]
+}
+]
