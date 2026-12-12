@@ -430,5 +430,325 @@
 ]
 }
 ]
+},
+{
+"week": 14,
+"at": "2026-12-12T11:09:17.629Z",
+"at_label": "Sat Dec 12 at 5:09 AM CT",
+"pull": "pull1212",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4446,
+"cost": 0.4107,
+"payout": 2.435,
+"ev": 0.0824,
+"legs": [
+{
+"id": "L2689",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 74,
+"p": 0.7641,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+},
+{
+"id": "L4769",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7564,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L4539",
+"name": "Devaughn Vele",
+"pid": "00-0039424",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 74,
+"p": 0.7408,
+"label": "Devaughn Vele 15+ receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4377,
+"cost": 0.4163,
+"payout": 2.402,
+"ev": 0.0516,
+"legs": [
+{
+"id": "L4769",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7564,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L5880",
+"name": "Derrick Henry",
+"pid": "00-0032764",
+"team": "BAL",
+"game": "TB @ BAL",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 40,
+"ask": 75,
+"p": 0.7524,
+"label": "Derrick Henry 40+ rushing yards"
+},
+{
+"id": "L4539",
+"name": "Devaughn Vele",
+"pid": "00-0039424",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 74,
+"p": 0.7408,
+"label": "Devaughn Vele 15+ receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4349,
+"cost": 0.4162,
+"payout": 2.402,
+"ev": 0.0448,
+"legs": [
+{
+"id": "L2689",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 74,
+"p": 0.7641,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+},
+{
+"id": "L4769",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7564,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L5880",
+"name": "Derrick Henry",
+"pid": "00-0032764",
+"team": "BAL",
+"game": "TB @ BAL",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 40,
+"ask": 75,
+"p": 0.7524,
+"label": "Derrick Henry 40+ rushing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.3834,
+"cost": 0.3834,
+"payout": 2.608,
+"ev": -0.0,
+"legs": [
+{
+"id": "L5880",
+"name": "Derrick Henry",
+"pid": "00-0032764",
+"team": "BAL",
+"game": "TB @ BAL",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 40,
+"ask": 75,
+"p": 0.7524,
+"label": "Derrick Henry 40+ rushing yards"
+},
+{
+"id": "L5658",
+"name": "Chris Godwin Jr.",
+"pid": "00-0033921",
+"team": "TB",
+"game": "TB @ BAL",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 10,
+"ask": 72,
+"p": 0.7257,
+"label": "Chris Godwin Jr. 10+ receiving yards"
+},
+{
+"id": "L5773",
+"name": "Mark Andrews",
+"pid": "00-0034753",
+"team": "BAL",
+"game": "TB @ BAL",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 71,
+"p": 0.7112,
+"label": "Mark Andrews 15+ receiving yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 2,
+"p": 0.379,
+"cost": 0.363,
+"payout": 2.755,
+"ev": 0.0442,
+"legs": [
+{
+"id": "L4038",
+"name": "Max Klare",
+"pid": "00-0041510",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 20,
+"ask": 72,
+"p": 0.7349,
+"label": "Max Klare under 20 receiving yards"
+},
+{
+"id": "L4048",
+"name": "Konata Mumpfield",
+"pid": "00-0040590",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 70,
+"ask": 71,
+"p": 0.7211,
+"label": "Konata Mumpfield under 70 receiving yards"
+},
+{
+"id": "L3880",
+"name": "CJ Daniels",
+"pid": "00-0041399",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "rec",
+"side": "No",
+"k": 2,
+"ask": 71,
+"p": 0.7139,
+"label": "CJ Daniels under 2 receptions"
+}
+]
+},
+{
+"scope": "same",
+"rank": 3,
+"p": 0.3765,
+"cost": 0.3578,
+"payout": 2.795,
+"ev": 0.0523,
+"legs": [
+{
+"id": "L4038",
+"name": "Max Klare",
+"pid": "00-0041510",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 20,
+"ask": 72,
+"p": 0.7349,
+"label": "Max Klare under 20 receiving yards"
+},
+{
+"id": "L4048",
+"name": "Konata Mumpfield",
+"pid": "00-0040590",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 70,
+"ask": 71,
+"p": 0.7211,
+"label": "Konata Mumpfield under 70 receiving yards"
+},
+{
+"id": "L3891",
+"name": "Blake Corum",
+"pid": "00-0039738",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "rec",
+"side": "No",
+"k": 4,
+"ask": 70,
+"p": 0.7091,
+"label": "Blake Corum under 4 receptions"
+}
+]
+}
+]
 }
 ]
