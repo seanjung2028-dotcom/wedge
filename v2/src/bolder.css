@@ -238,6 +238,16 @@
   .bx #bolder .bw-shop-more { margin: 0 calc(-1 * var(--bx-pad)) -28px; width: calc(100% + 2 * var(--bx-pad)); }
   .bx #bolder .bw-shop-list + .bw-shop-more { border-top: 1px solid #000; }
 
+  /* round 36 (owner, Sat Dec 12): ★ on the week's biggest overperformers, in Wedge green like our projection */
+  .bx #bolder b > span.bw-star, .bx #bolder h2 > span.bw-star, .bx #bolder td > span.bw-star, .bx #bolder p > span.bw-star { display: inline-block; margin-left: .28em; color: var(--bw-g); font-weight: 400; font-size: .86em; line-height: 1; vertical-align: .06em; cursor: help; }
+  .bx #bolder h2.bw-d-name > span.bw-star { margin-left: .22em; font-size: .62em; vertical-align: .32em; }
+  .bx #bolder .bw-starkey { margin: 10px 0 0; max-width: 62em; font-size: 14.5px; line-height: 1.5; color: var(--bw-mu); }
+  .bx #bolder p.bw-starkey > span.bw-star { margin: 0 .15em 0 0; font-size: 1em; cursor: default; }
+  .bx #bolder .bw-starname { all: unset; cursor: pointer; font-weight: 700; color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .bx #bolder .bw-starname:hover { text-decoration-thickness: 2px; }
+  .bx #bolder .bw-starname:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  .bx #bolder .bw-tag-star { color: var(--bw-g); border-color: var(--bw-g); }
+
   @media (max-width: 1100px) {
     .bx #bolder .bw-status { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bx #bolder .bw-stat:nth-child(2n) { border-right: 0; }

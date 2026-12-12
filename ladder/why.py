@@ -131,11 +131,39 @@ def card_map(out, week):
     return [{**c, 'id': ix.get((c['player'], c['stat'], c['side'], c['k']))} for c in card_finals(week)]
 
 
+def stars(out, n=5, floor=0.10):
+    """Owner, Sat Dec 12: a star next to the players the model expects to beat their projection by the most this week, to tell Bolder
+    Wedge's picks from the Lines page's finals. "Their projection" is Kalshi's line, the market's median (where the Yes price on the
+    player's ladder crosses 50¢); ours is the base of our bear/base/bull projection. Only Bolder Wedge's own over-side finals count; the
+    star goes to the top five whose base projection is at least 10% above the market's, and to none when no one clears that."""
+    lad = {}
+    for g in out['games']:
+        for l in g['lines']:
+            if l['side'] == 'Yes': lad.setdefault(l['pid'] + '|' + l['stat'], []).append((l['k'], l['ask']))
+    def mkt(rs):
+        rs = sorted(rs)
+        for (k1, a1), (k2, a2) in zip(rs, rs[1:]):
+            if a1 >= 50 >= a2: return k1 + (k2 - k1) * (a1 - 50) / max(a1 - a2, 1e-9)
+        return None
+    fin = {}
+    for g in out['games']:
+        for l in g['lines']:
+            if l.get('final') and l['side'] == 'Yes': fin[l['pid'] + '|' + l['stat']] = (l, g['game'])
+    rows = []
+    for key, (l, game) in fin.items():
+        w = out.get('why', {}).get(key, {}); ours = (w.get('proj') or {}).get('med'); m = mkt(lad.get(key, []))
+        if ours is None or not m: continue
+        rows.append({'key': key, 'pid': l['pid'], 'stat': l['stat'], 'name': l['name'], 'game': game, 'mkt': round(m, 1), 'ours': ours, 'margin': round((ours - m) / m, 4)})
+    rows.sort(key=lambda r: -r['margin'])
+    return [r for r in rows if r['margin'] >= floor][:n]
+
+
 def apply(out, week):
     out['why'] = facts(out, week)
     out['top'] = top3(out)
     out['top_cross'], out['top_same'] = top3_by(out, 'cross'), top3_by(out, 'same')
     out['card'] = card_map(out, week)
+    out['stars'] = stars(out)
     return out
 
 

@@ -39,6 +39,34 @@
   let BW_IX = null;
   const bwLine = (id) => { if (!BW_IX) BW_IX = bwIdx(); return BW_IX[id] || null; };
   const bwBits = {};
+  // ★ (owner, Sat Dec 12): the players the model expects to beat their projection by the most this week, to tell Bolder Wedge's picks
+  // from the Lines page's finals. L.stars (ladder/why.stars): Bolder's own over-side finals whose base projection beats Kalshi's line (the
+  // market's median) by 10% or more, the top five. The star sits on that ladder's over lines only, never on a Lines-page final.
+  const BW_SW = { rec: 'catches', recyd: 'receiving yards', rushyd: 'rushing yards', rryd: 'rush + rec yards', passyd: 'passing yards' };
+  function bwStarOf(l) { const L = bwL(); if (!L || !l || l.card || l.side !== 'Yes') return null; return (L.stars || []).find((s) => s.key === l.pid + '|' + l.stat) || null; }
+  const bwStarTxt = (s) => `Overperformer: our base projection is ${s.ours} ${BW_SW[s.stat] || ''}, against Kalshi’s line of ${s.mkt} (+${Math.round(s.margin * 100)}%)`;
+  function bwStar(l) {
+    const s = bwStarOf(l); if (!s) return null;
+    const e = el('span', 'bw-star', '★'); e.title = bwStarTxt(s); e.setAttribute('role', 'img'); e.setAttribute('aria-label', bwStarTxt(s));
+    return e;
+  }
+  const bwNm = (l) => bwKids(el('b'), [document.createTextNode(l.name), bwStar(l)]);
+  function bwStarKey() {
+    const p = $('#bolder .bw-starkey'), L = bwL(); if (!p || !L) return;
+    const S = L.stars || [];
+    if (!S.length) { p.replaceChildren(el('span', 'bw-star', '★'), document.createTextNode(' Overperformers: none this week yet. No Bolder Wedge pick’s base projection beats Kalshi’s line by 10% or more.')); return; }
+    const kids = [el('span', 'bw-star', '★'), document.createTextNode(' This week’s biggest overperformers, by how far our base projection beats Kalshi’s line: ')];
+    S.forEach((s, i) => {
+      const fin = (L.finals || []).find((id) => { const x = bwLine(id); return x && x.pid === s.pid && x.stat === s.stat && x.side === 'Yes'; });
+      const b = fin ? bwBtn('bw-starname', s.name, () => {
+        const f = bwLine(fin), locks = f.g.locks.filter((id) => { const x = bwLine(id); return x && x.pid !== f.pid; }).slice(0, 2);
+        bwOpen([fin, ...locks], 'line');
+      }) : el('b', null, s.name);
+      if (fin) b.setAttribute('aria-label', `${s.name}: ${bwStarTxt(s)}. Show his ladder.`);
+      kids.push(b, document.createTextNode(` (+${Math.round(s.margin * 100)}%)${i < S.length - 1 ? ', ' : '.'}`));
+    });
+    p.replaceChildren(...kids);
+  }
   function bwBitsOf(l) {
     const k = l && (l.bid || l.id);
     if (!l || !l.g || !l.g.bits[k]) return null;
@@ -97,7 +125,7 @@
     const L = bwL();
     if (!L || L.locked || !L.games) { root.replaceChildren(bwEmpty(L && L.locked ? 'Bolder Wedge is for members. Sign in, or see Membership for a plan.' : 'Bolder Wedge didn’t load. Reload the page to try again.')); return; }
     if (!L.games.length) { root.replaceChildren(bwEmpty('No game is open right now. The next slate posts when its lines do.')); return; }
-    const week = el('section', 'bw-sec bw-week'); week.append(bwKids(el('div', 'bw-week-h'), [el('h3', 'bw-mh', 'This week…')]), bwTopBlock('cross'), bwTopBlock('same'));
+    const week = el('section', 'bw-sec bw-week'); week.append(bwKids(el('div', 'bw-week-h'), [el('h3', 'bw-mh', 'This week…'), el('p', 'bw-starkey')]), bwTopBlock('cross'), bwTopBlock('same'));
     const det = el('section', 'bw-sec bw-detail'); det.id = 'bw-detail'; det.hidden = !BW.sel;
     root.replaceChildren(week, det, bwComboSec(), bwPoolSec(), bwMethodSec(L), bwStatus(L),
       bwKids(el('div', 'bw-fine'), [el('p', null, `Prices: Kalshi asks, ${L.at}. Chances are our model’s estimates, not promises; a parlay’s price here is its legs bought together. 21+. Gambling problem? Call 1-800-GAMBLER.`)]));
@@ -118,7 +146,7 @@
     const d = el('article', 'bw-pc' + (on ? ' is-on' : ''));
     d.append(bwKids(el('div', 'bw-pc-h'), [bwK(`No. ${i + 1}`), bwK(games.length === 1 ? `${games[0]} · ${legs[0].g.kick || ''}` : `${games.length} games`)]));
     const ol = el('ol', 'bw-pc-legs');
-    legs.forEach((l) => ol.append(bwKids(el('li'), [el('b', null, l.name), el('span', null, bwWhat(l)), el('small', null, `${bwPct(l.p)} · ${l.ask}¢`)])));
+    legs.forEach((l) => ol.append(bwKids(el('li'), [bwNm(l), el('span', null, bwWhat(l)), el('small', null, `${bwPct(l.p)} · ${l.ask}¢`)])));
     const dl = el('dl', 'bw-pc-dl');
     [['Price together', Math.round(cost * 100) + '¢', ''], ['Pays', bwX(1 / cost), ''], ['Value at that price', bwEv(ev), ev < 0 ? 'is-neg' : '']].forEach(([k, v, c]) => dl.append(bwKids(el('div', c || null), [el('dt', null, k), el('dd', null, v)])));
     d.append(ol, bwKids(el('div', 'bw-pc-ch'), [el('span', null, 'Chance all legs come in'), el('b', null, bwPct(jp))]), dl,
@@ -138,6 +166,7 @@
   function bwTop() {
     const L = bwL(); if (!L) return;
     const T = bwTops();
+    bwStarKey();
     ['cross', 'same'].forEach((s) => {
       const box = $(`#bolder .bw-tb-${s} .bw-top`); if (!box) return;
       const top = T[s].slice(0, 3);
@@ -170,8 +199,8 @@
     const cur = rungs.findIndex((r) => r.id === BW.rung[fid]), r = rungs[cur], st = bwState(L, r);
     const old = box.querySelector('.bw-track'), oldLeft = old ? old.scrollLeft : null, sameLadder = old && old.dataset.f === fid;
     const head = bwKids(el('header', 'bw-d-h'), [
-      bwKids(el('div', 'bw-d-t'), [el('h2', 'bw-d-name', f.name), el('p', 'bw-d-sub', `${bwCap(bwWhat(r))} · ${f.g.game}${f.g.kick ? ' · ' + f.g.kick : ''}`)]),   // the line on the same line as the name (owner, Wed Dec 9)
-      bwKids(el('div', 'bw-tags'), [BW.sel.from === 'top' ? el('span', 'bw-tag', `${BW.sel.scope === 'same' ? 'Same game' : 'Across games'} No. ${BW.sel.i + 1}`) : null, el('span', 'bw-tag ' + st.cls, st.t)])]);
+      bwKids(el('div', 'bw-d-t'), [bwKids(el('h2', 'bw-d-name'), [document.createTextNode(f.name), bwStar(f)]), el('p', 'bw-d-sub', `${bwCap(bwWhat(r))} · ${f.g.game}${f.g.kick ? ' · ' + f.g.kick : ''}`)]),   // the line on the same line as the name (owner, Wed Dec 9)
+      bwKids(el('div', 'bw-tags'), [BW.sel.from === 'top' ? el('span', 'bw-tag', `${BW.sel.scope === 'same' ? 'Same game' : 'Across games'} No. ${BW.sel.i + 1}`) : null, el('span', 'bw-tag ' + st.cls, st.t), bwStarOf(f) ? el('span', 'bw-tag bw-tag-star', `★ +${Math.round(bwStarOf(f).margin * 100)}% over Kalshi’s line`) : null])]);
     // Why?
     const w = (L.why || {})[`${f.pid}|${f.stat}`];
     const why = bwKids(el('aside', 'bw-why'), [el('h4', 'bw-mh', 'Why?')]);
@@ -217,7 +246,7 @@
     BW.sel.legs.forEach((id) => {
       const l = bwCur(id); if (!l) return;
       const li = el('li', id === fid ? 'is-focus' : null); li.dataset.id = id;
-      const txt = [bwKids(el('span', 'bw-lk-1'), [el('b', null, l.name), el('span', null, bwWhat(l))]), el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.card ? (l.draft ? ' · Lines page, early draft' : ' · Lines page') : ''}`)];
+      const txt = [bwKids(el('span', 'bw-lk-1'), [bwNm(l), el('span', null, bwWhat(l))]), el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.card ? (l.draft ? ' · Lines page, early draft' : ' · Lines page') : ''}`)];
       if (id === fid) li.append(bwKids(el('span', 'bw-tk-l'), txt), el('span', 'bw-tk-on', 'On the ladder'));
       else {
         const nm = l.card ? bwKids(el('span', 'bw-tk-l'), txt) : bwKids(bwBtn('bw-tk-l', null, () => view(id)), txt);
@@ -256,7 +285,7 @@
       const li = el('li', on ? 'is-on' : null); li.dataset.id = id;
       const b = bwBtn('bw-add', on ? 'Remove' : 'Add', () => bwToggle(id, 'shop')); b.setAttribute('aria-pressed', String(on));
       b.setAttribute('aria-label', `${on ? 'Remove' : 'Add'} ${l.name}, ${bwWhat(l)}, ${on ? 'from' : 'to'} your ticket`);
-      li.append(bwKids(el('span', 'bw-lk-t'), [bwKids(el('span', 'bw-lk-1'), [el('b', null, l.name), el('span', null, bwWhat(l))]),
+      li.append(bwKids(el('span', 'bw-lk-t'), [bwKids(el('span', 'bw-lk-1'), [bwNm(l), el('span', null, bwWhat(l))]),
         el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.g.kick ? ' · ' + l.g.kick : ''} · ${src === 'card' ? (l.draft ? 'Lines page, early draft' : 'Lines page') : l.alsoCard ? 'Bolder Wedge and Lines page' : 'Bolder Wedge'}`)]), b);
       ul.append(li);
     });
@@ -406,7 +435,7 @@
         const locks = l.g.locks.filter((id) => { const x = bwLine(id); return x && x.pid !== l.pid; }).slice(0, 2);
         bwOpen([fin, ...locks], 'line'); BW.rung[fin] = l.id; bwDetail();
       }));
-      tr.append(el('td', 'bw-line', l.label), el('td', 'bw-gm', l.g.game), bwKids(el('td'), [bwKids(el('span', 'bw-ch'), [el('b', null, bwPct(l.p)), bar])]),
+      tr.append(bwKids(el('td', 'bw-line'), [document.createTextNode(l.label), bwStar(l)]), el('td', 'bw-gm', l.g.game), bwKids(el('td'), [bwKids(el('span', 'bw-ch'), [el('b', null, bwPct(l.p)), bar])]),
         el('td', null, `${l.side} ${l.ask}¢`), el('td', null, bwX(100 / l.ask)), s2);
       tb.append(tr);
     });
