@@ -185,10 +185,10 @@ def interaction(plays):
     return out or ['The lines here don’t share a single failure path.']
 
 # ==== Week 14 research (Independent Sports Research v1, game first) ========================================================
-ESPN = {'t': 'ESPN NFL injuries, Sat Dec 12 5:09 AM CT (Friday’s final designations for Sunday; Monday’s come Saturday afternoon)', 'u': INJ_URL}
+ESPN = {'t': 'ESPN NFL injuries, Sun Dec 13 12:03 AM CT (final designations for Sunday and Monday, with Saturday’s roster moves)', 'u': INJ_URL}
 NFLV = {'t': 'nflverse player stats, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
 SNAP = {'t': 'nflverse snap counts, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/snap_counts'}
-WX = {'t': 'Open-Meteo kickoff forecast, Sat Dec 12, 5:09 AM CT', 'u': 'https://open-meteo.com/'}
+WX = {'t': 'Open-Meteo kickoff forecast, Sun Dec 13, 12:03 AM CT', 'u': 'https://open-meteo.com/'}
 def _r(notes, src, decision=None, why=None):
     d = {'notes': notes, 'src': src}
     if decision: d['decision'] = decision; d['why'] = why
@@ -432,4 +432,89 @@ RESEARCH.update({
     ('KC @ CIN', 'Ja\'Marr Chase 60+ receiving yards (Yes)'): _r([
         '60+ in 8 of 12 games, including 155, 231 and 172 in three of his last five; 23 targets last week, and Tee Higgins is cleared to play.',
         'Against it: 31 and 15 in Weeks 11 and 12.'], [ESPN, NFLV, SNAP]),
+})
+
+# ---- Sunday 12:03 AM CT re-check (scheduled refresh): Kalshi at 12:02 AM CT moved a new set of lines onto the card; Saturday's roster
+# moves (Isiah Pacheco, Tyrone Tracy Jr. and Tank Bigsby activated from IR, all questionable; Seth McGowan out) change no Sunday note.
+# Monday's PIT @ JAX gets its pass on Saturday's final designations: Parker Washington is out, Jakobi Meyers has no designation, Rico Dowdle
+# (concussion/illness) and Bhayshul Tuten (ankle) are questionable; rain is likely in Jacksonville (97%).
+RESEARCH.update({
+    ('TB @ BAL', 'Sean Tucker under 15 rushing yards (No)'): _r([
+        'No carries in his last four games, at 0–11% of the snaps behind Bucky Irving.',
+        'Against it: 52 in Week 7, and an injury to Irving changes his role (the line is void if he is inactive).'], [ESPN, NFLV, SNAP]),
+    ('TEN @ DET', 'Tony Pollard under 30 receiving yards (No)'): _r([
+        'Under 30 in 11 of 12 games, and 0–20 in four of his last five on 1–9 targets.',
+        'Against it: 66 in Week 10, and a 10-point underdog throws more.'], [ESPN, NFLV, SNAP]),
+    ('TEN @ DET', 'Carnell Tate under 110 receiving yards (No)'): _r([
+        'Under 110 in 7 of 10 games.',
+        'Against it: 141 and 187 in his last two, on 9 targets each.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: 141 and 187 receiving yards in his last two games.'),
+    ('TEN @ DET', 'Nicholas Singleton under 10 rushing yards (No)'): _r([
+        'One carry in each of his last two games, at 4–6% of the snaps behind Tony Pollard.',
+        'Against it: 10 in Week 2; one run can do it.'], [ESPN, NFLV, SNAP]),
+    ('CHI @ MIA', 'Kyle Monangai under 90 rushing yards (No)'): _r([
+        'Under 90 in 5 of 7 games, and 15–55 in his last three.',
+        'Against it: if Swift (knee, questionable) sits, Monangai leads the backfield for a 15.5-point favorite; he had 146 on 30 carries the last time he did.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: if Swift (knee, questionable) sits, Monangai leads the backfield for a 15.5-point favorite.'),
+    ('CHI @ MIA', 'Caleb Douglas 3+ receptions (Yes)'): _r([
+        '3+ in four of his last five (6, 3, 3, 4) on 6–10 targets at 70–86% of the snaps.',
+        'Against it: 3+ in 6 of 9 games, 2 in Week 11, and a backup quarterback.'], [ESPN, NFLV, SNAP]),
+    ('DEN @ NYJ', 'Adonai Mitchell under 4 receptions (No)'): _r([
+        'Under 4 in 6 of 8 games, and 0–3 in his last four.',
+        'Against it: 7 in Week 8, and 7–8 targets in two of his last four.'], [ESPN, NFLV, SNAP]),
+    ('DEN @ NYJ', 'Jaylen Waddle 20+ receiving yards (Yes)'): _r([
+        '20+ in 9 of 12 games, and 22–61 in each of his last five.',
+        'Against it: his snaps dropped to 43% last week.'], [ESPN, NFLV, SNAP]),
+    ('IND @ PHI', 'Eli Stowers under 30 receiving yards (No)'): _r([
+        '0–17 in three of his four games.',
+        'Against it: Dallas Goedert is out, so Stowers becomes the top tight end, and he had 53 in Week 8.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: Dallas Goedert is out, so Stowers becomes the top tight end.'),
+    ('IND @ PHI', 'Tyler Warren 25+ receiving yards (Yes)'): _r([
+        '63 in Week 12 on 9 targets.',
+        'Against it: 25+ in only 5 of 10 games, with 1 and 22 in two of his last four.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: 25+ receiving yards in only 5 of 10 games.'),
+    ('HOU @ WSH', 'Chig Okonkwo under 6 receptions (No)'): _r([
+        'Under 6 in 8 of 10 games, and 2–4 in each of his last four.',
+        'Against it: 6 in Week 9, and Washington is without receivers Luke McCaffrey (now on IR) and Antonio Williams.'], [ESPN, NFLV, SNAP]),
+    ('HOU @ WSH', 'Nico Collins 4+ receptions (Yes)'): _r([
+        '9 and 6 in two of his last four.',
+        'Against it: 4+ in only 6 of 10 games, with 3 in two of his last three.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: 4+ catches in only 6 of 10 games, with 3 in two of his last three.'),
+    ('LAC @ LV', 'Omarion Hampton 50+ rushing yards (Yes)'): _r([
+        '60–105 in four of his last five on 14–22 carries, and Kimani Vidal is out.',
+        'Against it: 50+ in 6 of 12 games over the season, and 49 last week.'], [ESPN, NFLV, SNAP]),
+    ('LAC @ LV', 'Michael Mayer 2+ receptions (Yes)'): _r([
+        '2+ in 10 of 12 games on 3–5 targets at 67–83% of the snaps; Brock Bowers (ankle) is questionable, which would add targets.',
+        'Against it: 1 catch in Week 11.'], [ESPN, NFLV, SNAP]),
+    ('LAR @ SF', 'Kaelon Black under 30 rushing yards (No)'): _r([
+        '8, 6 and 25 in his last three on 3–6 carries, at 16–30% of the snaps behind Christian McCaffrey.',
+        'Against it: under 30 in 7 of 12 games over the season, with 70 and 53 in Weeks 9 and 10.'], [ESPN, NFLV, SNAP]),
+    ('BUF @ GB', 'Khalil Shakir 3+ receptions (Yes)'): _r([
+        '3+ in 10 of 12 games and in four of his last five, on 6–9 targets.',
+        'Against it: 2 in Week 10.'], [ESPN, NFLV, SNAP]),
+    ('BUF @ GB', 'DJ Moore 30+ receiving yards (Yes)'): _r([
+        '90 and 91 in Weeks 10 and 11.',
+        'Against it: 30+ in only 6 of 10 games, with 25 and 15 in two of his last five.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: 30+ receiving yards in only 6 of 10 games.'),
+    # PIT @ JAX (Monday)
+    ('PIT @ JAX', 'Jaylen Warren under 70 rushing yards (No)'): _r([
+        'Under 70 in 7 of 12 games, and 15–63 in his last four.',
+        'Against it: if Rico Dowdle (concussion/illness, questionable) sits, Warren carries the load in the rain; 20 and 18 carries in his last two.'],
+        [ESPN, NFLV, SNAP, WX], 'Pass', 'Research pass: if Rico Dowdle (concussion/illness, questionable) sits, Warren carries the load in the rain.'),
+    ('PIT @ JAX', 'Mason Rudolph under 10 rushing yards (No)'): _r([
+        'Under 10 in all 5 of his games, with 0–5 carries a game.',
+        'Against it: one scramble can do it.'], [ESPN, NFLV]),
+    ('PIT @ JAX', 'Michael Pittman Jr. under 25 receiving yards (No)'): _r([
+        'His snaps have fallen from 72% to 38% to 26% over his last three, on 2 targets in each of his last two.',
+        'Against it: 29 last week and 58 in Week 1.'], [ESPN, NFLV, SNAP]),
+    ('PIT @ JAX', 'Germie Bernard 10+ receiving yards (Yes)'): _r([
+        '10+ in 9 of 11 games, including 30, 40 and 58 in three of his last five, at 72–94% of the snaps.',
+        'Against it: 0 in Week 10 and 7 last week, and rain is likely.'], [ESPN, NFLV, SNAP, WX]),
+    ('HOU @ WSH', 'Tank Dell under 50 receiving yards (No)'): _r([
+        'He is questionable with a shoulder injury, which can only trim his role (the line is void if he sits); 21–27 in three of his last four at 38–47% of the snaps.',
+        'Against it: 105 in Week 9 and 64 in Week 12.'], [ESPN, NFLV, SNAP]),
+    ('BUF @ GB', 'Savion Williams under 10 rushing yards (No)'): _r([
+        '0 and 2 in two of his last three.',
+        'Against it: under 10 in only 4 of his 7 games, with 18, 13 and 18 in three of his last five.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: under 10 rushing yards in only 4 of 7 games, with 18, 13 and 18 in three of his last five.'),
 })

@@ -750,5 +750,325 @@
 ]
 }
 ]
+},
+{
+"week": 14,
+"at": "2026-12-13T06:02:42.308Z",
+"at_label": "Sun Dec 13 at 12:02 AM CT",
+"pull": "pull1213",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4405,
+"cost": 0.4163,
+"payout": 2.402,
+"ev": 0.0583,
+"legs": [
+{
+"id": "L1342",
+"name": "Kyle Monangai",
+"pid": "00-0040236",
+"team": "CHI",
+"game": "CHI @ MIA",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 90,
+"ask": 75,
+"p": 0.7595,
+"label": "Kyle Monangai under 90 rushing yards"
+},
+{
+"id": "L5084",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7565,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L4849",
+"name": "Devaughn Vele",
+"pid": "00-0039424",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 74,
+"p": 0.7407,
+"label": "Devaughn Vele 15+ receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4386,
+"cost": 0.4052,
+"payout": 2.468,
+"ev": 0.0826,
+"legs": [
+{
+"id": "L5084",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7565,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L2878",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 73,
+"p": 0.7563,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+},
+{
+"id": "L4849",
+"name": "Devaughn Vele",
+"pid": "00-0039424",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 74,
+"p": 0.7407,
+"label": "Devaughn Vele 15+ receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4385,
+"cost": 0.4163,
+"payout": 2.402,
+"ev": 0.0536,
+"legs": [
+{
+"id": "L5084",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7565,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L5470",
+"name": "Cam Skattebo",
+"pid": "00-0040715",
+"team": "NYG",
+"game": "NYG @ SEA",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 75,
+"p": 0.7562,
+"label": "Cam Skattebo 20+ rushing yards"
+},
+{
+"id": "L4849",
+"name": "Devaughn Vele",
+"pid": "00-0039424",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 74,
+"p": 0.7407,
+"label": "Devaughn Vele 15+ receiving yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.4054,
+"cost": 0.3942,
+"payout": 2.537,
+"ev": 0.0283,
+"legs": [
+{
+"id": "L1342",
+"name": "Kyle Monangai",
+"pid": "00-0040236",
+"team": "CHI",
+"game": "CHI @ MIA",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 90,
+"ask": 75,
+"p": 0.7595,
+"label": "Kyle Monangai under 90 rushing yards"
+},
+{
+"id": "L1406",
+"name": "Kyle McCord",
+"pid": "00-0040014",
+"team": "MIA",
+"game": "CHI @ MIA",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 125,
+"ask": 73,
+"p": 0.7359,
+"label": "Kyle McCord 125+ passing yards"
+},
+{
+"id": "L1317",
+"name": "Kaytron Allen",
+"pid": "00-0041096",
+"team": "MIA",
+"game": "CHI @ MIA",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 40,
+"ask": 72,
+"p": 0.7228,
+"label": "Kaytron Allen under 40 rushing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 2,
+"p": 0.3999,
+"cost": 0.3678,
+"payout": 2.719,
+"ev": 0.0873,
+"legs": [
+{
+"id": "L275",
+"name": "Kyle Pitts Sr.",
+"pid": "00-0036970",
+"team": "ATL",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 10,
+"ask": 74,
+"p": 0.7429,
+"label": "Kyle Pitts Sr. 10+ receiving yards"
+},
+{
+"id": "L251",
+"name": "Harold Fannin Jr.",
+"pid": "00-0040663",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 25,
+"ask": 71,
+"p": 0.7125,
+"label": "Harold Fannin Jr. 25+ receiving yards"
+},
+{
+"id": "L406",
+"name": "Shedeur Sanders",
+"pid": "00-0040668",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 70,
+"p": 0.7083,
+"label": "Shedeur Sanders 150+ passing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 3,
+"p": 0.3993,
+"cost": 0.3628,
+"payout": 2.756,
+"ev": 0.1005,
+"legs": [
+{
+"id": "L323",
+"name": "Dylan Sampson",
+"pid": "00-0040162",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 73,
+"p": 0.7364,
+"label": "Dylan Sampson under 60 rushing yards"
+},
+{
+"id": "L251",
+"name": "Harold Fannin Jr.",
+"pid": "00-0040663",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 25,
+"ask": 71,
+"p": 0.7125,
+"label": "Harold Fannin Jr. 25+ receiving yards"
+},
+{
+"id": "L406",
+"name": "Shedeur Sanders",
+"pid": "00-0040668",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 70,
+"p": 0.7083,
+"label": "Shedeur Sanders 150+ passing yards"
+}
+]
+}
+]
 }
 ]
