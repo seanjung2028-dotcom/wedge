@@ -61,13 +61,28 @@ if __name__ == '__main__':
         locks = [l for l in fin[1:] if anchor and l['player_id'] != anchor['player_id']][:2]
         keep_ids = {i for v in ladders.values() for i in v} | {l['id'] for l in fin}
         keep_ids |= {l['id'] for l in lines if (l['name'], l['stat'], l['side'], l['k']) in CARD}
-        shown = [l for l in lines if l['id'] in keep_ids or l['p'] >= 0.5]
+        # Sun Dec 13 (owner: "why can't I see any given player's ladder"): every player's ladder on Kalshi gets a view, not only the finals'.
+        # A ladder without a final is keyed by its default rung (the hardest rung still at 50%+, else the likeliest). Its rungs carry the first
+        # 1,024 simulated games as bits (the finals' ladders keep all 8,192), so tickets that mix them still move together within a game.
+        grp = {}
+        for l in lines: grp.setdefault((l['player_id'], l['stat'], l['side']), []).append(l)
+        fin_grp = {(f['player_id'], f['stat'], f['side']) for f in fin}
+        more = {}
+        for key_, rs in grp.items():
+            if key_ in fin_grp or len(rs) < 2: continue
+            rs = sorted(rs, key=lambda l: l['k'] if l['side'] == 'Yes' else -l['k'])
+            ok = [l for l in rs if l['p'] >= 0.5]
+            d = ok[-1] if ok else max(rs, key=lambda l: l['p'])
+            more[d['id']] = [l['id'] for l in rs]
+        ladders.update(more)
+        lite_ids = {i for v in more.values() for i in v} - keep_ids
+        shown = [l for l in lines if l['id'] in keep_ids or l['id'] in lite_ids or l['p'] >= 0.5]
         games.append({'game': sgame(game), 'kick': kick_of(S, game, week), 'inputs': {**inputs, 'qb': inputs['qb'], 'mu': {site(t): v for t, v in inputs['mu'].items()},
                       'out': {site(t): v for t, v in inputs['out'].items()}, 'questionable': {site(t): v for t, v in inputs['questionable'].items()}},
                       'anchor': anchor['id'] if anchor else None, 'locks': [l['id'] for l in locks], 'ladders': ladders,
                       'lines': [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in l.items() if k not in ('ev', 'player_id', 'game')} | {'pid': l['player_id']}
                                 for l in sorted(shown, key=lambda l: (-l['p'], l['ask']))],
-                      'bits': {l['id']: SL.bits(l['ev']) for l in lines if l['id'] in keep_ids}})
+                      'bits': {l['id']: SL.bits(l['ev']) if l['id'] in keep_ids else SL.bits(l['ev'][:1024]) for l in lines if l['id'] in keep_ids or l['id'] in lite_ids}})
         all_lines += lines
         print(game, 'lines', len(lines), 'finals', len(fin), 'anchor', anchor['label'] if anchor else None, f'{time.time() - t0:.0f}s', flush=True)
     finals = [l for l in all_lines if l['final']]
@@ -94,7 +109,7 @@ if __name__ == '__main__':
     os.makedirs(W + 'ladder/out', exist_ok=True)
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), default=float)
     open(W + f'ladder/out/ladder_w{week}.json', 'w').write(js)
-    open(W + 'v2/out/ladder.js', 'w').write('window.WZ_LADDER=' + js + ';\n')
+    open(W + 'v2/out/ladder.js', 'w').write(WY.site_js(out))
     import parlays as PL   # Fri Dec 11: This week…'s parlays saved under the pull's time, for the parlay record on Results
     print('parlay snapshot', PL.snapshot(json.loads(js), pull, week))
     print('finals', len(finals), 'combos', len(combos), 'bytes', len(js), f'{time.time() - t0:.0f}s')

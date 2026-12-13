@@ -28,6 +28,7 @@
   const bwIdx = () => {
     const L = bwL(), m = {}; if (!L) return m;
     L.games.forEach((g) => g.lines.forEach((l) => { m[l.id] = Object.assign({ g }, l); }));
+    L.games.forEach((g) => Object.entries(g.ladders || {}).forEach(([k, ids]) => ids.forEach((id) => { if (m[id]) m[id].lad = k; })));   // every rung knows its ladder
     const fin = new Set(L.finals || []);
     (L.card || []).forEach((c) => {
       if (!c.id || !m[c.id]) return;
@@ -95,12 +96,17 @@
     for (const k in by) {
       const ls = by[k];
       if (ls.length === 1) { p *= ls[0].p; continue; }
-      const bs = ls.map(bwBitsOf);
-      if (bs.some((b) => !b)) { p *= ls.reduce((a, l) => a * l.p, 1); continue; }
-      const m = new Uint8Array(bs[0]); for (let j = 1; j < bs.length; j++) for (let i = 0; i < m.length; i++) m[i] &= bs[j][i];
-      const jr = bwPop(m) / N, pr = bs.reduce((a, b) => a * (bwPop(b) / N), 1);
-      const lift = pr > 0 ? jr / pr : 1, cal = ls.reduce((a, l) => a * l.p, 1);
-      p *= Math.min(lift * cal, Math.min(...ls.map((l) => l.p)));
+      // Sun Dec 13: legs from any player's ladder carry the first 1,024 simulated games (finals' ladders all 8,192), so the shared stretch is
+      // used; a leg with no simulation at all counts as independent of the rest of its game
+      const wb = ls.filter((l) => bwBitsOf(l)), nb = ls.filter((l) => !bwBitsOf(l));
+      p *= nb.reduce((a, l) => a * l.p, 1);
+      if (wb.length === 1) { p *= wb[0].p; continue; }
+      if (!wb.length) continue;
+      const bs = wb.map(bwBitsOf), n = Math.min(...bs.map((b) => b.length)), M = n * 8;
+      const m = bs[0].slice(0, n); for (let j = 1; j < bs.length; j++) for (let i = 0; i < n; i++) m[i] &= bs[j][i];
+      const jr = bwPop(m) / M, pr = bs.reduce((a, b) => a * (bwPop(b.subarray(0, n)) / M), 1);
+      const lift = pr > 0 ? jr / pr : 1, cal = wb.reduce((a, l) => a * l.p, 1);
+      p *= Math.min(lift * cal, Math.min(...wb.map((l) => l.p)));
     }
     return p;
   }
@@ -111,7 +117,7 @@
   const bwArrBtn = (cls, t, arr, fn) => { const b = bwBtn(cls, null, fn); b.append(el('span', null, t), el('span', 'bx-arr', arr)); return b; };
   const bwReduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bwScrollTo = (sel) => requestAnimationFrame(() => { const n = $(sel); if (n) n.scrollIntoView({ behavior: bwReduce() ? 'auto' : 'smooth', block: 'start' }); });
-  const bwFinalOf = (id) => { const L = bwL(); for (const g of L.games) for (const f in g.ladders) if (g.ladders[f].includes(id)) return f; return null; };
+  const bwFinalOf = (id) => { const l = bwLine(id); return (l && l.lad) || null; };
   const bwCur = (fid) => bwLine(BW.rung[fid] || fid);   // the rung a leg is on (its final line until it's climbed)
   function bwState(L, r) {
     if (r.final) return { t: 'Final line', cls: 'is-final' };
@@ -207,13 +213,15 @@
   function bwDetail(keepScroll) {
     const box = $('#bw-detail'), L = bwL(); if (!box || !L) return;
     if (!BW.sel) { box.hidden = true; box.replaceChildren(); return; }
+    if (BW.sel.focus && !bwLine(BW.sel.focus)) BW.sel.focus = null;
+    if (!BW.sel.focus) return bwDetailNoLadder(box, L);
     const fid = BW.sel.focus, f = bwLine(fid), rungs = (f.g.ladders[fid] || [fid]).map(bwLine).filter(Boolean);
     if (!BW.rung[fid] || !rungs.some((r) => r.id === BW.rung[fid])) BW.rung[fid] = fid;
     const cur = rungs.findIndex((r) => r.id === BW.rung[fid]), r = rungs[cur], st = bwState(L, r);
     const old = box.querySelector('.bw-track'), oldLeft = old ? old.scrollLeft : null, sameLadder = old && old.dataset.f === fid;
     const head = bwKids(el('header', 'bw-d-h'), [
       bwKids(el('div', 'bw-d-t'), [bwKids(el('h2', 'bw-d-name'), [document.createTextNode(f.name), bwStar(f)]), el('p', 'bw-d-sub', `${bwCap(bwWhat(r))} · ${f.g.game}${f.g.kick ? ' · ' + f.g.kick : ''}`)]),   // the line on the same line as the name (owner, Wed Dec 9)
-      bwKids(el('div', 'bw-tags'), [BW.sel.from === 'top' ? el('span', 'bw-tag', `${BW.sel.scope === 'same' ? 'Same game' : 'Across games'} No. ${BW.sel.i + 1}`) : null, el('span', 'bw-tag ' + st.cls, st.t), bwStarOf(f) ? el('span', 'bw-tag bw-tag-star', `★ +${Math.round(bwStarOf(f).margin * 100)}% over Kalshi’s line`) : null])]);
+      bwKids(el('div', 'bw-d-side'), [bwFinder(), bwKids(el('div', 'bw-tags'), [BW.sel.from === 'top' ? el('span', 'bw-tag', `${BW.sel.scope === 'same' ? 'Same game' : 'Across games'} No. ${BW.sel.i + 1}`) : null, el('span', 'bw-tag ' + st.cls, st.t), bwStarOf(f) ? el('span', 'bw-tag bw-tag-star', `★ +${Math.round(bwStarOf(f).margin * 100)}% over Kalshi’s line`) : null])])]);
     // Why?
     const w = (L.why || {})[`${f.pid}|${f.stat}`];
     const why = bwKids(el('aside', 'bw-why'), [el('h4', 'bw-mh', 'Why?')]);
@@ -236,7 +244,7 @@
       c.setAttribute('role', 'option'); c.setAttribute('aria-selected', String(i === cur)); c.tabIndex = -1;
       c.setAttribute('aria-label', `${bwWhat(x)}: ${bwPct(x.p)}, ${x.ask} cents, pays ${bwX(100 / x.ask)}${x.final ? ', final line' : ''}`);
       const bar = el('span', 'bw-r-bar'); const fill = el('i'); fill.style.height = Math.max(1, x.p * 100).toFixed(1) + '%'; bar.append(fill, el('em'));
-      c.append(el('span', 'bw-r-k', bwRk(x)), bar, el('b', null, bwPct(x.p)), bwKids(el('small'), [`${x.ask}¢`, el('br'), `pays ${bwX(100 / x.ask)}`]), el('span', 'bw-r-t', x.id === fid ? 'Model’s pick' : x.final ? 'Final' : ''));
+      c.append(el('span', 'bw-r-k', bwRk(x)), bar, el('b', null, bwPct(x.p)), bwKids(el('small'), [`${x.ask}¢`, el('br'), `pays ${bwX(100 / x.ask)}`]), el('span', 'bw-r-t', x.final ? (x.id === fid ? 'Model’s pick' : 'Final') : ''));
       track.append(c);
     });
     track.addEventListener('keydown', (e) => { const k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: rungs.length - 1 }[e.key]; if (k !== undefined) { e.preventDefault(); go(k, true); } });
@@ -248,6 +256,20 @@
       bwKids(el('span', null), [el('i', 'bw-sw is-in'), `Clears ${L.rules.bar}% at the low end`]), bwKids(el('span', null), [el('i', 'bw-sw is-out'), 'Under the bar']),
       bwKids(el('span', null), [el('i', 'bw-sw is-ref'), `${L.rules.bar}% bar`]), bwKids(el('span', null), [el('i', 'bw-sw is-proj'), 'Our projection: bear, base, bull'])]);
     const ladBox = bwKids(el('div', 'bw-d-lad'), [lad, legend]);
+    const { tk, locks } = bwTicketShop(L, fid, f);
+    box.replaceChildren(head, bwKids(el('div', 'bw-d-grid'), [ladBox, tk, locks, why]));
+    // our projection on the ladder, then keep the ladder where it was and glide the rung you're on into view
+    const t2 = box.querySelector('.bw-track');
+    requestAnimationFrame(() => {
+      if (!t2) return;
+      if (w) bwMarks(t2, rungs, w.proj);
+      const on = t2.querySelector('[aria-selected="true"]');
+      if (sameLadder && oldLeft != null) t2.scrollLeft = oldLeft;
+      if (on) t2.scrollTo({ left: Math.max(0, on.offsetLeft - (t2.clientWidth - on.offsetWidth) / 2), behavior: sameLadder && keepScroll && !bwReduce() ? 'smooth' : 'auto' });
+    });
+  }
+  // Your Ticket and Lock Shopping, shared by the ladder view and the no-ladder view (Sun Dec 13)
+  function bwTicketShop(L, fid, f) {
     // Your Ticket and Lock Shopping (owner, Thu Dec 10): add or remove any of the week's final lines as locks, no limit; the ticket lists
     // every leg and its four numbers follow the ladder and the locks
     const legs = BW.sel.legs.map((id) => bwCur(id)).filter(Boolean);
@@ -260,22 +282,22 @@
       const l = bwCur(id); if (!l) return;
       const li = el('li', id === fid ? 'is-focus' : null); li.dataset.id = id;
       const txt = [bwKids(el('span', 'bw-lk-1'), [bwNm(l), el('span', null, bwWhat(l))]), el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.card ? (l.draft ? ' · Lines page, early draft' : ' · Lines page') : ''}`)];
-      if (id === fid) li.append(bwKids(el('span', 'bw-tk-l'), txt), el('span', 'bw-tk-on', 'On the ladder'));
-      else {
-        const nm = l.card ? bwKids(el('span', 'bw-tk-l'), txt) : bwKids(bwBtn('bw-tk-l', null, () => view(id)), txt);
-        if (!l.card) nm.setAttribute('aria-label', `Show the ladder for ${l.name}, ${bwWhat(l)}`);
-        const x = bwBtn('bw-x', '×', () => bwToggle(id, 'tk')); x.setAttribute('aria-label', `Remove ${l.name}, ${bwWhat(l)}, from your ticket`);
-        li.append(nm, x);
-      }
+      // every leg can come off (Sun Dec 13); the one on the ladder says so, and removing it moves the ladder to the next leg
+      if (id === fid) txt[1].append(el('span', 'bw-tk-on', ' · on the ladder'));
+      const nm = l.card || id === fid ? bwKids(el('span', 'bw-tk-l'), txt) : bwKids(bwBtn('bw-tk-l', null, () => view(id)), txt);
+      if (!l.card && id !== fid) nm.setAttribute('aria-label', `Show the ladder for ${l.name}, ${bwWhat(l)}`);
+      const x = bwBtn('bw-x', '×', () => bwToggle(id, 'tk')); x.setAttribute('aria-label', `Remove ${l.name}, ${bwWhat(l)}, from your ticket`);
+      li.append(nm, x);
       tl.append(li);
     });
     const tdl = el('dl', 'bw-tk-dl');
     [['Price together', Math.round(cost * 100) + '¢', ''], ['Pays', bwX(1 / cost), ''], ['Value at that price', bwEv(ev), ev < 0 ? 'is-neg' : '']].forEach(([k, v, c]) => tdl.append(bwKids(el('div', c || null), [el('dt', null, k), el('dd', null, v)])));
-    const tk = bwKids(el('div', 'bw-ticket'), [bwKids(el('div', 'bw-tk-h'), [el('h4', 'bw-mh', 'Your Ticket'), bwK(legs.length === 1 ? '1 leg' : `${legs.length} legs`)]), tl,
-      bwKids(el('div', 'bw-tk-sum'), [el('span', null, legs.length === 1 ? 'Chance it comes in' : 'Chance all legs come in'), el('b', null, bwPct(jp))]), tdl,
-      moved ? bwBtn('bw-reset', 'Back to the model’s ticket', () => { BW.sel.legs = BW.sel.orig.slice(); BW.sel.legs.forEach((id) => { BW.rung[id] = id; }); if (!BW.sel.legs.includes(BW.sel.focus)) BW.sel.focus = BW.sel.orig[0]; bwDetail(true); }) : null]);
+    const tk = bwKids(el('div', 'bw-ticket'), [bwKids(el('div', 'bw-tk-h'), [el('h4', 'bw-mh', 'Your Ticket'), bwK(legs.length === 1 ? '1 leg' : `${legs.length} legs`)]),
+      ...(legs.length ? [tl, bwKids(el('div', 'bw-tk-sum'), [el('span', null, legs.length === 1 ? 'Chance it comes in' : 'Chance all legs come in'), el('b', null, bwPct(jp))]), tdl]
+        : [el('p', 'bw-tk-empty', 'Your ticket is empty. Add final lines from Lock Shopping, or find a player and open his ladder.')]),
+      moved ? bwBtn('bw-reset', 'Back to the model’s ticket', () => { BW.sel.legs = BW.sel.orig.slice(); BW.sel.legs.forEach((id) => { BW.rung[id] = id; }); if (!BW.sel.legs.includes(BW.sel.focus)) BW.sel.focus = BW.sel.orig.find((x) => !String(x).startsWith('C:')) || null; bwDetail(true); }) : null]);
     // the week's finals from both lists: the Lines page's (the card, at its number) and Bolder Wedge's (the simulation's), not the ladder in view
-    const onLadder = (l) => l.pid === f.pid && l.stat === f.stat && l.side === f.side;
+    const onLadder = (l) => !!f && l.pid === f.pid && l.stat === f.stat && l.side === f.side;
     const pool = [...(L.finals || []).filter((id) => id !== fid).map((id) => ({ id, src: 'bolder' })),
       ...(L.card || []).filter((c) => c.id && bwLine('C:' + c.id)).map((c) => ({ id: 'C:' + c.id, src: 'card' }))]
       .map((x) => Object.assign(x, { l: BW.sel.legs.includes(x.id) ? bwCur(x.id) : bwLine(x.id) })).filter((x) => x.l && !(x.src === 'card' && onLadder(x.l)));
@@ -290,7 +312,7 @@
     if (srcs.length > 1) ctl.append(bwKids(el('div', 'bw-ctl-i'), [bwK('Finals'),
       bwSeg('Finals from', [['both', 'All'], ['card', 'Lines page'], ['bolder', 'Bolder Wedge']], BW.src, (v) => { BW.src = v; BW.shopN = 8; bwDetail(true); })]));
     if (games.length > 1) ctl.append(bwKids(el('div', 'bw-ctl-i'), [bwK('Games'),
-      bwSeg('Games', [['all', 'All games'], ...(games.includes(f.g.game) ? [[f.g.game, f.g.game]] : [])], BW.shop, (v) => { BW.shop = v; BW.shopN = 8; bwDetail(true); })]));
+      bwSeg('Games', [['all', 'All games'], ...(f && games.includes(f.g.game) ? [[f.g.game, f.g.game]] : [])], BW.shop, (v) => { BW.shop = v; BW.shopN = 8; bwDetail(true); })]));
     if (ctl.childNodes.length) locks.append(ctl);
     const ul = el('ul', 'bw-shop-list');
     shown.slice(0, BW.shopN).forEach(({ id, l, src }) => {
@@ -298,26 +320,75 @@
       const li = el('li', on ? 'is-on' : null); li.dataset.id = id;
       const b = bwBtn('bw-add', on ? 'Remove' : 'Add', () => bwToggle(id, 'shop')); b.setAttribute('aria-pressed', String(on));
       b.setAttribute('aria-label', `${on ? 'Remove' : 'Add'} ${l.name}, ${bwWhat(l)}, ${on ? 'from' : 'to'} your ticket`);
-      li.append(bwKids(el('span', 'bw-lk-t'), [bwKids(el('span', 'bw-lk-1'), [bwNm(l), el('span', null, bwWhat(l))]),
+      const lk = l.lad ? bwBtn('bw-lk-t bw-lk-go', null, () => bwOpenLadder(l.lad, l.card ? l.bid : l.id)) : el('span', 'bw-lk-t');
+      if (l.lad) lk.setAttribute('aria-label', `Open the ladder for ${l.name}, ${bwWhat(l)}`);
+      li.append(bwKids(lk, [bwKids(el('span', 'bw-lk-1'), [bwNm(l), el('span', null, bwWhat(l))]),
         el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.g.kick ? ' · ' + l.g.kick : ''} · ${src === 'card' ? (l.draft ? 'Lines page, early draft' : 'Lines page') : l.alsoCard ? 'Bolder Wedge and Lines page' : 'Bolder Wedge'}`)]), b);
       ul.append(li);
     });
     if (shown.length) locks.append(ul); else if (pool.length) locks.append(bwEmpty(BW.star ? 'No other overperformer’s final line fits these filters. Turn off “Overperformers only” at the top to see every final line.' : 'No final line fits these filters.'));
     if (shown.length > BW.shopN) locks.append(bwBtn('bw-more bw-shop-more', `Show ${Math.min(8, shown.length - BW.shopN)} more of ${shown.length}`, () => { BW.shopN += 8; bwDetail(true); }));
-    box.replaceChildren(head, bwKids(el('div', 'bw-d-grid'), [ladBox, tk, locks, why]));
-    // our projection on the ladder, then keep the ladder where it was and glide the rung you're on into view
-    const t2 = box.querySelector('.bw-track');
-    requestAnimationFrame(() => {
-      if (!t2) return;
-      if (w) bwMarks(t2, rungs, w.proj);
-      const on = t2.querySelector('[aria-selected="true"]');
-      if (sameLadder && oldLeft != null) t2.scrollLeft = oldLeft;
-      if (on) t2.scrollTo({ left: Math.max(0, on.offsetLeft - (t2.clientWidth - on.offsetWidth) / 2), behavior: sameLadder && keepScroll && !bwReduce() ? 'smooth' : 'auto' });
-    });
+    return { tk, locks };
+  }
+  // the player view with no ladder in it: every leg came off, or only Lines-page legs are left
+  function bwDetailNoLadder(box, L) {
+    const head = bwKids(el('header', 'bw-d-h'), [bwKids(el('div', 'bw-d-t'), [el('h2', 'bw-d-name', 'Find a player'),
+      el('p', 'bw-d-sub', 'Type a name to open his ladder on Kalshi, with our chance on every rung.')])]);
+    const lad = bwKids(el('div', 'bw-d-lad bw-d-find'), [bwFinder(true)]);
+    const { tk, locks } = bwTicketShop(L, null, null);
+    box.hidden = false;
+    box.replaceChildren(head, bwKids(el('div', 'bw-d-grid'), [lad, tk, locks, bwKids(el('aside', 'bw-why'), [el('h4', 'bw-mh', 'Why?'), bwEmpty('Open a player’s ladder to see why.')])]));
+  }
+  // any player's ladder (owner, Sun Dec 13): a name search over every ladder Kalshi lists this week
+  function bwLadders() {
+    const L = bwL(), out = [];
+    L.games.forEach((g) => Object.keys(g.ladders || {}).forEach((k) => { const l = bwLine(k); if (l) out.push(l); }));
+    return out;
+  }
+  function bwFinder(big) {
+    const wrap = el('div', 'bw-find' + (big ? ' is-big' : ''));
+    const id = 'bw-find-' + (big ? 'b' : 's');
+    const lab = el('label', 'bw-find-l', 'Find any player’s ladder'); lab.htmlFor = id;
+    const inp = el('input'); inp.type = 'search'; inp.id = id; inp.placeholder = 'Player name'; inp.autocomplete = 'off'; inp.spellcheck = false;
+    const res = el('ul', 'bw-find-r'); res.setAttribute('aria-label', 'Matching ladders');
+    const draw = () => {
+      const q = inp.value.trim().toLowerCase();
+      if (q.length < 2) { res.replaceChildren(); return; }
+      const hits = bwLadders().filter((l) => l.name.toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name) || a.stat.localeCompare(b.stat)).slice(0, 10);
+      if (!hits.length) { res.replaceChildren(el('li', 'bw-find-none', 'No ladder for that name this week.')); return; }
+      res.replaceChildren(...hits.map((l) => {
+        const b = bwBtn('bw-find-i', null, () => bwOpenLadder(l.lad || l.id));
+        b.append(bwNm(l), el('span', null, `${BW_STAT[l.stat] || l.stat}${l.side === 'No' ? ', under' : ''}`), el('small', null, `${l.g.game} · ${bwWhat(l)} ${bwPct(l.p)}`));
+        return bwKids(el('li'), [b]);
+      }));
+    };
+    inp.addEventListener('input', draw);
+    wrap.append(lab, inp, res);
+    return wrap;
+  }
+  // open a ladder: it goes on your ticket as the leg on the ladder (a Lines-page leg for the same line makes way for it)
+  function bwOpenLadder(key, rung) {
+    if (!bwLine(key)) return;
+    const k = bwLine(key);
+    if (!BW.sel) { if (!bwSelect([key], 'find', 0)) return; }
+    else {
+      BW.sel.legs = BW.sel.legs.filter((id) => { const x = bwLine(id); return !(x && x.card && x.pid === k.pid && x.stat === k.stat && x.side === k.side); });
+      if (!BW.sel.legs.includes(key)) BW.sel.legs.push(key);
+      BW.sel.focus = key;
+      BW.sel.from = 'find';   // no longer the posted parlay, so its tag goes
+    }
+    BW.rung[key] = rung && bwLine(rung) ? rung : (BW.rung[key] || key);
+    bwDetail(); bwScrollTo('#bw-detail');
   }
   // add or remove a lock; the row you used stays under the pointer and keeps the keyboard focus while the ticket grows or shrinks
   function bwToggle(id, where) {
-    if (!BW.sel || id === BW.sel.focus) return;
+    if (!BW.sel) return;
+    if (id === BW.sel.focus) {   // the ladder moves to the next leg that has one
+      BW.sel.legs = BW.sel.legs.filter((x) => x !== id);
+      BW.sel.focus = BW.sel.legs.find((x) => { const l = bwLine(x); return l && !l.card; }) || null;
+      bwDetail(true); const fb = $('#bw-detail .bw-tk-legs .bw-x') || $('#bw-detail .bw-find input'); if (fb) fb.focus({ preventScroll: true });
+      return;
+    }
     const sel = `#bw-detail .${where === 'tk' ? 'bw-tk-legs' : 'bw-shop-list'} li[data-id="${id}"]`, before = $(sel), y0 = before ? before.getBoundingClientRect().top : null;
     const i = BW.sel.legs.indexOf(id);
     if (i >= 0) BW.sel.legs.splice(i, 1); else { BW.sel.legs.push(id); BW.rung[id] = BW.rung[id] || id; }

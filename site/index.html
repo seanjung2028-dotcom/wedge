@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="wg.css?v=b006fb9bb53b">
+<link rel="stylesheet" href="wg.css?v=291608153f4f">
 <style>
 :root{--color-bg:#ffffff;--color-fg:#1f1e1d;--color-fg-muted:#6b6a68;--color-border-line:#e5e3df;--color-panel:#faf9f7;--color-ok:#2e7d4f;--color-warn:#b26a00;--color-bad:#c0392b;
 --cds-border:#dedcd8;--cds-chart-grid:#ecebe8;--cds-chart-muted:#c9c7c2;--cds-chart-reference:#8a8883;--cds-chart-status-critical:#d0453a;--cds-surface-popover:#fff;--cds-text-secondary:#6b6a68;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--cds-dur-slow:.2s;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-size-heading:18px;--cds-font-size-title:26px;--cds-font-weight-medium:500;
@@ -24,7 +24,7 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
 #wz-boot-sub{color:#9a9890;font-weight:400;font-size:13px;min-height:1.4em}
 </style>
 <script src="vendor/d3.min.js?v=6d64bd2f0944"></script>
-<script src="runtime.js?v=ee299c01fee4"></script>
+<script src="runtime.js?v=c805d6fdae5a"></script>
 </head>
 <body>
 <div id="wz-boot" role="status"><div id="wz-boot-msg">Loading this week’s card…</div><div id="wz-boot-sub"></div></div>
@@ -1260,10 +1260,10 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
 </div>
 <script>
 window.WEDGE_PREVIEWS = {"research": "assets/locked/research.webp?v=6febb50c1a", "final": "assets/locked/final.webp?v=204c386dc5", "bolder": "assets/locked/bolder.webp?v=76d00a9604", "thesis": "assets/locked/thesis.webp?v=19a64e136b", "charts": "assets/locked/charts.webp?v=a29f21772c", "analysts": "assets/locked/analysts.webp?v=1f50ea298c", "results": "assets/locked/results.webp?v=24acf89c96", "nba": "assets/locked/nba.webp?v=c8d10ede34", "nba-charts": "assets/locked/nba-charts.webp?v=5faf70cb68", "nba-results": "assets/locked/nba-results.webp?v=f4aca3bc49"};
-window.WEDGE_LAD = ["/p/t2/bde2366c760fc39c/ladder.js", "data/ladder-public.js?v=86e88d45a96c"];
-var WG_BOOT = {"pub": "data/public.json?v=14b38505c8c9", "t1": "/p/t1/49d5ee4d03b8a159/data.json", "fin": ["/p/t2/bde2366c760fc39c/final.js", "data/final-public.js?v=30571d2544b8"], "brain": ["/p/t2/bde2366c760fc39c/brain.js", "data/brain-public.js?v=74bf92de2b06"], "lad": ["/p/t2/bde2366c760fc39c/ladder.js", "data/ladder-public.js?v=86e88d45a96c"], "wg": "wg.js?v=fb2e15929c96", "at": "2026-12-13T12:59:48.255Z"};
+window.WEDGE_LAD = ["/p/t2/c82ca1d0403c503a/ladder.js", "data/ladder-public.js?v=86e88d45a96c"];
+var WG_BOOT = {"pub": "data/public.json?v=6cf31342152e", "t1": "/p/t1/49d5ee4d03b8a159/data.json", "fin": ["/p/t2/c82ca1d0403c503a/final.js", "data/final-public.js?v=30571d2544b8"], "brain": ["/p/t2/c82ca1d0403c503a/brain.js", "data/brain-public.js?v=74bf92de2b06"], "lad": ["/p/t2/c82ca1d0403c503a/ladder.js", "data/ladder-public.js?v=86e88d45a96c"], "wg": "wg.js?v=405563b017b0", "at": "2026-12-13T12:59:48.255Z"};
 (function () {   // stale-copy check (Mon Dec 7): a wrong wg.css gets a fresh copy at once; a wrong wg.js reloads the page once with a fresh copy
-  var BID = 'ca0158fe29ed', css = "wg.css?v=b006fb9bb53b";
+  var BID = '41db834fc160', css = "wg.css?v=291608153f4f";
   try {
     if (getComputedStyle(document.documentElement).getPropertyValue('--wg-build').replace(/["'\s]/g, '') !== BID) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css + '&r=' + BID; document.head.appendChild(l); }
     var bust = sessionStorage.getItem('wg-bust') === BID; if (bust) WG_BOOT.wg += '&r=' + BID;

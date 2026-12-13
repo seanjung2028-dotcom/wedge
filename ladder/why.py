@@ -47,9 +47,10 @@ def facts(out, week):
     season = 2026
     want = {}
     for g in out['games']:
-        fin = set(g['ladders'].keys())
-        for l in g['lines']:
-            if l['id'] in fin: want[(l['pid'], l['stat'])] = (g, l)
+        fin = set(g['ladders'].keys())   # every ladder's key rung (since Sun Dec 13, every player's ladder), finals first
+        finals = {l['id'] for l in g['lines'] if l.get('final')}
+        for l in sorted(g['lines'], key=lambda l: l['id'] not in finals):
+            if l['id'] in fin and (l['pid'], l['stat']) not in want: want[(l['pid'], l['stat'])] = (g, l)
     why, cache = {}, {}
     for (pid, stat), (g, l) in want.items():
         col, vol = COL[stat]
@@ -167,12 +168,23 @@ def apply(out, week):
     return out
 
 
+SITE_DROP = ('p_raw', 'mean', 'med', 'p10', 'p90', 'mk', 'p_model', 'lo_model', 'hi_model', 'game_site', 'pos')
+
+
+def site_js(out):
+    """The page's copy (v2/out/ladder.js): the same data without the line fields the page never reads (Sun Dec 13, when every player's
+    ladder made the file 4.6 MB); ladder/out/ladder_w<week>.json keeps everything."""
+    o = dict(out)
+    o['games'] = [{**g, 'lines': [{k: v for k, v in l.items() if k not in SITE_DROP} for l in g['lines']]} for g in out['games']]
+    return 'window.WZ_LADDER=' + json.dumps(o, ensure_ascii=False, separators=(',', ':'), default=float) + ';\n'
+
+
 if __name__ == '__main__':
     week = int(sys.argv[1])
     out = json.load(open(W + f'ladder/out/ladder_w{week}.json'))
     out = apply(out, week)
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), default=float)
     open(W + f'ladder/out/ladder_w{week}.json', 'w').write(js)
-    open(W + 'v2/out/ladder.js', 'w').write('window.WZ_LADDER=' + js + ';\n')
+    open(W + 'v2/out/ladder.js', 'w').write(site_js(out))
     print('why', len(out['why']), 'top', out['top'], 'cross', out['top_cross'], 'same', out['top_same'], 'card', len(out['card']), sum(1 for c in out['card'] if c['id']), 'bytes', len(js))
     for k, v in list(out['why'].items())[:2]: print(k, json.dumps(v)[:900])

@@ -248,6 +248,31 @@
   .bx #bolder .bw-starname:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
   .bx #bolder .bw-tag-star { color: var(--bw-g); border-color: var(--bw-g); }
   .bx #bolder .bw-starfilter { margin-top: 14px; }
+  /* round 38 (Sun Dec 13): find any player's ladder; every ticket leg can come off */
+  .bx #bolder .bw-d-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .bx #bolder .bw-find { position: relative; width: min(320px, 100%); }
+  .bx #bolder .bw-find-l { display: block; margin-bottom: 6px; font: 400 10.5px/1.2 var(--bx-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bw-mu); }
+  .bx #bolder .bw-find input { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #000; border-radius: 0; background: #fff; font: 400 15px/1.2 var(--bx-sans); color: #000; }
+  .bx #bolder .bw-find input:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  .bx #bolder .bw-find-r { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; top: 100%; z-index: 5; background: #fff; border: 1px solid #000; border-top: 0; max-height: 360px; overflow-y: auto; }
+  .bx #bolder .bw-find-r:empty { display: none; }
+  .bx #bolder .bw-find.is-big { width: 100%; max-width: 560px; }
+  .bx #bolder .bw-find.is-big .bw-find-r { position: static; }
+  .bx #bolder .bw-find-i { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 9px 12px; cursor: pointer; border-top: 1px solid var(--bw-hair); }
+  .bx #bolder .bw-find-r li:first-child .bw-find-i { border-top: 0; }
+  .bx #bolder .bw-find-i:hover, .bx #bolder .bw-find-i:focus-visible { background: var(--bw-tint); }
+  .bx #bolder .bw-find-i b { font-size: 15px; }
+  .bx #bolder .bw-find-i > span { margin-left: 8px; font-size: 14px; color: var(--bw-mu); }
+  .bx #bolder .bw-find-i small { display: block; margin-top: 3px; font: 400 11px/1.2 var(--bx-mono); color: var(--bw-mu); }
+  .bx #bolder .bw-find-none { padding: 10px 12px; font-size: 14px; color: var(--bw-mu); }
+  .bx #bolder .bw-d-find { padding-top: 8px; }
+  .bx #bolder button.bw-lk-go { all: unset; box-sizing: border-box; display: block; min-width: 0; cursor: pointer; }
+  .bx #bolder button.bw-lk-go:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .bx #bolder button.bw-lk-go:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  .bx #bolder .bw-tk-l small .bw-tk-on { font: inherit; letter-spacing: inherit; text-transform: none; color: #000; font-weight: 600; text-align: left; }
+  .bx #bolder .bw-tk-empty { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid #000; font-size: 15px; line-height: 1.45; color: var(--bw-mu); }
+  @media (max-width: 700px) { .bx #bolder .bw-d-side { align-items: stretch; } .bx #bolder .bw-find { width: 100%; } }
+
   .bx #bolder .bw-starfilter:empty { display: none; }
 
   @media (max-width: 1100px) {
