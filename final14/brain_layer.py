@@ -185,10 +185,10 @@ def interaction(plays):
     return out or ['The lines here don’t share a single failure path.']
 
 # ==== Week 14 research (Independent Sports Research v1, game first) ========================================================
-ESPN = {'t': 'ESPN NFL injuries, Sun Dec 13 12:03 AM CT (final designations for Sunday and Monday, with Saturday’s roster moves)', 'u': INJ_URL}
+ESPN = {'t': 'ESPN NFL injuries, Sun Dec 13 6:56 AM CT (final designations, Saturday’s roster moves and Sunday-morning reports)', 'u': INJ_URL}
 NFLV = {'t': 'nflverse player stats, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
 SNAP = {'t': 'nflverse snap counts, 2026 Weeks 1–13', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/snap_counts'}
-WX = {'t': 'Open-Meteo kickoff forecast, Sun Dec 13, 12:03 AM CT', 'u': 'https://open-meteo.com/'}
+WX = {'t': 'Open-Meteo kickoff forecast, Sun Dec 13, 6:56 AM CT', 'u': 'https://open-meteo.com/'}
 def _r(notes, src, decision=None, why=None):
     d = {'notes': notes, 'src': src}
     if decision: d['decision'] = decision; d['why'] = why
@@ -517,4 +517,48 @@ RESEARCH.update({
         '0 and 2 in two of his last three.',
         'Against it: under 10 in only 4 of his 7 games, with 18, 13 and 18 in three of his last five.'],
         [ESPN, NFLV, SNAP], 'Pass', 'Research pass: under 10 rushing yards in only 4 of 7 games, with 18, 13 and 18 in three of his last five.'),
+})
+
+
+# ---- Sunday-morning reports (Sun Dec 13, 6:56 AM CT): D'Andre Swift (knee) is not expected to play and Jahmyr Gibbs (ankle) is unlikely to
+# play (both still listed questionable; the injury table now counts them as doubtful); Brock Bowers, Josh Jacobs, Kyle Pitts Sr., Deebo Samuel Sr.
+# and Mike Evans are expected to play. These entries replace the earlier ones for the same lines.
+RESEARCH.update({
+    ('CHI @ MIA', 'D\'Andre Swift under 70 rushing yards (No)'): _r([
+        'Under 70 in 9 of 12 games.',
+        'He is not expected to play (knee), per Sunday-morning reports; the line would be void, so it comes off the card.'],
+        [ESPN, NFLV], 'Pass', 'Research pass: not expected to play (knee), per Sunday-morning reports.'),
+    ('CHI @ MIA', 'Kyle Monangai under 80 rushing yards (No)'): _r([
+        'Under 80 in 5 of 7 games.',
+        'Against it: Swift is not expected to play, so Monangai leads the backfield for a 15.5-point favorite; he had 146 on 30 carries the last time he did.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: with Swift not expected to play, Monangai leads the backfield for a 15.5-point favorite.'),
+    ('CHI @ MIA', 'Kyle Monangai under 90 rushing yards (No)'): _r([
+        'Under 90 in 5 of 7 games.',
+        'Against it: Swift is not expected to play, so Monangai leads the backfield for a 15.5-point favorite; he had 146 on 30 carries the last time he did.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: with Swift not expected to play, Monangai leads the backfield for a 15.5-point favorite.'),
+    ('LAC @ LV', 'Michael Mayer 2+ receptions (Yes)'): _r([
+        '2+ in 10 of 12 games.',
+        'Against it: Brock Bowers (ankle) is expected to return today, which takes targets from the second tight end.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: Brock Bowers is expected to return, which takes targets from Mayer.'),
+    ('TEN @ DET', 'Amon-Ra St. Brown 60+ receiving yards (Yes)'): _r([
+        '60+ in 9 of 12 games, and in four of his last five (86, 98, 146, 61) on 5–10 targets, indoors; with Jahmyr Gibbs unlikely to play, more of Detroit’s offense runs through him.',
+        'Against it: 37 in Week 11, and a 10-point lead can slow Detroit’s passing late.'], [ESPN, NFLV, SNAP]),
+    ('CHI @ MIA', 'Kyle Monangai under 100 rushing yards (No)'): _r([
+        'Under 100 in 6 of 7 games.',
+        'Against it: Swift is not expected to play, so Monangai leads the backfield for a 15.5-point favorite; he had 146 on 30 carries the last time he did.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: with Swift not expected to play, Monangai leads the backfield for a 15.5-point favorite.'),
+    ('CHI @ MIA', 'Salvon Ahmed under 40 rushing yards (No)'): _r([
+        '25 and 33 in two of his three games, at 12–16% of the snaps.',
+        'Against it: with Swift not expected to play he moves up to the second back for a 15.5-point favorite, and he had 50 in Week 12 on 3 carries.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: with Swift not expected to play, Ahmed moves up to the second back for a 15.5-point favorite.'),
+    ('LAC @ LV', 'Michael Mayer 15+ receiving yards (Yes)'): _r([
+        '3–5 targets a game while Brock Bowers was out.',
+        'Against it: Bowers (ankle) is expected to return today, which takes targets from the second tight end.'],
+        [ESPN, NFLV, SNAP], 'Pass', 'Research pass: Brock Bowers is expected to return, which takes targets from Mayer.'),
+    ('HOU @ WSH', 'Jayden Daniels under 40 rushing yards (No)'): _r([
+        'Under 40 in 7 of 10 games, and 4–28 in three of his last four; he practiced fully this week and has no designation.',
+        'Against it: 55 in Week 11, and he left last week’s game early (17% of the snaps), so his recent numbers are short ones.'], [ESPN, NFLV, SNAP]),
+    ('LAR @ SF', 'Kyren Williams under 30 receiving yards (No)'): _r([
+        'Under 30 in 10 of 12 games, and 1–19 in each of his last five on 2–5 targets.',
+        'Against it: with Davante Adams out, the Rams have fewer receivers to throw to.'], [ESPN, NFLV, SNAP]),
 })

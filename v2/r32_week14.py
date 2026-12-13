@@ -5,8 +5,8 @@ Wed Dec 9, 6:15 AM: re-pull; the Sunday and Monday games now have yards, passing
 Thursday's game has its research pass on Monday's estimated practice reports; final designations come Wednesday.
 History stays as written: the record's weeks, the rules' start dates and the Bolder Wedge test window (KEEP)."""
 import re
-CHK = 'Sun Dec 13 at 12:02 AM CT'
-INJ = 'Sun Dec 13 at 12:03 AM CT'
+CHK = 'Sun Dec 13 at 6:59 AM CT'
+INJ = 'Sun Dec 13 at 6:56 AM CT'
 KEEP = ['Since Week 10 (v6)', 'Weeks 7–11', 'Weeks 7-11', 'Sunday of Week 12', 'Week 12 Sunday', 'Wednesday–Friday of Week 12', 'Weeks 1–10, 12, 13',
         'every 2026 game through Week 13', 'from Week 13 Monday', 'Week 13 Monday', 'Monday of Week 13']
 
@@ -23,9 +23,9 @@ def apply(s, js):
     jr("{ week: 13, game:", "{ week: 14, game:", 2)
     i = s.index('Kalshi prices checked Mon Dec 7 at 8:02 AM CT for Monday’s DAL @ SEA;'); j = s.index('Monday’s on Saturday’s.', i) + len('Monday’s on Saturday’s.')
     s = s[:i] + (f"Kalshi prices checked {CHK}. Thursday’s MIN @ NE is final and graded (MIN 10, NE 9); the Sunday and Monday games have every ladder. "
-                 "Sunday’s and Monday’s cards have their research pass on the final injury designations, re-checked overnight against Saturday’s roster moves. Week 13 is closed: every game is graded.") + s[j:]
+                 "Sunday’s and Monday’s cards have their research pass on the final injury designations, re-checked Sunday morning: D’Andre Swift is not expected to play and Jahmyr Gibbs is unlikely to; Brock Bowers, Josh Jacobs, Kyle Pitts Sr., Deebo Samuel Sr. and Mike Evans are expected to play; Parker Washington is out Monday. Week 13 is closed: every game is graded.") + s[j:]
     sr("Injury designations: ESPN, Mon Dec 7 at 8:02 AM CT (final designations: Friday for Sunday’s games, Saturday for Monday’s; game-day reports and Sunday night's inactives); lines for players ruled out are off the board.",
-       f"Injury designations: ESPN, {INJ} (final designations for Sunday and Monday, with Saturday’s roster moves); lines for players ruled out are off the board.")
+       f"Injury designations: ESPN, {INJ} (final designations, Saturday’s roster moves and Sunday-morning reports); lines for players ruled out are off the board.")
     out = []
     for v in (s, js):
         for i_, k in enumerate(KEEP): v = v.replace(k, f'@@K{i_}@@')

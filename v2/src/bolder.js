@@ -3,7 +3,7 @@
   // two locks each, ranked only by the chance all legs come in). "Learn more" opens the player view: the name; Why? (three dropdowns) beside
   // the ladder, with our bear/base/bull projection in green; Your Ticket beside the ladder; Lock Shopping (add or remove any of the week's
   // final lines, no limit) beside Why?. Then more combinations, every line at 70%+, how it works, and the four numbers at the very bottom.
-  const BW = { sel: null, rung: {}, legs: 2, scope: 'same', sort: 'p', pool: 'top', more: 6, shop: 'all', shopN: 8, src: 'both' };   // combinations open on two legs (This week… shows the three-leg ones)
+  const BW = { sel: null, rung: {}, legs: 2, scope: 'same', sort: 'p', pool: 'top', more: 6, shop: 'all', shopN: 8, src: 'both', star: false };   // star: the Overperformers-only filter (owner, Sun Dec 13)   // combinations open on two legs (This week… shows the three-leg ones)
   const BW_TB = { cross: ['Across games', 'Legs from more than one game. Games play out on their own, so their chances multiply.'],
     same: ['Same game', 'Every leg from one game. Legs in a game rise and fall together, and our simulation counts that.'] };
   const bwL = () => window.WZ_LADDER || null;
@@ -51,7 +51,19 @@
     return e;
   }
   const bwNm = (l) => bwKids(el('b'), [document.createTextNode(l.name), bwStar(l)]);
+  // Overperformers only (owner, Sun Dec 13): one switch for the whole page. On, This week… shows the highest-chance parlays that include a
+  // starred player, Combinations keep only parlays with one, and Every line and Lock Shopping keep only the starred players' lines.
+  const bwHasStar = (ids) => ids.some((id) => bwStarOf(bwLine(id)));
+  function bwStarFilter() {
+    const box = $('#bolder .bw-starfilter'), L = bwL(); if (!box || !L) return;
+    if (!(L.stars || []).length) { BW.star = false; box.replaceChildren(); return; }
+    box.replaceChildren(bwKids(el('div', 'bw-ctl-i'), [bwK('Players'), bwSeg('Players', [['all', 'All players'], ['star', '★ Overperformers only']], BW.star ? 'star' : 'all', (v) => {
+      BW.star = v === 'star'; BW.more = 6; BW.shopN = 8;
+      bwTop(); bwCombos(); bwPool(); if (BW.sel) bwDetail(true);
+    })]));
+  }
   function bwStarKey() {
+    bwStarFilter();
     const p = $('#bolder .bw-starkey'), L = bwL(); if (!p || !L) return;
     const S = L.stars || [];
     if (!S.length) { p.replaceChildren(el('span', 'bw-star', '★'), document.createTextNode(' Overperformers: none this week yet. No Bolder Wedge pick’s base projection beats Kalshi’s line by 10% or more.')); return; }
@@ -125,7 +137,7 @@
     const L = bwL();
     if (!L || L.locked || !L.games) { root.replaceChildren(bwEmpty(L && L.locked ? 'Bolder Wedge is for members. Sign in, or see Membership for a plan.' : 'Bolder Wedge didn’t load. Reload the page to try again.')); return; }
     if (!L.games.length) { root.replaceChildren(bwEmpty('No game is open right now. The next slate posts when its lines do.')); return; }
-    const week = el('section', 'bw-sec bw-week'); week.append(bwKids(el('div', 'bw-week-h'), [el('h3', 'bw-mh', 'This week…'), el('p', 'bw-starkey')]), bwTopBlock('cross'), bwTopBlock('same'));
+    const week = el('section', 'bw-sec bw-week'); week.append(bwKids(el('div', 'bw-week-h'), [el('h3', 'bw-mh', 'This week…'), el('p', 'bw-starkey'), el('div', 'bw-starfilter')]), bwTopBlock('cross'), bwTopBlock('same'));
     const det = el('section', 'bw-sec bw-detail'); det.id = 'bw-detail'; det.hidden = !BW.sel;
     root.replaceChildren(week, det, bwComboSec(), bwPoolSec(), bwMethodSec(L), bwStatus(L),
       bwKids(el('div', 'bw-fine'), [el('p', null, `Prices: Kalshi asks, ${L.at}. Chances are our model’s estimates, not promises; a parlay’s price here is its legs bought together. 21+. Gambling problem? Call 1-800-GAMBLER.`)]));
@@ -155,7 +167,8 @@
   }
   // across games and same game, listed apart (owner, Thu Dec 10); each is the three highest-chance 3-leg parlays of its kind in the week
   function bwTops() {
-    const L = bwL(), by = (s) => L[s === 'cross' ? 'top_cross' : 'top_same'] || (L.combos || []).filter((c) => c.n === 3 && c.scope === s).sort((a, b) => b.p - a.p).slice(0, 3).map((c) => c.legs);
+    const L = bwL(), by = (s) => (BW.star ? (L.combos || []).filter((c) => c.n === 3 && c.scope === s && bwHasStar(c.legs)).sort((a, b) => b.p - a.p).slice(0, 3).map((c) => c.legs)
+      : L[s === 'cross' ? 'top_cross' : 'top_same'] || (L.combos || []).filter((c) => c.n === 3 && c.scope === s).sort((a, b) => b.p - a.p).slice(0, 3).map((c) => c.legs));
     return L ? { cross: by('cross'), same: by('same') } : { cross: [], same: [] };
   }
   function bwTopBlock(s) {
@@ -270,7 +283,7 @@
     if (BW.src !== 'both' && !srcs.includes(BW.src)) BW.src = 'both';
     const games = [...new Set(pool.map((x) => x.l.g.game))];
     if (BW.shop !== 'all' && !games.includes(BW.shop)) BW.shop = 'all';
-    const shown = pool.filter((x) => (BW.shop === 'all' || x.l.g.game === BW.shop) && (BW.src === 'both' || x.src === BW.src)).sort((a, b) => b.l.p - a.l.p || a.l.ask - b.l.ask);
+    const shown = pool.filter((x) => (BW.shop === 'all' || x.l.g.game === BW.shop) && (BW.src === 'both' || x.src === BW.src) && (!BW.star || bwStarOf(x.l))).sort((a, b) => b.l.p - a.l.p || a.l.ask - b.l.ask);
     const locks = bwKids(el('div', 'bw-locks bw-shop'), [bwKids(el('div', 'bw-shop-h'), [el('h4', 'bw-mh', 'Lock Shopping'),
       el('p', null, pool.length ? `Add any of this week’s final lines to your ticket as locks, as many as you like: the Lines page’s at its number, and Bolder Wedge’s from its simulation. ${pool.length} to choose from.` : 'No other final line this week yet.')])]);
     const ctl = el('div', 'bw-ctl bw-shop-ctl');
@@ -289,7 +302,7 @@
         el('small', null, `${bwPct(l.p)} · ${l.ask}¢ · ${l.g.game}${l.g.kick ? ' · ' + l.g.kick : ''} · ${src === 'card' ? (l.draft ? 'Lines page, early draft' : 'Lines page') : l.alsoCard ? 'Bolder Wedge and Lines page' : 'Bolder Wedge'}`)]), b);
       ul.append(li);
     });
-    if (shown.length) locks.append(ul); else if (pool.length) locks.append(bwEmpty('No final line fits these filters.'));
+    if (shown.length) locks.append(ul); else if (pool.length) locks.append(bwEmpty(BW.star ? 'No other overperformer’s final line fits these filters. Turn off “Overperformers only” at the top to see every final line.' : 'No final line fits these filters.'));
     if (shown.length > BW.shopN) locks.append(bwBtn('bw-more bw-shop-more', `Show ${Math.min(8, shown.length - BW.shopN)} more of ${shown.length}`, () => { BW.shopN += 8; bwDetail(true); }));
     box.replaceChildren(head, bwKids(el('div', 'bw-d-grid'), [ladBox, tk, locks, why]));
     // our projection on the ladder, then keep the ladder where it was and glide the rung you're on into view
@@ -394,9 +407,9 @@
     ctl.append(bwKids(el('div', 'bw-ctl-i'), [bwK('Legs'), bwSeg('Legs', [[2, '2'], [3, '3'], [4, '4'], [5, '5']], BW.legs, (v) => { BW.legs = v; BW.more = 6; bwCombos(); })]));
     if (hasCross) ctl.append(bwKids(el('div', 'bw-ctl-i'), [bwK('Games'), bwSeg('Games', [['same', 'Same game'], ['cross', 'Across games']], BW.scope, (v) => { BW.scope = v; BW.more = 6; bwCombos(); })]));
     ctl.append(bwKids(el('div', 'bw-ctl-i'), [bwK('Sort by'), bwSeg('Sort by', [['p', 'Chance'], ['ev', 'Value'], ['payout', 'Payout']], BW.sort, (v) => { BW.sort = v; BW.more = 6; bwCombos(); })]));
-    let rows = (L.combos || []).filter((c) => c.n === BW.legs && c.scope === BW.scope);
+    let rows = (L.combos || []).filter((c) => c.n === BW.legs && c.scope === BW.scope && (!BW.star || bwHasStar(c.legs)));
     rows = rows.slice().sort((a, b) => BW.sort === 'p' ? (b.p - a.p || b.ev - a.ev) : BW.sort === 'ev' ? (b.ev - a.ev) : (b.payout - a.payout));
-    if (!rows.length) { body.replaceChildren(ctl, bwKids(el('div', 'bw-pad'), [bwEmpty(`No ${BW.legs}-leg parlay of final lines${BW.scope === 'cross' ? ' across games' : ''} this week yet.`)])); return; }
+    if (!rows.length) { body.replaceChildren(ctl, bwKids(el('div', 'bw-pad'), [bwEmpty(`No ${BW.legs}-leg parlay of final lines${BW.scope === 'cross' ? ' across games' : ''}${BW.star ? ' with an overperformer' : ''} this week yet.`)])); return; }
     const list = el('div', 'bw-top bw-combos');
     rows.slice(0, BW.more).forEach((c, i) => list.append(bwParlayCard(c.legs, i, { from: 'combo' })));
     body.replaceChildren(ctl, list);
@@ -414,14 +427,14 @@
     const body = $('#bw-pool'), L = bwL(); if (!body || !L) return;
     const ctl = bwKids(el('div', 'bw-ctl'), [bwKids(el('div', 'bw-ctl-i'), [bwK('Show'), bwSeg('Lines shown', [['top', 'Top of each ladder'], ['all', `Every ${L.rules.bar}%+ rung`]], BW.pool, (v) => { BW.pool = v; bwPool(); })])]);
     let rows = [];
-    L.games.forEach((g) => g.lines.forEach((l) => { if (l.stage1) rows.push(bwLine(l.id)); }));
+    L.games.forEach((g) => g.lines.forEach((l) => { if (l.stage1 && (!BW.star || bwStarOf(bwLine(l.id)))) rows.push(bwLine(l.id)); }));
     if (BW.pool === 'top') {   // the hardest rung of each player's ladder that still clears stage 1: the most payout at 70%+
       const best = {};
       rows.forEach((l) => { const k = l.pid + '|' + l.stat + '|' + l.side; const b0 = best[k]; if (!b0 || l.ask < b0.ask) best[k] = l; });
       rows = Object.values(best);
     }
     rows = rows.sort((x, y) => y.p - x.p || x.ask - y.ask).slice(0, 40);
-    if (!rows.length) { body.replaceChildren(ctl, bwEmpty(`No line this week clears ${L.rules.bar}% at the low end of our range yet.`)); return; }
+    if (!rows.length) { body.replaceChildren(ctl, bwEmpty(BW.star ? `No overperformer’s line clears ${L.rules.bar}% at the low end of our range.` : `No line this week clears ${L.rules.bar}% at the low end of our range yet.`)); return; }
     const tbl = el('table', 'bw-table'); const trh = el('tr');
     ['Line', 'Game', 'Our chance', 'Price', 'Pays', 'Stage 2'].forEach((h) => trh.append(el('th', null, h)));
     tbl.append(bwKids(el('thead'), [trh]));

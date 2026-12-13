@@ -4,6 +4,9 @@
 set -e
 W=/home/claude/wedger
 export W14_PULL=${W14_PULL:-pull1208}
+# Sun Dec 13: the injury table (dl18/injuries_w14.csv, w14/espn_inj_1208.csv) is rebuilt from the pull's ESPN file on every run
+export W14_INJ=${W14_INJ:-$W14_PULL}
+cd $W/w14 && python3 build_inj.py | tail -1
 cd $W/w14 && python3 build_inputs.py | tail -3
 cd $W/mom && python3 pg_next_w14.py 2>&1 | tail -1 | cut -c1-160
 cd $W/arch && python3 defadj_w14.py 2>&1 | tail -1 | cut -c1-160 && python3 build_feat_w14.py 2>&1 | tail -1 | cut -c1-160

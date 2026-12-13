@@ -9,6 +9,8 @@ BAR, CAP = 0.70, 75          # stage 1: calibrated low end >= 70%; stage 2: ask 
 PRM = dict(other_floor=0.02, h_player=4, shock=0.5, alpha=80)   # locked on the 2024 development period
 STATW = {'rec': 'receptions', 'recyd': 'receiving yards', 'rushyd': 'rushing yards', 'rryd': 'rush + rec yards', 'passyd': 'passing yards',
          'car': 'rushing attempts', 'passatt': 'pass attempts'}
+import re as _re
+NOT_PLAY = _re.compile(r"not expected to play|unlikely to play|won't play|will not play|doesn't expect to play|not expected to suit up|will miss|ruled out", _re.I)
 OUT_ST = ('Out', 'Doubtful', 'Injured Reserve', 'Suspension', 'Physically Unable to Perform', 'Non Football Injury Reserve')
 
 
@@ -59,7 +61,7 @@ def availability(S, team, cut, inj_rows, n_recent=4):
     for r in inj_rows:
         f = r.split('|')
         if len(f) < 4: continue
-        if f[3] in OUT_ST: outs.add(K.nn(f[1]))
+        if f[3] in OUT_ST or (f[3] == 'Questionable' and len(f) > 6 and NOT_PLAY.search(f[6])): outs.add(K.nn(f[1]))   # Sun Dec 13: reported unlikely to play = out
         elif f[3] == 'Questionable': qs.add(K.nn(f[1]))
     ids = [x for x in p.player_id.unique() if K.nn(names.get(x, '')) not in outs]
     return ids, sorted(outs), sorted(qs)

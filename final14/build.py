@@ -335,7 +335,8 @@ for r in g.sort_values(['gameday', 'gametime']).itertuples(index=False):
     lineup = []
     for t in (a, h):
         ii = INJ[(INJ.team.map(fx) == t) & INJ.position.isin(['QB', 'RB', 'WR', 'TE']) & INJ.report_status.isin(['Out', 'Doubtful', 'Questionable'])]
-        if len(ii): lineup.append(f"{t}: " + '; '.join(f"{x.full_name} ({x.position}) {x.report_status.lower()}" for x in ii.itertuples(index=False)))
+        _st = lambda x: f"{str(x.espn_status).lower()}, {x.news}" if isinstance(getattr(x, 'news', ''), str) and getattr(x, 'news', '') else x.report_status.lower()
+        if len(ii): lineup.append(f"{t}: " + '; '.join(f"{x.full_name} ({x.position}) {_st(x)}" for x in ii.itertuples(index=False)))
     plays, passed, eplays, epassed = [], [], [], []
     for o in sorted(res.get(game, []), key=lambda o: -(o['pick']['edge_mid'] if o['pick'] else o['close']['edge_mid'])):
         x = o['pick']; PL, PS, CS = (eplays, epassed, ECSV) if o['early'] else (plays, passed, CSV)

@@ -20,6 +20,10 @@ for r in rw.itertuples(index=False): by_name1.setdefault(nn(r.full_name), r)
 import os
 E = json.load(open(S + os.environ.get('W14_INJ', 'pull1208') + '/espn_inj_w14.json'))   # Wed Nov 18 re-pull: W14_INJ=pull1118
 MAP = {'Injured Reserve': 'Out', 'Out': 'Out', 'Doubtful': 'Doubtful', 'Questionable': 'Questionable'}
+# Sun Dec 13 (owner: "key injuries"): a questionable player whose game-day report says he isn't expected to play counts as doubtful
+# (out of the active set), and one reported as expected to play stays questionable; the card's injury line says which.
+NOT_PLAY = re.compile(r"not expected to play|unlikely to play|won't play|will not play|doesn't expect to play|not expected to suit up|will miss|ruled out", re.I)
+EXP_PLAY = re.compile(r"expected to (?:make his return and )?play|good to go|expecting \S+ (?:\([^)]*\) )?to play|will play|plans to play|expected to suit up", re.I)
 rows, miss = [], 0
 for line in E['rows']:
     team_name, name, pos, status, typ, ret, short, date = line.split('|')
@@ -32,13 +36,16 @@ for line in E['rows']:
         elif re.search(r'\bdoubtful\b', short, re.I): status = 'Doubtful'
         # Sat Nov 21 night: a player the team is set to activate for the game ("slated to be activated ... in time to play") counts as questionable
         elif re.search(r'\b(slated|set|expected) to be activated\b', short, re.I) and not re.search(r'\bnot (slated|set|expected) to be activated\b', short, re.I): status = 'Questionable'
+    news, rep = '', MAP[status]
+    if status == 'Questionable' and NOT_PLAY.search(short): news, rep = 'reported unlikely to play', 'Doubtful'
+    elif status == 'Questionable' and EXP_PLAY.search(short): news = 'expected to play'
     r = by_name.get((nn(name), ab)) or by_name1.get(nn(name))
     if r is None: miss += 1
     rows.append({'season': 2026, 'season_type': 'REG', 'game_type': 'REG', 'team': (r.team if r is not None else ab), 'week': 14,
                  'gsis_id': (r.gsis_id if r is not None else ''), 'position': pos, 'full_name': name, 'first_name': name.split(' ')[0], 'last_name': name.split(' ')[-1],
-                 'report_primary_injury': typ, 'report_secondary_injury': '', 'report_status': MAP[status],
+                 'report_primary_injury': typ, 'report_secondary_injury': '', 'report_status': rep,
                  'practice_primary_injury': '', 'practice_secondary_injury': '', 'practice_status': '', 'date_modified': (date or '')[:10],
-                 'espn_status': status, 'espn_comment': short})
+                 'espn_status': status, 'espn_comment': short, 'news': news})
 espn = pd.DataFrame(rows); espn.to_csv(S + 'w14/espn_inj_1208.csv', index=False)
 out = pd.concat([base[cols], espn[cols]], ignore_index=True); out.to_csv(S + 'dl18/injuries_w14.csv', index=False)
 print('espn rows', len(espn), 'unmatched', miss, 'total wk10', (out['week'] == 14).sum())

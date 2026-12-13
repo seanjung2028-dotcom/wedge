@@ -1070,5 +1070,325 @@
 ]
 }
 ]
+},
+{
+"week": 14,
+"at": "2026-12-13T12:59:48.255Z",
+"at_label": "Sun Dec 13 at 6:59 AM CT",
+"pull": "pull1213b",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4373,
+"cost": 0.4162,
+"payout": 2.402,
+"ev": 0.0505,
+"legs": [
+{
+"id": "L2851",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 74,
+"p": 0.7646,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+},
+{
+"id": "L5047",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7563,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L5426",
+"name": "Cam Skattebo",
+"pid": "00-0040715",
+"team": "NYG",
+"game": "NYG @ SEA",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 75,
+"p": 0.7562,
+"label": "Cam Skattebo 20+ rushing yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4363,
+"cost": 0.4051,
+"payout": 2.468,
+"ev": 0.0769,
+"legs": [
+{
+"id": "L2851",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 74,
+"p": 0.7646,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+},
+{
+"id": "L5047",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7563,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L4814",
+"name": "Devaughn Vele",
+"pid": "00-0039424",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 73,
+"p": 0.732,
+"label": "Devaughn Vele 15+ receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4332,
+"cost": 0.4162,
+"payout": 2.402,
+"ev": 0.0408,
+"legs": [
+{
+"id": "L2851",
+"name": "Anthony Richardson Sr.",
+"pid": "00-0039164",
+"team": "IND",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 74,
+"p": 0.7646,
+"label": "Anthony Richardson Sr. under 60 rushing yards"
+},
+{
+"id": "L5047",
+"name": "Spencer Rattler",
+"pid": "00-0039376",
+"team": "NO",
+"game": "NO @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 75,
+"p": 0.7563,
+"label": "Spencer Rattler 150+ passing yards"
+},
+{
+"id": "L2495",
+"name": "Eli Stowers",
+"pid": "00-0041483",
+"team": "PHI",
+"game": "IND @ PHI",
+"kick": "Sun 12:00 PM CT",
+"stat": "rec",
+"side": "No",
+"k": 3,
+"ask": 75,
+"p": 0.75,
+"label": "Eli Stowers under 3 receptions"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.3903,
+"cost": 0.3578,
+"payout": 2.795,
+"ev": 0.0906,
+"legs": [
+{
+"id": "L319",
+"name": "Dylan Sampson",
+"pid": "00-0040162",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 60,
+"ask": 72,
+"p": 0.7322,
+"label": "Dylan Sampson under 60 rushing yards"
+},
+{
+"id": "L36",
+"name": "Harold Fannin Jr.",
+"pid": "00-0040663",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "rec",
+"side": "Yes",
+"k": 3,
+"ask": 71,
+"p": 0.7141,
+"label": "Harold Fannin Jr. 3+ receptions"
+},
+{
+"id": "L402",
+"name": "Shedeur Sanders",
+"pid": "00-0040668",
+"team": "CLE",
+"game": "ATL @ CLE",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 70,
+"p": 0.7084,
+"label": "Shedeur Sanders 150+ passing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 2,
+"p": 0.3843,
+"cost": 0.3784,
+"payout": 2.642,
+"ev": 0.0156,
+"legs": [
+{
+"id": "L1384",
+"name": "Kyle McCord",
+"pid": "00-0040014",
+"team": "MIA",
+"game": "CHI @ MIA",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 125,
+"ask": 73,
+"p": 0.7314,
+"label": "Kyle McCord 125+ passing yards"
+},
+{
+"id": "L1029",
+"name": "Rome Odunze",
+"pid": "00-0039919",
+"team": "CHI",
+"game": "CHI @ MIA",
+"kick": "Sun 12:00 PM CT",
+"stat": "rec",
+"side": "Yes",
+"k": 3,
+"ask": 72,
+"p": 0.7242,
+"label": "Rome Odunze 3+ receptions"
+},
+{
+"id": "L1319",
+"name": "Kaytron Allen",
+"pid": "00-0041096",
+"team": "MIA",
+"game": "CHI @ MIA",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "No",
+"k": 40,
+"ask": 72,
+"p": 0.7231,
+"label": "Kaytron Allen under 40 rushing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 3,
+"p": 0.3774,
+"cost": 0.363,
+"payout": 2.755,
+"ev": 0.0397,
+"legs": [
+{
+"id": "L4298",
+"name": "Max Klare",
+"pid": "00-0041510",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 20,
+"ask": 72,
+"p": 0.7342,
+"label": "Max Klare under 20 receiving yards"
+},
+{
+"id": "L4083",
+"name": "Konata Mumpfield",
+"pid": "00-0040590",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "rec",
+"side": "No",
+"k": 5,
+"ask": 71,
+"p": 0.7221,
+"label": "Konata Mumpfield under 5 receptions"
+},
+{
+"id": "L4364",
+"name": "Blake Corum",
+"pid": "00-0039738",
+"team": "LAR",
+"game": "LAR @ SF",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "No",
+"k": 25,
+"ask": 71,
+"p": 0.71,
+"label": "Blake Corum under 25 receiving yards"
+}
+]
+}
+]
 }
 ]
