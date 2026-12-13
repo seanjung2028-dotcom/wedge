@@ -22,8 +22,8 @@ def apply(s, js):
     jr("const CERT_WEEK = 'w13';", "const CERT_WEEK = 'w14';", 1)
     jr("{ week: 13, game:", "{ week: 14, game:", 2)
     i = s.index('Kalshi prices checked Mon Dec 7 at 8:02 AM CT for Monday’s DAL @ SEA;'); j = s.index('Monday’s on Saturday’s.', i) + len('Monday’s on Saturday’s.')
-    s = s[:i] + (f"Kalshi prices checked {CHK}. Thursday’s MIN @ NE is final and graded (MIN 10, NE 9); the Sunday and Monday games have every ladder. "
-                 "Sunday’s and Monday’s cards have their research pass on the final injury designations, re-checked Sunday morning: D’Andre Swift is not expected to play and Jahmyr Gibbs is unlikely to; Brock Bowers, Josh Jacobs, Kyle Pitts Sr., Deebo Samuel Sr. and Mike Evans are expected to play; Parker Washington is out Monday. Week 13 is closed: every game is graded.") + s[j:]
+    s = s[:i] + (f"Kalshi prices checked {CHK}. Thursday’s MIN @ NE and Sunday’s nine early games are final and graded from ESPN box scores (Sun Dec 13, 3:45 PM CT); the late games and Monday’s PIT @ JAX keep the card as posted before kickoff. "
+                 "Sunday’s and Monday’s cards had their research pass on the final injury designations, re-checked Sunday morning: D’Andre Swift was not expected to play and Jahmyr Gibbs was unlikely to (neither played); Brock Bowers, Josh Jacobs, Kyle Pitts Sr., Deebo Samuel Sr. and Mike Evans were expected to play; Parker Washington is out Monday. Week 13 is closed: every game is graded.") + s[j:]
     sr("Injury designations: ESPN, Mon Dec 7 at 8:02 AM CT (final designations: Friday for Sunday’s games, Saturday for Monday’s; game-day reports and Sunday night's inactives); lines for players ruled out are off the board.",
        f"Injury designations: ESPN, {INJ} (final designations, Saturday’s roster moves and Sunday-morning reports); lines for players ruled out are off the board.")
     out = []

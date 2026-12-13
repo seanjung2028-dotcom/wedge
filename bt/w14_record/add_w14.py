@@ -16,6 +16,9 @@ _FINAL = {f"{core.fx(x.away_team)} @ {core.fx(x.home_team)}" for x in _G.itertup
 _BX = {g: b for g, b in (json.load(open(W + BOX))['games'].items() if BOX else []) if b['status'] == 'STATUS_FINAL'}
 # Thursday: MIN @ NE's card as posted Thu Dec 10 11:23 AM CT (final designations; bt/w14_thu_board), graded once final.
 CARDS.append((W + 'bt/w14_thu_board/final_w14.json', {'MIN @ NE'} & (_FINAL | set(_BX))))
+# Sunday and Monday: the card as posted before the 12 PM kickoffs (Sun Dec 13, 6:56 AM CT research on 6:59 AM prices; bt/w14_sun_board), graded once final.
+SUN = {'TB @ BAL', 'NO @ CAR', 'KC @ CIN', 'ATL @ CLE', 'TEN @ DET', 'CHI @ MIA', 'DEN @ NYJ', 'IND @ PHI', 'HOU @ WSH', 'LAC @ LV', 'NYG @ SEA', 'LAR @ SF', 'BUF @ GB', 'PIT @ JAX'}
+CARDS.append((W + 'bt/w14_sun_board/final_w14.json', SUN & (_FINAL | set(_BX))))
 COL = {'rushing yards': ('rushing_yards', 'rush yds'), 'receiving yards': ('receiving_yards', 'rec yds'), 'receptions': ('receptions', 'rec'),
        'rush + rec yards': ('rr', 'rush + rec yds'), 'rushing attempts': ('carries', 'carries')}
 s = pd.read_csv(STATS, low_memory=False); s = s[(s.week == 14) & (s.season_type == 'REG')]

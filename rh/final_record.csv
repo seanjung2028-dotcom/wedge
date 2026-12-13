@@ -116,8 +116,35 @@ FR114,13,Week 13 card,SF @ NYG,NYG,Darnell Mooney under 3 receptions (No),72,73.
 FR115,13,Week 13 card,SF @ NYG,NYG,Devin Singletary under 60 rushing yards (No),74,77.6,Won,W13: 21 rush yds,26
 FR116,13,Week 13 card,SF @ NYG,SF,Kaelon Black under 50 rushing yards (No),73,72.3,Won,W13: 25 rush yds,27
 FR117,13,Week 13 card,WSH @ TEN,TEN,Gunnar Helm 2+ receptions (Yes),72,76.7,Lost,W13: 0 rec,-72
-FR118,14,Week 14 card,MIN @ NE,MIN,Gavin Bartholomew under 2 receptions (No),75,75.8,Won,W14: 0 rec,25
-FR119,14,Week 14 card,MIN @ NE,NE,Hunter Henry 15+ receiving yards (Yes),67,75.8,Won,W14: 43 rec yds,33
-FR120,14,Week 14 card,MIN @ NE,MIN,Jordan Mason under 70 rushing yards (No),74,75.7,Won,W14: 38 rush yds,26
-FR121,14,Week 14 card,MIN @ NE,NE,Rhamondre Stevenson 10+ receiving yards (Yes),74,80.2,Lost,W14: 1 rec yds,-74
-FR122,14,Week 14 card,MIN @ NE,MIN,T.J. Hockenson under 6 receptions (No),73,73.6,Won,W14: 5 rec,27
+FR118,14,Week 14 card,CHI @ MIA,MIA,Caleb Douglas 3+ receptions (Yes),75,76.6,Won,W14: 3 rec,25
+FR119,14,Week 14 card,CHI @ MIA,CHI,Kalif Raymond 10+ receiving yards (Yes),71,80.0,Won,W14: 55 rec yds,29
+FR120,14,Week 14 card,CHI @ MIA,CHI,Rome Odunze 30+ receiving yards (Yes),74,77.1,Won,W14: 63 rec yds,26
+FR121,14,Week 14 card,DEN @ NYJ,NYJ,Adonai Mitchell under 4 receptions (No),75,75.0,Won,W14: 1 rec,25
+FR122,14,Week 14 card,DEN @ NYJ,NYJ,Braelon Allen under 15 receiving yards (No),74,77.9,Won,W14: 11 rec yds,26
+FR123,14,Week 14 card,DEN @ NYJ,DEN,Jaylen Waddle 20+ receiving yards (Yes),73,75.1,Won,W14: 57 rec yds,27
+FR124,14,Week 14 card,HOU @ WSH,WSH,Austin Ekeler under 25 rushing yards (No),74,80.2,Lost,W14: 26 rush yds,-74
+FR125,14,Week 14 card,HOU @ WSH,WSH,Chig Okonkwo under 6 receptions (No),75,76.2,Won,W14: 3 rec,25
+FR126,14,Week 14 card,HOU @ WSH,WSH,Jacory Croskey-Merritt under 60 rushing yards (No),67,73.9,Lost,W14: 130 rush yds,-67
+FR127,14,Week 14 card,HOU @ WSH,WSH,Jayden Daniels under 40 rushing yards (No),73,75.0,Lost,W14: 75 rush yds,-73
+FR128,14,Week 14 card,HOU @ WSH,HOU,Woody Marks under 25 receiving yards (No),69,79.9,Won,W14: 15 rec yds,31
+FR129,14,Week 14 card,IND @ PHI,PHI,Darius Cooper 15+ receiving yards (Yes),69,75.6,Lost,W14: 2 rec yds,-69
+FR130,14,Week 14 card,IND @ PHI,PHI,DeVonta Smith 50+ receiving yards (Yes),68,72.5,Lost,W14: 0 rec yds,-68
+FR131,14,Week 14 card,IND @ PHI,PHI,Makai Lemon 20+ receiving yards (Yes),74,81.0,Won,W14: 47 rec yds,26
+FR132,14,Week 14 card,KC @ CIN,CIN,Chase Brown under 40 rushing yards (No),69,74.9,Lost,W14: 80 rush yds,-69
+FR133,14,Week 14 card,KC @ CIN,KC,Josh Downs 30+ receiving yards (Yes),71,72.4,Lost,W14: 17 rec yds,-71
+FR134,14,Week 14 card,KC @ CIN,KC,Rashee Rice 25+ receiving yards (Yes),75,75.7,Won,W14: 25 rec yds,25
+FR135,14,Week 14 card,KC @ CIN,KC,Travis Kelce 30+ receiving yards (Yes),72,73.8,Won,W14: 100 rec yds,28
+FR136,14,Week 14 card,MIN @ NE,MIN,Gavin Bartholomew under 2 receptions (No),75,75.8,Won,W14: 0 rec,25
+FR137,14,Week 14 card,MIN @ NE,NE,Hunter Henry 15+ receiving yards (Yes),67,75.8,Won,W14: 43 rec yds,33
+FR138,14,Week 14 card,MIN @ NE,MIN,Jordan Mason under 70 rushing yards (No),74,75.7,Won,W14: 38 rush yds,26
+FR139,14,Week 14 card,MIN @ NE,NE,Rhamondre Stevenson 10+ receiving yards (Yes),74,80.2,Lost,W14: 1 rec yds,-74
+FR140,14,Week 14 card,MIN @ NE,MIN,T.J. Hockenson under 6 receptions (No),73,73.6,Won,W14: 5 rec,27
+FR141,14,Week 14 card,NO @ CAR,CAR,Tetairoa McMillan 4+ receptions (Yes),74,75.7,Won,W14: 5 rec,26
+FR142,14,Week 14 card,TB @ BAL,TB,Cade Otton 15+ receiving yards (Yes),69,71.7,Won,W14: 65 rec yds,31
+FR143,14,Week 14 card,TB @ BAL,TB,Emeka Egbuka 25+ receiving yards (Yes),75,78.0,Won,W14: 39 rec yds,25
+FR144,14,Week 14 card,TB @ BAL,TB,Sean Tucker under 15 rushing yards (No),70,73.6,Lost,W14: 24 rush yds,-70
+FR145,14,Week 14 card,TEN @ DET,TEN,Carnell Tate under 8 receptions (No),72,76.2,Won,W14: 6 rec,28
+FR146,14,Week 14 card,TEN @ DET,TEN,Daniel Bellinger under 20 receiving yards (No),74,76.4,Won,W14: 3 rec yds,26
+FR147,14,Week 14 card,TEN @ DET,TEN,Gunnar Helm under 4 receptions (No),70,77.8,Lost,W14: 8 rec,-70
+FR148,14,Week 14 card,TEN @ DET,TEN,Nicholas Singleton under 10 rushing yards (No),71,77.3,Won,W14: 0 rush yds,29
+FR149,14,Week 14 card,TEN @ DET,TEN,Tony Pollard under 30 receiving yards (No),75,79.8,Won,W14: 16 rec yds,25
