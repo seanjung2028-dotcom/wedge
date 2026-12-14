@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="wg.css?v=291608153f4f">
+<link rel="stylesheet" href="wg.css?v=2682416ab749">
 <style>
 :root{--color-bg:#ffffff;--color-fg:#1f1e1d;--color-fg-muted:#6b6a68;--color-border-line:#e5e3df;--color-panel:#faf9f7;--color-ok:#2e7d4f;--color-warn:#b26a00;--color-bad:#c0392b;
 --cds-border:#dedcd8;--cds-chart-grid:#ecebe8;--cds-chart-muted:#c9c7c2;--cds-chart-reference:#8a8883;--cds-chart-status-critical:#d0453a;--cds-surface-popover:#fff;--cds-text-secondary:#6b6a68;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--cds-dur-slow:.2s;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-size-heading:18px;--cds-font-size-title:26px;--cds-font-weight-medium:500;
@@ -24,7 +24,7 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
 #wz-boot-sub{color:#9a9890;font-weight:400;font-size:13px;min-height:1.4em}
 </style>
 <script src="vendor/d3.min.js?v=6d64bd2f0944"></script>
-<script src="runtime.js?v=9a4d5c2fab6b"></script>
+<script src="runtime.js?v=d5024c0f324e"></script>
 </head>
 <body>
 <div id="wz-boot" role="status"><div id="wz-boot-msg">Loading this week’s card…</div><div id="wz-boot-sub"></div></div>
@@ -919,25 +919,6 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
         <p class="v2-frec-note" id="frec-note"></p>
       </div>
     </section>
-    <header class="v2-parl-head" id="results-parl-head">
-      <span class="pf-label">Bolder Wedge</span>
-      <h2>Parlay record.</h2>
-      <p>Every parlay on This week… when its first game kicked off, graded leg by leg from the box score.</p>
-    </header>
-    <section class="v2-frec v2-parl" id="results-parlays" aria-label="Bolder Wedge parlay record">
-      <div class="v2-frec-list" id="parl-list" aria-label="Every parlay, week by week"></div>
-      <div class="pf-proof v2-frec-proof">
-        <div class="pf-blob" aria-hidden="true"></div>
-        <span class="pf-label">Bolder Wedge parlays</span>
-        <div class="pf-big dash-skeleton" id="parl-pct">—</div>
-        <div class="v2-frec-stats">
-          <span class="v2-ps v2-frec-wl"><b id="parl-wl">—</b>record</span>
-          <span class="v2-ps v2-ps-net v2-frec-net"><b id="parl-net">—</b>net units</span>
-        </div>
-        <p class="v2-parl-split" id="parl-split"></p>
-        <p class="v2-frec-note">Pay is in units: one unit on each parlay at the price together shown when it was posted, so a win at 40¢ returns +1.50 units and a loss costs 1 unit, before fees. A leg whose player doesn’t play is dropped and the parlay is re-priced without it.</p>
-      </div>
-    </section>
 
     <section class="rs-card" id="results-summary">
       <div class="pf-head v2-head"><div><span class="pf-label">01 / Week 6</span><h2 class="pf-h2 v2-h2">Record by group.</h2></div></div>
@@ -1261,9 +1242,9 @@ html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-fg);fo
 <script>
 window.WEDGE_PREVIEWS = {"research": "assets/locked/research.webp?v=50e258d699", "final": "assets/locked/final.webp?v=33d84a43e2", "bolder": "assets/locked/bolder.webp?v=76d00a9604", "thesis": "assets/locked/thesis.webp?v=93091a39af", "charts": "assets/locked/charts.webp?v=a29f21772c", "analysts": "assets/locked/analysts.webp?v=1f50ea298c", "results": "assets/locked/results.webp?v=7a2592bcc9", "nba": "assets/locked/nba.webp?v=c8d10ede34", "nba-charts": "assets/locked/nba-charts.webp?v=5faf70cb68", "nba-results": "assets/locked/nba-results.webp?v=f4aca3bc49"};
 window.WEDGE_LAD = ["/p/t2/e81c43b2ac0a8a28/ladder.js", "data/ladder-public.js?v=86e88d45a96c"];
-var WG_BOOT = {"pub": "data/public.json?v=47d9bf1f697b", "t1": "/p/t1/97491ee1f9575702/data.json", "fin": ["/p/t2/e81c43b2ac0a8a28/final.js", "data/final-public.js?v=2fd196ad7b2b"], "brain": ["/p/t2/e81c43b2ac0a8a28/brain.js", "data/brain-public.js?v=74bf92de2b06"], "lad": ["/p/t2/e81c43b2ac0a8a28/ladder.js", "data/ladder-public.js?v=86e88d45a96c"], "wg": "wg.js?v=405563b017b0", "at": "2026-12-13T12:59:48.255Z"};
+var WG_BOOT = {"pub": "data/public.json?v=94d8879989f2", "t1": "/p/t1/fef03a9456757762/data.json", "fin": ["/p/t2/e81c43b2ac0a8a28/final.js", "data/final-public.js?v=2fd196ad7b2b"], "brain": ["/p/t2/e81c43b2ac0a8a28/brain.js", "data/brain-public.js?v=74bf92de2b06"], "lad": ["/p/t2/e81c43b2ac0a8a28/ladder.js", "data/ladder-public.js?v=86e88d45a96c"], "wg": "wg.js?v=b50f0fccb345", "at": "2026-12-13T12:59:48.255Z"};
 (function () {   // stale-copy check (Mon Dec 7): a wrong wg.css gets a fresh copy at once; a wrong wg.js reloads the page once with a fresh copy
-  var BID = '41db834fc160', css = "wg.css?v=291608153f4f";
+  var BID = '90411841ef46', css = "wg.css?v=2682416ab749";
   try {
     if (getComputedStyle(document.documentElement).getPropertyValue('--wg-build').replace(/["'\s]/g, '') !== BID) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css + '&r=' + BID; document.head.appendChild(l); }
     var bust = sessionStorage.getItem('wg-bust') === BID; if (bust) WG_BOOT.wg += '&r=' + BID;
