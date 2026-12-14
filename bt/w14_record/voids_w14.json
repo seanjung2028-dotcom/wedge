@@ -1,7 +1,5 @@
 {
  "rule": "Week 14 (same rule as Week 13) lines dropped for injury reasons (owner, Mon Dec 7): (1) the line's own player left the game injured; (2) a teammate in the same unit whose status resolved after our last update against what the research assumed; (3) lines on a team whose starting quarterback left injured on the first drive. Dropped lines are void: shown on the card, not counted in the record, win or lose.",
- "lines": {
-  "BUF @ GB|Tucker Kraft under 5 receptions (No)": "Void: Kraft left with a knee injury at the end of the first quarter, after his fourth catch, and didn't return."
- },
- "note_decided": "A line already decided before its player left (Douglas reached 3 catches in Q3 before his quad injury, Sun Dec 13) counts as decided, win or lose."
+ "lines": {},
+ "note_decided": "Owner, Sun Dec 13 9:32 PM CT: keep Tucker Kraft under 5 receptions (BUF @ GB, 4 catches before a first-quarter knee injury) and Caleb Douglas 3+ receptions (CHI @ MIA, third catch before a quad injury) in the record as graded."
 }
