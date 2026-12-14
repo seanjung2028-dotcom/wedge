@@ -53,6 +53,31 @@ for c in cards:
         won = v >= k if p['side'] == 'Yes' else v < k
         rows.append({'week': 14, 'source': 'Week 14 card', 'game': c['game'], 'team': team, 'line': p['line'], 'price': int(p['price']), 'mid': p['mid'],
                      'outcome': 'Won' if won else 'Lost', 'result': f"W14: {int(v)} {unit}", 'profit_c': (100 - int(p['price'])) if won else -int(p['price'])})
+# Announced picks (owner, Sun Dec 13 10:41 PM HST: "Place these lines in the Results tab under their respective games as well. We announced
+# them as picks from wedgepicks.com"; announced before kickoff). Recorded like the earlier owner-added picks (source 'Added', counted), at
+# Kalshi's ask in the last pull before kickoff (pull1213b, Sun Dec 13 6:59 AM CT). Khalil Shakir 3+ receptions and Matthew Golden under 7
+# receptions, also announced, are already card finals in BUF @ GB, so they aren't added twice. Graded from nflverse once it has the game,
+# from ESPN's box score until then (TDs from ESPN's box score: Cook 1 rushing, 1 receiving).
+ANNOUNCED = [('BUF @ GB', 'James Cook III', 'rushing yards', 90, 54), ('BUF @ GB', 'James Cook III', 'anytime touchdown', 1, 58),
+             ('NYG @ SEA', 'Emanuel Wilson', 'rushing yards', 20, 60), ('HOU @ WSH', 'Woody Marks', 'rushing yards', 35, 65),
+             ('CHI @ MIA', 'Kyle McCord', 'passing yards', 125, 73), ('ATL @ CLE', 'Shedeur Sanders', 'passing yards', 150, 70)]
+ESPN_TD = {'James Cook III': 2}
+REC = REC[~((REC.week == 14) & (REC.source == 'Added'))]
+for g, name, stat, k, price in ANNOUNCED:
+    if g not in _BX and g not in _FINAL: pending.append(f'{name} {k}+ {stat}'); continue
+    r = s[s.player_display_name == name]
+    E = {_enm(x.split('|')[0]): x.split('|') for x in _BX.get(g, {}).get('players', [])}; e = E.get(_enm(name))
+    if stat == 'rushing yards': ve, vn, unit = (float(e[3] or 0) if e else None), (float(r.iloc[0].rushing_yards or 0) if len(r) else None), 'rush yds'
+    elif stat == 'passing yards': ve, vn, unit = _BX.get(g, {}).get('passyd', {}).get(name), (float(r.iloc[0].passing_yards or 0) if len(r) else None), 'pass yds'
+    else: ve, vn, unit = ESPN_TD.get(name), (float((r.iloc[0].rushing_tds or 0) + (r.iloc[0].receiving_tds or 0)) if len(r) else None), 'TD'
+    if vn is not None and ve is not None: assert float(vn) == float(ve), ('ESPN and nflverse differ', name, stat, ve, vn)
+    v = vn if vn is not None else ve
+    if v is None: pending.append(f'{name} {k}+ {stat}'); continue
+    team = core.fx(r.iloc[0].team) if len(r) else core.fx(e[1])
+    won = v >= k
+    line = f'{name} anytime touchdown (Yes)' if stat == 'anytime touchdown' else f'{name} {k}+ {stat} (Yes)'
+    rows.append({'week': 14, 'source': 'Added', 'game': g, 'team': team, 'line': line, 'price': price, 'mid': None,
+                 'outcome': 'Won' if won else 'Lost', 'result': f"W14: {int(v)} {unit}", 'profit_c': (100 - price) if won else -price})
 REC = pd.concat([REC.drop(columns='id'), pd.DataFrame(rows)], ignore_index=True).sort_values(['week', 'source', 'game', 'line']).reset_index(drop=True)
 REC.insert(0, 'id', [f'FR{i + 1:03d}' for i in range(len(REC))])
 REC.to_csv(W + 'rh/final_record.csv', index=False)

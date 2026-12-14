@@ -34,13 +34,17 @@
       const games = [...new Set(rows.map((x) => x.game))];
       for (const gm of games) {
         const gr = rows.filter((x) => x.game === gm), gw = gr.filter((x) => x.outcome === 'Won').length, gu = gr.reduce((a, x) => a + U(x), 0);
-        const gh = el('div', 'v2-frec-game'), gs = el('span', null, `Card ${gw}–${gr.length - gw} · `); gs.append(el('i', 'bx-u', fu(gu))); gh.append(el('b', null, gm), gs);
-        gh.setAttribute('aria-label', `${gm}: card ${gw} won, ${gr.length - gw} lost, ${fu(gu)} at one unit a line`);
+        // Sun Dec 13 (owner): picks announced on wedgepicks.com before kickoff sit under their game too (source 'Added'), counted apart from the card's finals
+        const cr = gr.filter((x) => x.source !== 'Added'), ar = gr.filter((x) => x.source === 'Added');
+        const cw = cr.filter((x) => x.outcome === 'Won').length, aw = ar.filter((x) => x.outcome === 'Won').length;
+        const parts = [cr.length ? `Card ${cw}–${cr.length - cw}` : '', ar.length ? `Announced ${aw}–${ar.length - aw}` : ''].filter(Boolean).join(' · ');
+        const gh = el('div', 'v2-frec-game'), gs = el('span', null, `${parts} · `); gs.append(el('i', 'bx-u', fu(gu))); gh.append(el('b', null, gm), gs);
+        gh.setAttribute('aria-label', `${gm}: ${cr.length ? `card ${cw} won, ${cr.length - cw} lost` : ''}${cr.length && ar.length ? '; ' : ''}${ar.length ? `announced picks ${aw} won, ${ar.length - aw} lost` : ''}; ${fu(gu)} at one unit a line`);
         out.push(gh);
       for (const x of gr) {
         const row = el('div', 'pf-pick v2-frec-pick');
         const mid = el('div'); const sm = el('small');
-        sm.append(document.createTextNode(`${x.game} · ${x.price}¢${x.mid !== '' && x.mid != null ? ' · ours ' + Math.round(Number(x.mid)) + '%' : ''} · ${x.result.replace(/^W\d+: /, '')}`));
+        sm.append(document.createTextNode(`${x.source === 'Added' ? 'Announced pick · ' : ''}${x.game} · ${x.price}¢${x.mid !== '' && x.mid != null ? ' · ours ' + Math.round(Number(x.mid)) + '%' : ''} · ${x.result.replace(/^W\d+: /, '')}`));
         mid.append(el('b', null, x.line), sm);
         const u = U(x);
         const chip = el('span', 'wz-chip ' + (x.outcome === 'Won' ? 'pos' : 'neg'), `${x.outcome} ${fu(u)}`);
