@@ -53,6 +53,18 @@ for r in INJ.itertuples(index=False):
 def status(name, team): return STATUS.get((core.nn(name), team), '')
 # Sun Dec 6 post-mortem: Wedge % gets an offset by position x market x side from the graded record (bt/fit_cat_cal.py); W14_CALCAT=0 turns it off.
 CALCAT = json.load(open(W + 'bt/cal_cat.json'))['cells'] if os.environ.get('W14_CALCAT', '1') == '1' else {}
+# Sun Dec 13 weekly review: Wedge % v7 (bt/fit_v7.py -> bt/cal_v7.json). On every line graded since v6 was fit (Weeks 11-14) the lens's move
+# away from the market didn't hold up, so v7 keeps only the share of it that has (beta, by family and side) plus a line-type offset, both shrunk
+# to the market and refit weekly. It replaces the line-type calibration above. W14_V7=0 turns it off.
+V7 = json.load(open(W + 'bt/cal_v7.json')) if os.environ.get('W14_V7', '1') == '1' else None   # on from Mon Dec 14 (owner chose "Likeliest at honest odds")
+if V7: CALCAT = {}
+def v7(q, mk, stat, side, name):
+    if not V7: return q
+    fam_ = 'rush' if stat in ('rushyd', 'rushatt') else 'rr' if stat == 'rryd' else 'recv'
+    c_ = ('qbrush' if fam_ == 'rush' and POSN.get(name, '') == 'QB' else fam_) + '|' + side; g_ = fam_ + '|' + side
+    lg_ = lambda v: math.log(min(max(v, 0.5), 99.5) / (100 - min(max(v, 0.5), 99.5)))
+    z = lg_(mk) + V7['a'].get(c_, 0.0) + V7['beta'].get(g_, 0.0) * (lg_(q) - lg_(mk))
+    return 100 / (1 + math.exp(-z))
 POSN = pd.read_csv(W + os.environ.get('W14_RES', 'res1205') + '/stats_player_week_2026.csv', low_memory=False, usecols=['player_display_name', 'position']).groupby('player_display_name').position.last().to_dict()
 # --- player game logs (2026, before Week 14)
 def logs(pid, stat):
@@ -78,10 +90,10 @@ def explain(k, stat, name, team, opp, pid, feats):
     if k == 'look_x_volume':
         bl = T.P.get(pid, {}).get('bl', 0.0)
         return (f"The two together: his target share runs {abs(100 * bl):.0f}% {'higher' if bl > 0 else 'lower'} against the blitz, and {opp} blitzes on {pc(D.blitz)} of dropbacks "
-                f"while facing {D.pass_att:.1f} pass attempts a game ({rank('pass_att', opp)}). On held-out weeks this pairing beat both the market and the lens without it.")
+                f"while facing {D.pass_att:.1f} pass attempts a game ({rank('pass_att', opp)}). " + ("It beat the market in the Weeks 7–9 backtest but not on the weeks graded since, so it barely moves our number now." if V7 else "On held-out weeks this pairing beat both the market and the lens without it."))
     if k == 'volume':
         if stat in ('rushyd', 'rryd'): return f"{opp} faces {D.rush_att:.1f} rush attempts a game ({rank('rush_att', opp)})."
-        return f"{opp} faces {D.pass_att:.1f} pass attempts a game ({rank('pass_att', opp)}). In the backtest, receiving overs against heavy-volume defenses cleared less often than priced."
+        return f"{opp} faces {D.pass_att:.1f} pass attempts a game ({rank('pass_att', opp)}). " + ("In the Weeks 7–9 backtest, receiving overs against heavy-volume defenses cleared less often than priced; that hasn't held up since, so it barely moves our number now." if V7 else "In the backtest, receiving overs against heavy-volume defenses cleared less often than priced.")
     if k == 'dir':
         i = float(T.O.in_share.get(team, 0.6))
         return f"{team} runs inside {100 * i:.0f}% of the time; {opp} allows {D.ypc_in:.2f} inside ({rank('ypc_in', opp)}) and {D.ypc_out:.2f} outside ({rank('ypc_out', opp)})."
@@ -131,9 +143,13 @@ for (code, name, stat), rungs, early in [(k_, v_, False) for k_, v_ in LAD.items
             else: p, lo, hi, mk = 100 - d['p'], 100 - d['hi'], 100 - d['lo'], 100 - mid
             off = CALCAT.get(f"{POSN.get(name, '')}|{stat}|{side}", {}).get('offset', 0.0)   # post-mortem calibration by line type (bt/cal_cat.json)
             p, lo, hi = p + off, lo + off, hi + off
+            k7 = 1.0
+            if V7:
+                p6 = p; p, lo, hi = v7(p, mk, stat, side, name), v7(lo, mk, stat, side, name), v7(hi, mk, stat, side, name)
+                k7 = (p - mk) / (p6 - mk) if abs(p6 - mk) > 0.05 else 0.0   # the share of the lens's move v7 keeps, for the lens points shown
             be = ask + FEE
             rows.append({'k': k, 'side': side, 'ask': ask, 'pays': round(100 / ask, 2), 'be': be, 'mkt': round(mk, 1), 'lo': round(lo, 1), 'mid': round(p, 1), 'hi': round(hi, 1),
-                         'edge_lo': round(lo - be, 1), 'edge_mid': round(p - be, 1), 'tick': tick, 'd': d})
+                         'edge_lo': round(lo - be, 1), 'edge_mid': round(p - be, 1), 'tick': tick, 'd': d, 'v7k': k7})
     if not rows: continue
     L = logs(pid, stat)
     for x in rows:
@@ -168,7 +184,7 @@ def ledger(o, x):
     d = x['d']; sgn = 1 if x['side'] == 'Yes' else -1; out = []
     for k, c in sorted(d['contrib'].items(), key=lambda kv: -abs(kv[1])):
         if abs(c) < 0.15: continue
-        out.append({'step': v6.LABEL.get(k, k), 'pts': round(sgn * c, 1), 'text': research_text(d, x) if k == 'research' else explain(k, o['stat'], o['name'], o['team'], o['opp'], o['pid'], d['feats'])})
+        out.append({'step': v6.LABEL.get(k, k), 'pts': round(sgn * c * x.get('v7k', 1.0), 1), 'text': research_text(d, x) if k == 'research' else explain(k, o['stat'], o['name'], o['team'], o['opp'], o['pid'], d['feats'])})
     return out
 def slope_shift(o, x):
     rr = sorted({(r['k'], r['mkt'] if r['side'] == 'Yes' else 100 - r['mkt']) for r in o['rows']})
@@ -343,6 +359,9 @@ for r in g.sort_values(['gameday', 'gametime']).itertuples(index=False):
         if x:
             lg_ = ledger(o, x); top = [l for l in lg_ if l['pts'] > 0][:2]; neg = [l for l in lg_ if l['pts'] < 0][:1]
             why = ' '.join(l['text'] for l in top) or 'The lens nets in this direction.'
+            if V7:   # Wedge % v7: say plainly where the number comes from
+                why = (f"Our chance is about the market's, {x['mid']:.0f}%: our matchup reads haven't beaten the market on graded weeks, so they barely move it. "
+                       + (' '.join(l['text'] for l in lg_[:1]) if lg_ else '')).strip()
             vals = ', '.join(str(int(v)) for _, v, _ in o['logs'][-6:])
             cond = (f"Only if {o['name']} plays ({o['status'].lower()})." + ' ' if o['status'] == 'Questionable' else '') + \
                    (f"Holds as a final line up to {int(math.floor(x['lo'] - FEE - 0.5))}¢." if x['call'] == 'Final line' else

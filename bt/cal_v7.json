@@ -1,0 +1,108 @@
+{
+ "fit_at": "Mon Dec 14 2026 12:19 AM CT",
+ "weeks": [
+  11,
+  12,
+  13,
+  14
+ ],
+ "n": 6907,
+ "tau_beta": 0.05,
+ "tau_a": 0.02,
+ "beta": {
+  "recv|Yes": 0.0118,
+  "recv|No": -0.0028,
+  "rush|Yes": 0.0027,
+  "rush|No": -0.0049,
+  "rr|Yes": 0.0003,
+  "rr|No": -0.0023
+ },
+ "a": {
+  "recv|Yes": 0.0036,
+  "recv|No": 0.0,
+  "rush|Yes": 0.0012,
+  "rush|No": -0.0033,
+  "rr|Yes": 0.0001,
+  "rr|No": -0.0021,
+  "qbrush|Yes": -0.0002,
+  "qbrush|No": -0.0014
+ },
+ "cv_logloss_weeks12plus": {
+  "v7": 0.55472,
+  "market": 0.5547,
+  "posted": 0.55781
+ },
+ "cv_by_week": [
+  {
+   "week": 11,
+   "n": 5463,
+   "v7": 0.49055,
+   "market": 0.4905,
+   "posted": 0.49059
+  },
+  {
+   "week": 12,
+   "n": 529,
+   "v7": 0.56287,
+   "market": 0.56291,
+   "posted": 0.56694
+  },
+  {
+   "week": 13,
+   "n": 466,
+   "v7": 0.59142,
+   "market": 0.59133,
+   "posted": 0.59159
+  },
+  {
+   "week": 14,
+   "n": 449,
+   "v7": 0.50704,
+   "market": 0.50701,
+   "posted": 0.51199
+  }
+ ],
+ "grid": [
+  {
+   "tau_beta": 0.05,
+   "tau_a": 0.02,
+   "cv": 0.0
+  },
+  {
+   "tau_beta": 0.05,
+   "tau_a": 0.05,
+   "cv": 0.0
+  },
+  {
+   "tau_beta": 0.05,
+   "tau_a": 0.1,
+   "cv": 0.0
+  },
+  {
+   "tau_beta": 0.05,
+   "tau_a": 0.2,
+   "cv": 0.0
+  },
+  {
+   "tau_beta": 0.15,
+   "tau_a": 0.02,
+   "cv": 0.0
+  },
+  {
+   "tau_beta": 0.15,
+   "tau_a": 0.05,
+   "cv": 0.0
+  },
+  {
+   "tau_beta": 0.15,
+   "tau_a": 0.1,
+   "cv": 0.0
+  },
+  {
+   "tau_beta": 0.15,
+   "tau_a": 0.2,
+   "cv": 0.0
+  }
+ ],
+ "note": "logit P = logit(mkt) + a[c] + beta[g] * (logit(v6) - logit(mkt)); g = family|side, c = line type (qbrush = QB rushing). Shrunk to the market."
+}

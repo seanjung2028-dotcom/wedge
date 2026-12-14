@@ -39,6 +39,14 @@ EDGE_SINCE = 'Week 13 Sunday night'
 # price, like Josh Allen under 40 and Chase under 100 on Sunday). Price and payout break ties in the ranking. The 5-point room of v3.1 is off.
 EDGE = 0
 EDGE_SINCE = 'Week 13 Monday'
+# v3.3 (Mon Dec 14, 12:44 AM CT, set by the owner after the Week 14 model review): Wedge % is now v7 (bt/cal_v7.json), which keeps only
+# the part of the lens's move away from the market that has held up on graded lines (so far almost none: our number sits at about the
+# market's). The owner chose "Likeliest at honest odds": the beat-the-price check is off (EDGE = None). A final is a line whose honest
+# chance is 70%+ at the low end, priced 75c or less, passing every research check; the page says plainly that the price can sit a cent
+# or two above our number. EDGE = 0 restores v3.2.
+EDGE = None
+EDGE_SINCE = 'Week 14 Monday'
+VERSION = 'v3.3'
 CAP = 75          # cents, the ask
 BAR = 70          # percent chance
 FLOOR = 50        # cents: the lowest price path B can use (2.0x)
@@ -67,7 +75,7 @@ def decide(x, stat, backup=None, status=''):
     if x['ask'] > CAP: return 'Pass', f"Likely enough (ours {x['lo']:.0f}–{x['hi']:.0f}%) but priced {x['ask']}¢, above the {CAP}¢ cap."
     hold = qb_hold(stat, backup)
     if status == 'Questionable': hold = (f"Only if he plays (questionable). " + hold).strip()
-    thin = x['mid'] - x['ask'] < EDGE
+    thin = EDGE is not None and x['mid'] - x['ask'] < EDGE
     if x['lo'] >= BAR and not hold and not thin: return 'Final line', ''
     if thin: hold = (hold + f" Priced above our number: our middle ({x['mid']:.0f}%) is under the {x['ask']}¢ price, so it stays a lean; a final needs {x['ask'] + EDGE}% or a lower price.").strip()
     if x['lo'] < BAR: hold = (hold + f" Our low end is {int(x['lo'])}%; a final needs {BAR}%.").strip()
@@ -211,12 +219,15 @@ def order_passed(passed, n=8):
 
 
 TEXT = {   # page copy for the method, one source for the site, the docs and the README
-    'final': f"Final line: first, on probability alone, even the low end of our range gives it a {BAR}%+ chance and it passes every research check; then, and only then, the price: it costs {CAP}¢ or less and no more than our own number says it's worth. "
-             f"A line priced {FLOOR}–{CAP}¢ under the bar can also be one, but only when our number is significantly above what the price needs (95% confidence, judged on how much of our model's edge has held up in graded weeks).",
+    'final': (f"Final line: first, on probability alone, even the low end of our range gives it a {BAR}%+ chance and it passes every research check; then, and only then, the price: it costs {CAP}¢ or less"
+              + (". " if EDGE is None else " and no more than our own number says it's worth. ")
+              + f"A line priced {FLOOR}–{CAP}¢ under the bar can also be one, but only when our number is significantly above what the price needs (95% confidence, judged on how much of our model's edge has held up in graded weeks)."),
     'lean': f"Lean: our middle number gives it a {BAR}%+ chance and it passes every check, but the low end dips under {BAR}% or one named condition is open.",
     'passed': f"Considered and passed: likely enough by our number but failed a check or the research, priced above {CAP}¢, or a sixth line in one game.",
     'research': "Research comes first: each game is read from the matchup out (both offense-defense pairings, each player's current role and recent form against his baseline, team analysts, coaching comments and film breakdowns), then compared with the board.",
     'markets': "Markets: rushing and receiving ladders carry our number; passing, attempts, touchdowns, spreads, team totals and team sacks are read at the market's own number and reach the card only on a research case. Individual sacks are never used.",
-    'value': f"Probability first, price second (from {EDGE_SINCE}): every line is screened and ranked on its chance before price is read. Price then removes a final only when it costs more than {CAP}¢ or more than our own number (that line stays a lean), and price and payout break ties between lines of equal chance.",
+    'value': (f"Probability first, price second (from {EDGE_SINCE}): every line is screened and ranked on its chance before price is read. Price then removes a final only when it costs more than {CAP}¢, and price and payout break ties between lines of equal chance. "
+              "Our chance is the market's, moved only as far as our model's past disagreements with the market have proved right; so far that is almost not at all, so a final's price usually sits a cent or two above our number. These are the likeliest lines, not lines the price undersells.")
+             if EDGE is None else f"Probability first, price second (from {EDGE_SINCE}): every line is screened and ranked on its chance before price is read. Price then removes a final only when it costs more than {CAP}¢ or more than our own number (that line stays a lean), and price and payout break ties between lines of equal chance.",
     'qb': "Games with a backup quarterback stay on the board; his team's receiving lines stay leans until he has started two of its last three games.",
 }

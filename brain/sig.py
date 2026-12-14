@@ -30,6 +30,11 @@ S = lambda x: 1 / (1 + math.exp(-x))
 def fit():
     import statsmodels.api as sm
     D = pd.concat([pd.read_csv(f) for f in SOURCES], ignore_index=True)
+    # Sun Dec 13 weekly review: the posted boards of every graded week since (review/pool.py), one line per player and market
+    if os.path.exists(W + 'review/pool.csv'):
+        p_ = pd.read_csv(W + 'review/pool.csv')
+        D = pd.concat([D, pd.DataFrame({'game': p_.game, 'player': p_.player, 'kalshi': p_.mkt, 'v6b': p_.mid, 'result': np.where(p_.y == 1, 'Won', 'Lost')})], ignore_index=True)
+        SOURCES.append(W + 'review/pool.csv')
     D = D[D.result.isin(['Won', 'Lost'])].copy()
     cl = lambda p: np.clip(p, 0.5, 99.5) / 100
     D['lm'] = np.log(cl(D.kalshi) / (1 - cl(D.kalshi))); D['d'] = np.log(cl(D.v6b) / (1 - cl(D.v6b))) - D.lm

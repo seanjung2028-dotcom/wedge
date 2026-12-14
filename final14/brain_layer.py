@@ -562,3 +562,24 @@ RESEARCH.update({
         'Under 30 in 10 of 12 games, and 1–19 in each of his last five on 2–5 targets.',
         'Against it: with Davante Adams out, the Rams have fewer receivers to throw to.'], [ESPN, NFLV, SNAP]),
 })
+
+# ---- Monday 12:15 AM CT (Mon Dec 14, after the Week 14 model review; Wedge % v7 and rules v3.3): Kalshi re-pulled at 12:09 AM CT
+# (pull1214, PIT @ JAX only), ESPN injuries at 12:15 AM CT (Parker Washington out for a third game; Rico Dowdle and Bhayshul Tuten
+# questionable, Tuten likely to play), Open-Meteo at kickoff: 67°F, drizzle, 86% chance of rain, light wind. With our number at about the
+# market's, the card's five are the likeliest lines priced 75¢ or less; each was read again.
+ESPN_M = {'t': 'ESPN NFL injuries, Mon Dec 14 12:15 AM CT', 'u': INJ_URL}
+WX_M = {'t': 'Open-Meteo kickoff forecast, Mon Dec 14, 12:15 AM CT', 'u': 'https://open-meteo.com/'}
+RESEARCH.update({
+    ('PIT @ JAX', 'Germie Bernard under 4 receptions (No)'): _r([
+        '1 catch on 2 targets in each of his last two, with his snaps down from 94% to 77% and 72%; under 4 in 6 of 11 games, and rain is likely.',
+        'Against it: 6 catches on 10 targets in Week 11 and 11 in Week 6, and a 6-point underdog throws more.'], [ESPN_M, NFLV, SNAP, WX_M]),
+    ('PIT @ JAX', 'Brenton Strange under 50 receiving yards (No)'): _r([
+        'Under 50 in 7 of 11 games, and 9–22 in three of his last four; back from a concussion (full practice Thursday, no designation).',
+        'Against it: 58 in Week 12, and Parker Washington is out again, which leaves more targets.'], [ESPN_M, NFLV, SNAP]),
+    ('PIT @ JAX', 'Josh Cameron 20+ receiving yards (Yes)'): _r([
+        'With Parker Washington out his snaps rose to 68% and 94% in the last two; 20+ in three of his last four (67, 44, 58).',
+        'Against it: 15 on 6 targets last week, 20+ in only 6 of 12 over the season, and rain is likely.'], [ESPN_M, NFLV, SNAP, WX_M]),
+    ('PIT @ JAX', 'DK Metcalf under 5 receptions (No)'): _r([
+        'Under 5 in 10 of 12 games, and 1–4 in each of his last five.',
+        'Against it: 11 catches in Week 6 and 7 targets last week, and Pittsburgh is a 6-point underdog.'], [ESPN_M, NFLV, WX_M]),
+})

@@ -1,0 +1,240 @@
+[
+ {
+  "game": "BUF @ GB",
+  "line": "James Cook III under 15 receiving yards (No)",
+  "result": "W14: 21 rec yds",
+  "price": 73,
+  "market": 72.5,
+  "ours": [
+   72.2,
+   73.0,
+   74.0
+  ],
+  "lens_pts": 0.3,
+  "why": "GB faces 33.4 pass attempts a game (10th most). In the backtest, receiving overs against heavy-volume defenses cleared less often than priced. GB allows 30.9 RB receiving yards a game (12th fewest).",
+  "counter": "The two together: his target share runs 37% higher against the blitz, and GB blitzes on 37.4% of dropbacks while facing 33.4 pass attempts a game (10th most). On held-out weeks this pairing beat both the market and the lens without it.",
+  "sample": "Stayed under in 10 of 12 games this season (21, 0, 0, 3, 8, 10).",
+  "board": "w14_sun_pm_board"
+ },
+ {
+  "game": "HOU @ WSH",
+  "line": "Austin Ekeler under 25 rushing yards (No)",
+  "result": "W14: 26 rush yds",
+  "price": 74,
+  "market": 73.5,
+  "ours": [
+   78.4,
+   80.2,
+   82.1
+  ],
+  "lens_pts": 4.8,
+  "why": "HOU allows 3.70 yards a carry (9th fewest) and 97 rushing yards a game. WSH runs inside 56% of the time; HOU allows 4.11 inside (9th most) and 3.09 outside (1st fewest).",
+  "counter": "Nothing in the lens points the other way.",
+  "sample": "Stayed under in 4 of 9 games this season (36, 16, 26, 41, 30, 5).",
+  "board": "w14_sun_board"
+ },
+ {
+  "game": "HOU @ WSH",
+  "line": "Jacory Croskey-Merritt under 60 rushing yards (No)",
+  "result": "W14: 130 rush yds",
+  "price": 67,
+  "market": 65.5,
+  "ours": [
+   70.9,
+   73.0,
+   75.4
+  ],
+  "lens_pts": 5.6,
+  "why": "HOU allows 3.70 yards a carry (9th fewest) and 97 rushing yards a game. WSH runs inside 56% of the time; HOU allows 4.11 inside (9th most) and 3.09 outside (1st fewest).",
+  "counter": "Nothing in the lens points the other way.",
+  "sample": "Stayed under in 6 of 8 games this season (36, 15, 82, 54, 14, 45).",
+  "board": "w14_thu_board"
+ },
+ {
+  "game": "HOU @ WSH",
+  "line": "Jayden Daniels under 40 rushing yards (No)",
+  "result": "W14: 75 rush yds",
+  "price": 73,
+  "market": 71.5,
+  "ours": [
+   73.1,
+   75.0,
+   77.1
+  ],
+  "lens_pts": 5.1,
+  "why": "HOU allows 3.70 yards a carry (9th fewest) and 97 rushing yards a game. WSH runs inside 56% of the time; HOU allows 4.11 inside (9th most) and 3.09 outside (1st fewest).",
+  "counter": "Nothing in the lens points the other way.",
+  "sample": "Stayed under in 7 of 10 games this season (23, 16, 28, 55, 27, 4).",
+  "board": "w14_sun_board"
+ },
+ {
+  "game": "IND @ PHI",
+  "line": "Darius Cooper 15+ receiving yards (Yes)",
+  "result": "W14: 2 rec yds",
+  "price": 69,
+  "market": 68.5,
+  "ours": [
+   73.5,
+   75.6,
+   77.1
+  ],
+  "lens_pts": 5.2,
+  "why": "IND faces 28.8 pass attempts a game (2nd fewest). In the backtest, receiving overs against heavy-volume defenses cleared less often than priced. The two together: his target share runs 8% higher against the blitz, and IND blitzes on 21.2% of dropbacks while facing 28.8 pass attempts a game (2nd fewest). On held-out weeks this pairing beat both the market and the lens without it.",
+  "counter": "Nothing in the lens points the other way.",
+  "sample": "Hit in 8 of 12 games this season (17, 19, 25, 59, 14, 30).",
+  "board": "w14_sun_board"
+ },
+ {
+  "game": "IND @ PHI",
+  "line": "DeVonta Smith 50+ receiving yards (Yes)",
+  "result": "W14: 0 rec yds",
+  "price": 68,
+  "market": 70.0,
+  "ours": [
+   73.6,
+   75.3,
+   77.0
+  ],
+  "lens_pts": 3.4,
+  "why": "IND faces 28.8 pass attempts a game (2nd fewest). In the backtest, receiving overs against heavy-volume defenses cleared less often than priced. IND allows 153.6 WR receiving yards a game (11th most).",
+  "counter": "The two together: his target share runs 5% lower against the blitz, and IND blitzes on 21.2% of dropbacks while facing 28.8 pass attempts a game (2nd fewest). On held-out weeks this pairing beat both the market and the lens without it.",
+  "sample": "Hit in 6 of 7 games this season (117, 65, 75, 41, 200, 60).",
+  "board": "w14_thu_board"
+ },
+ {
+  "game": "KC @ CIN",
+  "line": "Chase Brown under 40 rushing yards (No)",
+  "result": "W14: 80 rush yds",
+  "price": 69,
+  "market": 69.5,
+  "ours": [
+   73.9,
+   75.8,
+   77.8
+  ],
+  "lens_pts": 4.5,
+  "why": "KC allows 3.62 yards a carry (8th fewest) and 105 rushing yards a game. CIN runs inside 66% of the time; KC allows 3.59 inside (9th fewest) and 3.71 outside (4th fewest).",
+  "counter": "Nothing in the lens points the other way.",
+  "sample": "Stayed under in 6 of 12 games this season (55, 57, 44, 6, 27, 26).",
+  "board": "w14_thu_board"
+ },
+ {
+  "game": "KC @ CIN",
+  "line": "Josh Downs 30+ receiving yards (Yes)",
+  "result": "W14: 17 rec yds",
+  "price": 71,
+  "market": 70.5,
+  "ours": [
+   70.1,
+   72.4,
+   73.6
+  ],
+  "lens_pts": -0.1,
+  "why": "The two together: his target share runs 63% lower against the blitz, and CIN blitzes on 18.2% of dropbacks while facing 32.8 pass attempts a game (15th most). On held-out weeks this pairing beat both the market and the lens without it.",
+  "counter": "CIN blitzes on 18.2% of dropbacks (1st lowest; league 31.0%); his target share runs 63% lower against the blitz.",
+  "sample": "Hit in 8 of 13 games this season (23, 24, 53, 59, 13, 86).",
+  "board": "w14_sun_board"
+ },
+ {
+  "game": "LAR @ SF",
+  "line": "Kaelon Black under 30 rushing yards (No)",
+  "result": "W14: 54 rush yds",
+  "price": 71,
+  "market": 69.5,
+  "ours": [
+   74.9,
+   77.6,
+   79.8
+  ],
+  "lens_pts": 6.4,
+  "why": "LAR allows 3.45 yards a carry (3rd fewest) and 92 rushing yards a game. SF runs inside 59% of the time; LAR allows 3.24 inside (5th fewest) and 3.79 outside (7th fewest).",
+  "counter": "Nothing in the lens points the other way.",
+  "sample": "Stayed under in 7 of 12 games this season (63, 70, 53, 8, 6, 25).",
+  "board": "w14_sun_pm_board"
+ },
+ {
+  "game": "MIN @ NE",
+  "line": "Rhamondre Stevenson 10+ receiving yards (Yes)",
+  "result": "W14: 1 rec yds",
+  "price": 74,
+  "market": 73.5,
+  "ours": [
+   75.7,
+   80.2,
+   83.7
+  ],
+  "lens_pts": 12.5,
+  "why": "The two together: his target share runs 26% lower against the blitz, and MIN blitzes on 70.0% of dropbacks while facing 29.0 pass attempts a game (3rd fewest). On held-out weeks this pairing beat both the market and the lens without it. MIN faces 29.0 pass attempts a game (3rd fewest). In the backtest, receiving overs against heavy-volume defenses cleared less often than priced.",
+  "counter": "MIN allows 25.2 RB receiving yards a game (5th fewest).",
+  "sample": "Hit in 8 of 12 games this season (93, 8, 46, 1, 31, 24).",
+  "board": "w14_wed_board"
+ },
+ {
+  "game": "NYG @ SEA",
+  "line": "Cooper Kupp 10+ receiving yards (Yes)",
+  "result": "W14: 2 rec yds",
+  "price": 70,
+  "market": 69.5,
+  "ours": [
+   70.4,
+   71.0,
+   71.7
+  ],
+  "lens_pts": -0.3,
+  "why": "The lens nets in this direction.",
+  "counter": "NYG allows 138.5 WR receiving yards a game (10th fewest).",
+  "sample": "Hit in 11 of 12 games this season (20, 7, 32, 34, 38, 12).",
+  "board": "w14_sun_pm_board"
+ },
+ {
+  "game": "NYG @ SEA",
+  "line": "Malachi Fields 15+ receiving yards (Yes)",
+  "result": "W14: 0 rec yds",
+  "price": 74,
+  "market": 72.5,
+  "ours": [
+   71.9,
+   75.4,
+   78.6
+  ],
+  "lens_pts": 0.8,
+  "why": "SEA faces 30.7 pass attempts a game (10th fewest). In the backtest, receiving overs against heavy-volume defenses cleared less often than priced. The two together: his target share runs 11% higher against the blitz, and SEA blitzes on 21.5% of dropbacks while facing 30.7 pass attempts a game (10th fewest). On held-out weeks this pairing beat both the market and the lens without it.",
+  "counter": "SEA allows 102.5 WR receiving yards a game (1st fewest).",
+  "sample": "Hit in 12 of 12 games this season (83, 40, 62, 25, 140, 24).",
+  "board": "w14_sun_pm_board"
+ },
+ {
+  "game": "TB @ BAL",
+  "line": "Sean Tucker under 15 rushing yards (No)",
+  "result": "W14: 24 rush yds",
+  "price": 70,
+  "market": 68.5,
+  "ours": [
+   70.7,
+   73.6,
+   75.6
+  ],
+  "lens_pts": 3.0,
+  "why": "BAL allows 3.58 yards a carry (5th fewest) and 107 rushing yards a game. TB runs inside 50% of the time; BAL allows 3.66 inside (10th fewest) and 3.51 outside (2nd fewest).",
+  "counter": "BAL averages 6.41 defenders in the box on runs (3rd fewest).",
+  "sample": "Stayed under in 5 of 7 games this season (18, 52, 0, 0, 0, 0).",
+  "board": "w14_sun_board"
+ },
+ {
+  "game": "TEN @ DET",
+  "line": "Gunnar Helm under 4 receptions (No)",
+  "result": "W14: 8 rec",
+  "price": 70,
+  "market": 69.5,
+  "ours": [
+   72.8,
+   77.8,
+   81.6
+  ],
+  "lens_pts": 7.4,
+  "why": "DET faces 37.9 pass attempts a game (1st most). In the backtest, receiving overs against heavy-volume defenses cleared less often than priced. The two together: his target share runs 48% higher against the blitz, and DET blitzes on 27.4% of dropbacks while facing 37.9 pass attempts a game (1st most). On held-out weeks this pairing beat both the market and the lens without it.",
+  "counter": "DET allows 6.7 TE receiving catches a game (1st most).",
+  "sample": "Stayed under in 8 of 11 games this season (3, 5, 4, 2, 3, 0).",
+  "board": "w14_sun_board"
+ }
+]
