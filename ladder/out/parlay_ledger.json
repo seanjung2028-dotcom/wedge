@@ -23,7 +23,7 @@
 "outcome": "Won",
 "actual": 18.0,
 "final": "NO 35, CAR 52",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L2945",
@@ -59,7 +59,7 @@
 "outcome": "Lost",
 "actual": 61.0,
 "final": "IND 27, PHI 0",
-"how": "ESPN"
+"how": "nflverse"
 }
 ],
 "week": 14,
@@ -95,7 +95,7 @@
 "outcome": "Won",
 "actual": 18.0,
 "final": "NO 35, CAR 52",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L2945",
@@ -167,7 +167,7 @@
 "outcome": "Won",
 "actual": 18.0,
 "final": "NO 35, CAR 52",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L1573",
@@ -185,7 +185,7 @@
 "outcome": "Lost",
 "actual": 61.0,
 "final": "IND 27, PHI 0",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L2988",
@@ -311,7 +311,7 @@
 "outcome": "Lost",
 "actual": 61.0,
 "final": "IND 27, PHI 0",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L5047",
@@ -329,7 +329,7 @@
 "outcome": "Won",
 "actual": 327.0,
 "final": "NO 35, CAR 52",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L5426",
@@ -347,7 +347,7 @@
 "outcome": "Won",
 "actual": 45.0,
 "final": "NYG 10, SEA 38",
-"how": "ESPN"
+"how": "nflverse"
 }
 ],
 "week": 14,
@@ -383,7 +383,7 @@
 "outcome": "Lost",
 "actual": 61.0,
 "final": "IND 27, PHI 0",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L5047",
@@ -401,7 +401,7 @@
 "outcome": "Won",
 "actual": 327.0,
 "final": "NO 35, CAR 52",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L4814",
@@ -419,7 +419,7 @@
 "outcome": "Won",
 "actual": 31.0,
 "final": "NO 35, CAR 52",
-"how": "ESPN"
+"how": "nflverse"
 }
 ],
 "week": 14,
@@ -455,7 +455,7 @@
 "outcome": "Lost",
 "actual": 61.0,
 "final": "IND 27, PHI 0",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L5047",
@@ -473,7 +473,7 @@
 "outcome": "Won",
 "actual": 327.0,
 "final": "NO 35, CAR 52",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L2495",
@@ -491,7 +491,7 @@
 "outcome": "Won",
 "actual": 0.0,
 "final": "IND 27, PHI 0",
-"how": "ESPN"
+"how": "nflverse"
 }
 ],
 "week": 14,
@@ -527,7 +527,7 @@
 "outcome": "Won",
 "actual": 45.0,
 "final": "ATL 13, CLE 27",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L36",
@@ -545,7 +545,7 @@
 "outcome": "Won",
 "actual": 6.0,
 "final": "ATL 13, CLE 27",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L402",
@@ -563,7 +563,7 @@
 "outcome": "Won",
 "actual": 235.0,
 "final": "ATL 13, CLE 27",
-"how": "ESPN"
+"how": "nflverse"
 }
 ],
 "week": 14,
@@ -599,7 +599,7 @@
 "outcome": "Won",
 "actual": 315.0,
 "final": "CHI 29, MIA 23",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L1029",
@@ -617,7 +617,7 @@
 "outcome": "Won",
 "actual": 4.0,
 "final": "CHI 29, MIA 23",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L1319",
@@ -635,7 +635,7 @@
 "outcome": "Lost",
 "actual": 55.0,
 "final": "CHI 29, MIA 23",
-"how": "ESPN"
+"how": "nflverse"
 }
 ],
 "week": 14,
@@ -671,7 +671,7 @@
 "outcome": "Won",
 "actual": 11.0,
 "final": "LAR 12, SF 27",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L4083",
@@ -689,7 +689,7 @@
 "outcome": "Lost",
 "actual": 5.0,
 "final": "LAR 12, SF 27",
-"how": "ESPN"
+"how": "nflverse"
 },
 {
 "id": "L4364",
@@ -707,7 +707,7 @@
 "outcome": "Won",
 "actual": 18.0,
 "final": "LAR 12, SF 27",
-"how": "ESPN"
+"how": "nflverse"
 }
 ],
 "week": 14,

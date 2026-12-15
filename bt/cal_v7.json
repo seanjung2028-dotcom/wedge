@@ -1,42 +1,42 @@
 {
- "fit_at": "Mon Dec 14 2026 12:19 AM CT",
+ "fit_at": "Tue Dec 15 2026 7:39 AM CT",
  "weeks": [
   11,
   12,
   13,
   14
  ],
- "n": 6907,
+ "n": 6948,
  "tau_beta": 0.05,
  "tau_a": 0.02,
  "beta": {
-  "recv|Yes": 0.0118,
-  "recv|No": -0.0028,
+  "recv|Yes": 0.0119,
+  "recv|No": -0.0033,
   "rush|Yes": 0.0027,
-  "rush|No": -0.0049,
+  "rush|No": -0.0048,
   "rr|Yes": 0.0003,
   "rr|No": -0.0023
  },
  "a": {
-  "recv|Yes": 0.0036,
-  "recv|No": 0.0,
-  "rush|Yes": 0.0012,
-  "rush|No": -0.0033,
+  "recv|Yes": 0.004,
+  "recv|No": 0.001,
+  "rush|Yes": 0.0013,
+  "rush|No": -0.0032,
   "rr|Yes": 0.0001,
-  "rr|No": -0.0021,
+  "rr|No": -0.002,
   "qbrush|Yes": -0.0002,
-  "qbrush|No": -0.0014
+  "qbrush|No": -0.0013
  },
  "cv_logloss_weeks12plus": {
-  "v7": 0.55472,
-  "market": 0.5547,
-  "posted": 0.55781
+  "v7": 0.55091,
+  "market": 0.55088,
+  "posted": 0.55405
  },
  "cv_by_week": [
   {
    "week": 11,
    "n": 5463,
-   "v7": 0.49055,
+   "v7": 0.49054,
    "market": 0.4905,
    "posted": 0.49059
   },
@@ -50,16 +50,16 @@
   {
    "week": 13,
    "n": 466,
-   "v7": 0.59142,
+   "v7": 0.59143,
    "market": 0.59133,
    "posted": 0.59159
   },
   {
    "week": 14,
-   "n": 449,
-   "v7": 0.50704,
-   "market": 0.50701,
-   "posted": 0.51199
+   "n": 490,
+   "v7": 0.49946,
+   "market": 0.49942,
+   "posted": 0.50442
   }
  ],
  "grid": [

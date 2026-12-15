@@ -1397,5 +1397,325 @@
 "at_label": "Mon Dec 14 at 12:09 AM CT",
 "pull": "pull1214",
 "parlays": []
+},
+{
+"week": 15,
+"at": "2026-12-15T13:42:17.167Z",
+"at_label": "Tue Dec 15 at 7:42 AM CT",
+"pull": "pull1215",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4179,
+"cost": 0.405,
+"payout": 2.469,
+"ev": 0.0318,
+"legs": [
+{
+"id": "L644",
+"name": "Keenan Allen",
+"pid": "00-0030279",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7667,
+"label": "Keenan Allen 15+ receiving yards"
+},
+{
+"id": "L831",
+"name": "Brock Purdy",
+"pid": "00-0037834",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 75,
+"p": 0.7588,
+"label": "Brock Purdy 10+ rushing yards"
+},
+{
+"id": "L467",
+"name": "Emanuel Wilson",
+"pid": "00-0038797",
+"team": "SEA",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 72,
+"p": 0.7249,
+"label": "Emanuel Wilson 20+ rushing yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4106,
+"cost": 0.3942,
+"payout": 2.537,
+"ev": 0.0416,
+"legs": [
+{
+"id": "L644",
+"name": "Keenan Allen",
+"pid": "00-0030279",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7667,
+"label": "Keenan Allen 15+ receiving yards"
+},
+{
+"id": "L865",
+"name": "Justin Herbert",
+"pid": "00-0036355",
+"team": "LAC",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 73,
+"p": 0.7413,
+"label": "Justin Herbert 15+ rushing yards"
+},
+{
+"id": "L467",
+"name": "Emanuel Wilson",
+"pid": "00-0038797",
+"team": "SEA",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 72,
+"p": 0.7249,
+"label": "Emanuel Wilson 20+ rushing yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4085,
+"cost": 0.3942,
+"payout": 2.537,
+"ev": 0.0363,
+"legs": [
+{
+"id": "L831",
+"name": "Brock Purdy",
+"pid": "00-0037834",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 75,
+"p": 0.7588,
+"label": "Brock Purdy 10+ rushing yards"
+},
+{
+"id": "L783",
+"name": "Kaelon Black",
+"pid": "00-0041052",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 73,
+"p": 0.7336,
+"label": "Kaelon Black 20+ rushing yards"
+},
+{
+"id": "L467",
+"name": "Emanuel Wilson",
+"pid": "00-0038797",
+"team": "SEA",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 72,
+"p": 0.7249,
+"label": "Emanuel Wilson 20+ rushing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.4244,
+"cost": 0.4106,
+"payout": 2.435,
+"ev": 0.0335,
+"legs": [
+{
+"id": "L644",
+"name": "Keenan Allen",
+"pid": "00-0030279",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7667,
+"label": "Keenan Allen 15+ receiving yards"
+},
+{
+"id": "L831",
+"name": "Brock Purdy",
+"pid": "00-0037834",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 75,
+"p": 0.7588,
+"label": "Brock Purdy 10+ rushing yards"
+},
+{
+"id": "L783",
+"name": "Kaelon Black",
+"pid": "00-0041052",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 73,
+"p": 0.7336,
+"label": "Kaelon Black 20+ rushing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 2,
+"p": 0.4199,
+"cost": 0.4106,
+"payout": 2.435,
+"ev": 0.0225,
+"legs": [
+{
+"id": "L644",
+"name": "Keenan Allen",
+"pid": "00-0030279",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7667,
+"label": "Keenan Allen 15+ receiving yards"
+},
+{
+"id": "L831",
+"name": "Brock Purdy",
+"pid": "00-0037834",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 75,
+"p": 0.7588,
+"label": "Brock Purdy 10+ rushing yards"
+},
+{
+"id": "L911",
+"name": "Justin Herbert",
+"pid": "00-0036355",
+"team": "LAC",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 175,
+"ask": 73,
+"p": 0.7376,
+"label": "Justin Herbert 175+ passing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 3,
+"p": 0.418,
+"cost": 0.3997,
+"payout": 2.502,
+"ev": 0.0457,
+"legs": [
+{
+"id": "L831",
+"name": "Brock Purdy",
+"pid": "00-0037834",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 75,
+"p": 0.7588,
+"label": "Brock Purdy 10+ rushing yards"
+},
+{
+"id": "L911",
+"name": "Justin Herbert",
+"pid": "00-0036355",
+"team": "LAC",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 175,
+"ask": 73,
+"p": 0.7376,
+"label": "Justin Herbert 175+ passing yards"
+},
+{
+"id": "L783",
+"name": "Kaelon Black",
+"pid": "00-0041052",
+"team": "SF",
+"game": "SF @ LAC",
+"kick": "Thu 7:15 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 20,
+"ask": 73,
+"p": 0.7336,
+"label": "Kaelon Black 20+ rushing yards"
+}
+]
+}
+]
 }
 ]

@@ -1,49 +1,49 @@
 {
- "n": 363,
- "mae_market": 17.1,
- "mae_ours": 18.2,
+ "n": 386,
+ "mae_market": 17.0,
+ "mae_ours": 18.0,
  "beat_market_median": 0.526,
- "beat_our_median": 0.612,
- "in_p10_p90": 0.796,
+ "beat_our_median": 0.609,
+ "in_p10_p90": 0.798,
  "by_stat": {
   "passyd": {
-   "n": 26,
-   "mae_market": 55.4,
-   "mae_ours": 49.7,
-   "beat_our_median": 0.654,
+   "n": 28,
+   "mae_market": 55.1,
+   "mae_ours": 48.3,
+   "beat_our_median": 0.643,
    "median_ratio_ours_to_market": 0.996
   },
   "rec": {
-   "n": 121,
+   "n": 128,
    "mae_market": 1.5,
    "mae_ours": 1.7,
-   "beat_our_median": 0.587,
+   "beat_our_median": 0.594,
    "median_ratio_ours_to_market": 0.741
   },
   "recyd": {
-   "n": 138,
-   "mae_market": 19.5,
+   "n": 149,
+   "mae_market": 19.3,
    "mae_ours": 21.2,
-   "beat_our_median": 0.601,
-   "median_ratio_ours_to_market": 0.826
+   "beat_our_median": 0.604,
+   "median_ratio_ours_to_market": 0.828
   },
   "rryd": {
-   "n": 21,
-   "mae_market": 31.2,
-   "mae_ours": 35.6,
-   "beat_our_median": 0.571,
-   "median_ratio_ours_to_market": 0.875
+   "n": 22,
+   "mae_market": 30.6,
+   "mae_ours": 34.0,
+   "beat_our_median": 0.545,
+   "median_ratio_ours_to_market": 0.866
   },
   "rushyd": {
-   "n": 57,
-   "mae_market": 22.1,
-   "mae_ours": 25.3,
-   "beat_our_median": 0.684,
+   "n": 59,
+   "mae_market": 21.7,
+   "mae_ours": 24.7,
+   "beat_our_median": 0.661,
    "median_ratio_ours_to_market": 0.872
   }
  },
  "ours_10pct_above": {
-  "n": 29,
-  "beat_market_median": 0.724
+  "n": 31,
+  "beat_market_median": 0.71
  }
 }

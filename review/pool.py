@@ -15,7 +15,8 @@ BOARDS = [
     (12, 'bt/w12_tue_board/final_w12.csv', None), (12, 'bt/w12_sat_board/final_w12.csv', None), (12, 'bt/w12_mon_board/final_w12.csv', None),
     (13, 'bt/w13_thu_board/final_w13.csv', {'KC @ LAR'}), (13, 'bt/w13_sun_board/final_w13.csv', None),
     (13, 'bt/w13_sun_night_board/final_w13.csv', {'HOU @ PIT'}), (13, 'bt/w13_mon_board/final_w13.csv', {'DAL @ SEA'}),
-    (14, 'bt/w14_thu_board/final_w14.csv', {'MIN @ NE'}), (14, 'bt/w14_sun_board/final_w14.csv', None),
+    (14, 'bt/w14_thu_board/final_w14.csv', {'MIN @ NE'}), (14, 'bt/w14_sun_board/final_w14.csv', {'TB @ BAL', 'NO @ CAR', 'KC @ CIN', 'ATL @ CLE', 'TEN @ DET', 'CHI @ MIA', 'DEN @ NYJ', 'IND @ PHI', 'HOU @ WSH', 'LAC @ LV', 'NYG @ SEA', 'LAR @ SF', 'BUF @ GB'}),
+    (14, 'bt/w14_mon_board/final_w14.csv', {'PIT @ JAX'}),   # Monday's card was rebuilt on v7 before kickoff (Mon Dec 14)
 ]
 ESPN_BOX = {14: ['w14/espn_box/box_1213.json', 'w14/espn_box/box_1211.json']}
 RES = os.environ.get('REVIEW_RES', 'res1211')

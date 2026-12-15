@@ -14,7 +14,7 @@ from sklearn.linear_model import LogisticRegression
 sys.path.insert(0, '/home/claude/wedger/ladder')
 import model as M, kalshi as K, calib as CAL, slate as SL
 W = '/home/claude/wedger/'
-PULLS = [('pull1114', 10), ('pull1121', 11), ('pull1128', 12), ('pull1206b', 13)]
+PULLS = [('pull1114', 10), ('pull1121', 11), ('pull1128', 12), ('pull1206b', 13), ('pull1213b', 14)]   # Week 14 added Tue Dec 15 (weekly review)
 B, I = 30, 300
 ACT = {'rec': 'rec', 'recyd': 'ryd', 'rushyd': 'rush_yd', 'car': 'carries', 'passyd': 'pyd', 'passatt': 'att'}
 NICK = {'Cardinals': 'ARI', 'Falcons': 'ATL', 'Ravens': 'BAL', 'Bills': 'BUF', 'Panthers': 'CAR', 'Bears': 'CHI', 'Bengals': 'CIN', 'Browns': 'CLE', 'Cowboys': 'DAL',
