@@ -161,11 +161,16 @@ FR159,14,Week 14 card,NO @ CAR,CAR,Tetairoa McMillan 4+ receptions (Yes),74,75.7
 FR160,14,Week 14 card,NYG @ SEA,SEA,Cooper Kupp 10+ receiving yards (Yes),70,71.0,Lost,W14: 2 rec yds,-70
 FR161,14,Week 14 card,NYG @ SEA,SEA,Jaxon Smith-Njigba 70+ receiving yards (Yes),72,73.1,Won,W14: 171 rec yds,28
 FR162,14,Week 14 card,NYG @ SEA,NYG,Malachi Fields 15+ receiving yards (Yes),74,75.4,Lost,W14: 0 rec yds,-74
-FR163,14,Week 14 card,TB @ BAL,TB,Cade Otton 15+ receiving yards (Yes),69,71.7,Won,W14: 65 rec yds,31
-FR164,14,Week 14 card,TB @ BAL,TB,Emeka Egbuka 25+ receiving yards (Yes),75,78.0,Won,W14: 39 rec yds,25
-FR165,14,Week 14 card,TB @ BAL,TB,Sean Tucker under 15 rushing yards (No),70,73.6,Lost,W14: 24 rush yds,-70
-FR166,14,Week 14 card,TEN @ DET,TEN,Carnell Tate under 8 receptions (No),72,76.2,Won,W14: 6 rec,28
-FR167,14,Week 14 card,TEN @ DET,TEN,Daniel Bellinger under 20 receiving yards (No),74,76.4,Won,W14: 3 rec yds,26
-FR168,14,Week 14 card,TEN @ DET,TEN,Gunnar Helm under 4 receptions (No),70,77.8,Lost,W14: 8 rec,-70
-FR169,14,Week 14 card,TEN @ DET,TEN,Nicholas Singleton under 10 rushing yards (No),71,77.3,Won,W14: 0 rush yds,29
-FR170,14,Week 14 card,TEN @ DET,TEN,Tony Pollard under 30 receiving yards (No),75,79.8,Won,W14: 16 rec yds,25
+FR163,14,Week 14 card,PIT @ JAX,JAX,Brenton Strange under 50 receiving yards (No),75,74.0,Won,W14: 0 rec yds,25
+FR164,14,Week 14 card,PIT @ JAX,PIT,DK Metcalf under 5 receptions (No),74,73.0,Won,W14: 3 rec,26
+FR165,14,Week 14 card,PIT @ JAX,PIT,Germie Bernard under 4 receptions (No),75,74.0,Won,W14: 3 rec,25
+FR166,14,Week 14 card,PIT @ JAX,JAX,Josh Cameron 20+ receiving yards (Yes),74,73.5,Won,W14: 49 rec yds,26
+FR167,14,Week 14 card,PIT @ JAX,PIT,Michael Pittman Jr. under 25 receiving yards (No),74,73.5,Won,W14: 7 rec yds,26
+FR168,14,Week 14 card,TB @ BAL,TB,Cade Otton 15+ receiving yards (Yes),69,71.7,Won,W14: 65 rec yds,31
+FR169,14,Week 14 card,TB @ BAL,TB,Emeka Egbuka 25+ receiving yards (Yes),75,78.0,Won,W14: 39 rec yds,25
+FR170,14,Week 14 card,TB @ BAL,TB,Sean Tucker under 15 rushing yards (No),70,73.6,Lost,W14: 24 rush yds,-70
+FR171,14,Week 14 card,TEN @ DET,TEN,Carnell Tate under 8 receptions (No),72,76.2,Won,W14: 6 rec,28
+FR172,14,Week 14 card,TEN @ DET,TEN,Daniel Bellinger under 20 receiving yards (No),74,76.4,Won,W14: 3 rec yds,26
+FR173,14,Week 14 card,TEN @ DET,TEN,Gunnar Helm under 4 receptions (No),70,77.8,Lost,W14: 8 rec,-70
+FR174,14,Week 14 card,TEN @ DET,TEN,Nicholas Singleton under 10 rushing yards (No),71,77.3,Won,W14: 0 rush yds,29
+FR175,14,Week 14 card,TEN @ DET,TEN,Tony Pollard under 30 receiving yards (No),75,79.8,Won,W14: 16 rec yds,25
