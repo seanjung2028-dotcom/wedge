@@ -216,3 +216,27 @@ RESEARCH.update({
         'Under 15 in 10 of 13 games, and 0 and 7 in the two games Kimani Vidal has already missed, at 54% and 74% of the snaps; Vidal is doubtful again.',
         'Against it: Los Angeles is an 11.6-point underdog, and a team that trails throws to its back more; 19–21 in three games this season.'], [ESPN, NFLV, SNAP]),
 })
+
+# ---- Thursday, SF @ LAC (Wed Dec 16, ~7:20 AM CT, the scheduled Wednesday refresh): Kalshi at 7:01 AM CT, ESPN injuries at 7:05 AM CT
+# (Tuesday's practice reports: Evans and Samuel limited per Shanahan, Mac Jones limited, Vidal did not practice and stays doubtful).
+# Overnight prices moved Tuesday's three finals off the card (Allen 15+ to 76¢, above the cap; McCaffrey 50+ rushing and Hampton under 15
+# receiving to about 69%, under the bar), and receptions ladders put new lines on it. Each new line was read for a reason to pass.
+ESPN_W = {'t': 'ESPN NFL injuries, Wed Dec 16 7:05 AM CT', 'u': INJ_URL}
+RESEARCH.update({
+    ('SF @ LAC', 'Christian McCaffrey 3+ receptions (Yes)'): _r([
+        '3+ in 11 of 13 games on 3–10 targets, and 5, 5 and 3 in the last three; with Mike Evans (Achilles) and Deebo Samuel Sr. (shoulder) both limited and questionable, the short throws stay with him and George Kittle.',
+        'Against it: 2 catches in Weeks 9 and 11, and exactly 3 in three more; a big lead can shorten his day.'], [ESPN_W, NFLV, SNAP]),
+    ('SF @ LAC', 'Omarion Hampton 40+ rushing yards (Yes)'): _r([
+        '40+ in 10 of 13 games and in each of the last six; with Kimani Vidal out the last two weeks he carried 16 times both games (49 and 52 yards), and Vidal is doubtful again.',
+        'Against it: San Francisco allows 3.7 yards a carry (8th fewest), and Los Angeles is an 11.4-point underdog, so a deficit can cut his carries; 49 and 52 left little room.'], [ESPN_W, NFLV, SNAP]),
+    ('SF @ LAC', 'Ladd McConkey 4+ receptions (Yes)'): _r([
+        '4+ in 6 of the 8 games he played most of the snaps, and 6 catches on 9 and 7 targets in the last two; trailing as an 11.4-point underdog keeps Justin Herbert throwing, and San Francisco faces 35.8 passes a game (4th most).',
+        'Against it: 2 catches on 6 targets in Week 12 and 3 in Week 2; Quentin Johnston (136 yards last week) and Tre’ Harris share the looks.'], [ESPN_W, NFLV, SNAP]),
+    ('SF @ LAC', 'Brock Purdy under 30 rushing yards (No)'): _r([
+        'Under 30 in 9 of 12 starts, with 0, 10 and 28 in his last three; as an 11.4-point favorite San Francisco has less need for him to scramble.',
+        'Against it: 30, 34 and 40 in three starts, and 28–29 in four more; 8 carries last week.'], [ESPN_W, NFLV]),
+    ('SF @ LAC', 'Deebo Samuel Sr. under 15 rushing yards (No)'): _r([
+        'Under 15 in 5 of his 9 games, and 2 on one carry last week; he is limited with a shoulder injury and questionable.',
+        'Against it: 15+ in four games (44, 78, 27 and 22) on two to five designed carries; one jet sweep decides it, and a 5-of-9 record is well under the 73¢ price.'],
+        [ESPN_W, NFLV, SNAP], 'Pass', 'Under 15 in only 5 of 9 games; one designed carry can clear it, and his role with the shoulder injury is unclear.'),
+})
