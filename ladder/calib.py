@@ -4,6 +4,7 @@ The choice is made inside 2025 by a time split (fit on weeks 1-9, score on weeks
 2025 and saved to ladder/calib.json. Usage: python3 ladder/calib.py cal25"""
 import sys, json
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 from sklearn.isotonic import IsotonicRegression
 D = '/home/claude/wedger/ladder/'
 FAM = {'rec': 'catches', 'recyd': 'yards', 'rushyd': 'yards', 'rryd': 'yards', 'car': 'attempts', 'passatt': 'attempts', 'passyd': 'yards'}

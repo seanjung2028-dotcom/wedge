@@ -2,6 +2,7 @@
 distribution wider and so keeps more rungs in range isn't scored on a different set. Usage: python3 ladder/compare.py name1 name2 ..."""
 import sys
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 D = '/home/claude/wedger/ladder/bt/'
 K = ['game_id', 'player_id', 'stat', 'k']
 dfs = {n: pd.read_parquet(D + n + '.parquet').set_index(K) for n in sys.argv[1:]}

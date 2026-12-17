@@ -5,6 +5,7 @@ Writes ladder/data/plays.parquet, games.parquet, players.parquet.
 Usage: python3 ladder/prep.py"""
 import os
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 L = '/home/claude/wedger/ladder/'
 RAW = L + 'raw/'
 os.makedirs(L + 'data', exist_ok=True)

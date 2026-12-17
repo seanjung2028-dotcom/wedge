@@ -3,6 +3,7 @@
 probability bin, the high-probability band, and game-clustered bootstrap intervals. Writes ladder/out/validation.json."""
 import json, sys
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 sys.path.insert(0, '/home/claude/wedger/ladder')
 import calib as CAL, evaluate as EV
 D = '/home/claude/wedger/ladder/'

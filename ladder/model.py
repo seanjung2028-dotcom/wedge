@@ -16,6 +16,7 @@ game-cluster bootstrap of the history; each outer iteration then runs I inner ga
 probabilities for any rung, and joint probabilities for any set of lines in the same game, come from the same simulated games.
 """
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 D = '/home/claude/wedger/ladder/data/'
 SKILL = ('QB', 'RB', 'FB', 'WR', 'TE')
 

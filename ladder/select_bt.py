@@ -10,6 +10,7 @@ time, the week's active rosters, the starter from the last game, the Kalshi-impl
 Usage: python3 ladder/select_bt.py  -> ladder/out/select_bt.json, ladder/blend.json (weights fitted on all four weeks, for live use)"""
 import sys, json, time, itertools
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 from sklearn.linear_model import LogisticRegression
 sys.path.insert(0, '/home/claude/wedger/ladder')
 import model as M, kalshi as K, calib as CAL, slate as SL

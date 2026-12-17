@@ -3,6 +3,7 @@
 Usage: python3 ladder/evaluate.py <name> [<name> ...]"""
 import sys
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 sys.path.insert(0, '/home/claude/wedger/ladder')
 D = '/home/claude/wedger/ladder/'
 COL = {'rec': 'rec', 'recyd': 'ryd', 'rushyd': 'rush_yd', 'car': 'carries', 'passyd': 'pyd', 'passatt': 'att'}

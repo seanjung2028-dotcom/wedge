@@ -6,6 +6,7 @@ list); the starting quarterback = the passer on his team's first pass play; game
 Usage: python3 ladder/backtest.py <name> <gidx_from> <gidx_to> [B I] [param=value ...]   -> ladder/bt/<name>.parquet"""
 import sys, time, json
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 from multiprocessing import Pool
 sys.path.insert(0, '/home/claude/wedger/ladder')
 import model as M

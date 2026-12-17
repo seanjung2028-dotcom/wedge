@@ -11,6 +11,7 @@ ranked only by the chance all legs come in. If fewer than three exist, the page 
 Run after ladder/run.py (run.py calls it); standalone: python3 ladder/why.py <week>  (rewrites ladder/out/ladder_w<week>.json and v2/out/ladder.js)."""
 import sys, json, re
 import numpy as np, pandas as pd
+import _pq  # noqa: F401  (parquet without pyarrow; see ladder/_pq.py)
 sys.path.insert(0, '/home/claude/wedger/ladder')
 import kalshi as K
 W = '/home/claude/wedger/'
