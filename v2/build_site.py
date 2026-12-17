@@ -37,6 +37,8 @@ def assets():
         m[v] = (W + 'brand/' + f, 'assets/img/' + f)
         # Thu Dec 3: the wordmark as a vector (traced from the PNG), sharp at any size and on any screen
         if os.path.exists(W + 'brand/' + f[:-4] + '.svg'): m[v] = (W + 'brand/' + f[:-4] + '.svg', 'assets/img/' + f[:-4] + '.svg')
+        elif not os.path.exists(W + 'brand/' + f) and os.path.exists(PUB + 'assets/img/' + f[:-4] + '.svg'):   # brand/ not in this workspace: the published vector
+            m[v] = (PUB + 'assets/img/' + f[:-4] + '.svg', 'assets/img/' + f[:-4] + '.svg')
     FF = {'archivo': 'archivo-latin-wght-normal', 'geist400': 'geist-sans-latin-400-normal', 'geist500': 'geist-sans-latin-500-normal', 'geist600': 'geist-sans-latin-600-normal',
           'geist700': 'geist-sans-latin-700-normal', 'mono400': 'geist-mono-latin-400-normal', 'mono500': 'geist-mono-latin-500-normal', 'archivowide': 'archivo-latin-wdth-normal'}
     for k, v in (json.load(open(W + 'brand/font_blobs.json')) if os.path.exists(W + 'brand/font_blobs.json') else {}).items():

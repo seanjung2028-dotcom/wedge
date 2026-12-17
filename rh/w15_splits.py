@@ -18,7 +18,8 @@ import csv, json, re, os, math, unicodedata, collections, statistics, sys
 import pandas as pd
 
 B = '/home/claude/wedger/rh/'
-N = '/home/claude/wedger/nfl8/'
+N = '/home/claude/wedger/nfl15/'   # Thu Dec 17: was nfl8/ (a Week 10 download) since Week 8, so every player's game log, split and
+                                   # outlook stopped at Week 10; now this week's nflverse folder (the generator moves it on with the week)
 FIX = {'LA': 'LAR', 'WAS': 'WSH', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LAR'}
 fx = lambda t: FIX.get(t, t)
 SEASONS = [2023, 2024, 2025, 2026]
@@ -33,6 +34,8 @@ def norm(n):
 # ---------------- load ----------------
 st = pd.concat([pd.read_csv(N + f'stats_player_week_{y}.csv', low_memory=False) for y in SEASONS], ignore_index=True)
 st = st[(st['season_type'] == 'REG') & ~((st['season'] == 2026) & (st['week'] > 14))].copy()
+_g = pd.read_csv(N + 'games.csv'); _done = int(_g[(_g['season'] == 2026) & (_g['game_type'] == 'REG') & _g['home_score'].notna() & (_g['week'] <= 14)]['week'].max())
+assert int(st[st['season'] == 2026]['week'].max()) >= _done, f"stale stats in {N}: 2026 games are final through Week {_done}, stats stop at Week {int(st[st['season'] == 2026]['week'].max())}"
 st['team'] = st['team'].map(fx); st['opponent_team'] = st['opponent_team'].map(fx)
 rws = pd.concat([pd.read_csv(N + f'roster_weekly_{y}.csv', low_memory=False) for y in SEASONS], ignore_index=True)
 rws['team'] = rws['team'].map(fx)

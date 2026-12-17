@@ -79,7 +79,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,IND,1,00-0039164,QB,Anthony Richardson,Anthony,Richardson,,,,Illness,,Full Participation in Practice,
 2026,REG,REG,IND,1,00-0039178,LB,Austin Ajiake,Austin,Ajiake,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,
 2026,REG,REG,IND,1,00-0039876,C,Sedrick Van Pran-Granger,Sedrick,Van Pran-Granger,,,,Illness,,Full Participation in Practice,
-2026,REG,REG,IND,1,00-0041043,S,A.J. Haulcy,Adari,Haulcy,,,,Ankle,,Full Participation in Practice,
+2026,REG,REG,IND,1,00-0041043,S,AJ Haulcy,Adari,Haulcy,,,,Ankle,,Full Participation in Practice,
 2026,REG,REG,JAX,1,00-0034960,WR,Jakobi Meyers,Jakobi,Meyers,,,,Thumb,,Limited Participation in Practice,
 2026,REG,REG,JAX,1,00-0036655,T,Cole Van Lanen,Cole,Van Lanen,,,,Knee,,Limited Participation in Practice,
 2026,REG,REG,JAX,1,00-0038934,T,Anton Harrison,Anton,Harrison,,,,Foot,,Did Not Participate In Practice,
@@ -2621,7 +2621,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,IND,9,00-0039816,WR,Anthony Gould,Anthony,Gould,,,,Concussion,,Full Participation in Practice,
 2026,REG,REG,IND,9,00-0040139,CB,Justin Walley,Justin,Walley,Knee,,Out,Knee,,Did Not Participate In Practice,
 2026,REG,REG,IND,9,00-0040163,T,Jalen Travis,Jalen,Travis,Thumb,Hamstring,Questionable,Thumb,Hamstring,Full Participation in Practice,
-2026,REG,REG,IND,9,00-0041043,S,A.J. Haulcy,Adari,Haulcy,Ankle,,Out,Ankle,,Limited Participation in Practice,
+2026,REG,REG,IND,9,00-0041043,S,AJ Haulcy,Adari,Haulcy,Ankle,,Out,Ankle,,Limited Participation in Practice,
 2026,REG,REG,IND,9,00-0041518,LB,Bryce Boettcher,Bryce,Boettcher,,,,Groin,,Full Participation in Practice,
 2026,REG,REG,JAX,9,00-0033038,S,Eric Murray,Eric,Murray,,,,Elbow,,Did Not Participate In Practice,
 2026,REG,REG,JAX,9,00-0034960,WR,Jakobi Meyers,Jakobi,Meyers,,,,Hamstring,Ankle,Limited Participation in Practice,
@@ -2977,7 +2977,7 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,IND,10,00-0040139,CB,Justin Walley,Justin,Walley,,,,Knee,,Full Participation in Practice,
 2026,REG,REG,IND,10,00-0040163,T,Jalen Travis,Jalen,Travis,Knee,,Out,Knee,,Did Not Participate In Practice,
 2026,REG,REG,IND,10,00-0041039,LB,CJ Allen,Christian,Allen,,,,Back,,Full Participation in Practice,
-2026,REG,REG,IND,10,00-0041043,S,A.J. Haulcy,Adari,Haulcy,,,,Ankle,,Full Participation in Practice,
+2026,REG,REG,IND,10,00-0041043,S,AJ Haulcy,Adari,Haulcy,,,,Ankle,,Full Participation in Practice,
 2026,REG,REG,JAX,10,00-0034675,S,Jessie Bates,Jessie,Bates,Not injury related - resting player,,Out,Not injury related - resting player,,Limited Participation in Practice,
 2026,REG,REG,JAX,10,00-0034960,WR,Jakobi Meyers,Jakobi,Meyers,,,,Ankle,,Limited Participation in Practice,
 2026,REG,REG,JAX,10,00-0036327,G,Ezra Cleveland,Ezra,Cleveland,,,,Knee,Ankle,Full Participation in Practice,
@@ -4510,13 +4510,13 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,WAS,14,00-0039910,QB,Jayden Daniels,Jayden,Daniels,,,,Ankle,Hand,Full Participation in Practice,
 2026,REG,REG,WAS,14,00-0040092,T,Esa Pole,Esa,Pole,,,,Not injury related - personal matter,,Did Not Participate In Practice,
 2026,REG,REG,WAS,14,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee,,Out,Knee,,Did Not Participate In Practice,
-2026,REG,REG,ARI,15,,LB,Cody Simon,Cody,Simon,Shoulder,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,,RB,Bam Knight,Bam,Knight,Back,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,,LB,Eku Leota,Eku,Leota,Ribs,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,,CB,Max Melton,Max,Melton,Foot,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,,G,Jon Gaines II,Jon,II,Ankle,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,,QB,Carson Beck,Carson,Beck,Back,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,,RB,Jeremiyah Love,Jeremiyah,Love,Ankle,,Out,,,,2026-12-07
+2026,REG,REG,ARI,15,00-0040645,LB,Cody Simon,Cody,Simon,Shoulder,,Questionable,,,,2026-12-15
+2026,REG,REG,ARI,15,00-0037157,RB,Bam Knight,Bam,Knight,Back,,Questionable,,,,2026-12-15
+2026,REG,REG,ARI,15,00-0038782,LB,Eku Leota,Eku,Leota,Ribs,,Questionable,,,,2026-12-15
+2026,REG,REG,ARI,15,00-0039807,CB,Max Melton,Max,Melton,Foot,,Questionable,,,,2026-12-15
+2026,REG,REG,ARI,15,00-0038571,G,Jon Gaines II,Jon,II,Ankle,,Questionable,,,,2026-12-15
+2026,REG,REG,ARI,15,00-0041561,QB,Carson Beck,Carson,Beck,Back,,Questionable,,,,2026-12-15
+2026,REG,REG,ARI,15,00-0041027,RB,Jeremiyah Love,Jeremiyah,Love,Ankle,,Out,,,,2026-12-07
 2026,REG,REG,ATL,15,00-0040687,OL,Cameron Williams,Cameron,Williams,Illness,,Questionable,,,,2026-12-15
 2026,REG,REG,ATL,15,00-0036204,DE,LaCale London,LaCale,London,Hip,,Questionable,,,,2026-12-15
 2026,REG,REG,ATL,15,00-0040432,WR,Beaux Collins,Beaux,Collins,Concussion,,Questionable,,,,2026-12-15
@@ -4552,14 +4552,14 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,CHI,15,00-0035357,CB,Cam Lewis,Cam,Lewis,Ankle,,Doubtful,,,,2026-12-14
 2026,REG,REG,CLE,15,00-0040784,RB,Quinshon Judkins,Quinshon,Judkins,Concussion,,Questionable,,,,2026-12-15
 2026,REG,REG,CLE,15,00-0041037,WR,Denzel Boston,Denzel,Boston,Concussion,,Doubtful,,,,2026-12-13
-2026,REG,REG,DAL,15,,WR,KaVontae Turpin,KaVontae,Turpin,Toe,,Questionable,,,,2026-12-15
-2026,REG,REG,DAL,15,,WR,Jonathan Mingo,Jonathan,Mingo,Ankle,,Questionable,,,,2026-12-15
-2026,REG,REG,DAL,15,,TE,Jake Ferguson,Jake,Ferguson,Knee - MCL,,Questionable,,,,2026-12-15
-2026,REG,REG,DAL,15,,DT,Otito Ogbonnia,Otito,Ogbonnia,Ankle,,Questionable,,,,2026-12-14
-2026,REG,REG,DAL,15,,RB,Javonte Williams,Javonte,Williams,Ankle,,Questionable,,,,2026-12-09
-2026,REG,REG,DAL,15,,WR,CeeDee Lamb,CeeDee,Lamb,Ankle,,Questionable,,,,2026-12-09
-2026,REG,REG,DAL,15,,G,T.J. Bass,T.J.,Bass,Knee,,Out,,,,2026-12-08
-2026,REG,REG,DAL,15,,DT,LT Overton,LT,Overton,Shoulder,,Out,,,,2026-12-08
+2026,REG,REG,DAL,15,00-0037801,WR,KaVontae Turpin,KaVontae,Turpin,Toe,,Questionable,,,,2026-12-15
+2026,REG,REG,DAL,15,00-0039062,WR,Jonathan Mingo,Jonathan,Mingo,Ankle,,Questionable,,,,2026-12-15
+2026,REG,REG,DAL,15,00-0038041,TE,Jake Ferguson,Jake,Ferguson,Knee - MCL,,Questionable,,,,2026-12-15
+2026,REG,REG,DAL,15,00-0037270,DT,Otito Ogbonnia,Otito,Ogbonnia,Ankle,,Questionable,,,,2026-12-14
+2026,REG,REG,DAL,15,00-0036997,RB,Javonte Williams,Javonte,Williams,Ankle,,Questionable,,,,2026-12-09
+2026,REG,REG,DAL,15,00-0036358,WR,CeeDee Lamb,CeeDee,Lamb,Ankle,,Questionable,,,,2026-12-09
+2026,REG,REG,DAL,15,00-0038731,G,T.J. Bass,T.J.,Bass,Knee,,Out,,,,2026-12-08
+2026,REG,REG,DAL,15,00-0040880,DT,LT Overton,LT,Overton,Shoulder,,Out,,,,2026-12-08
 2026,REG,REG,DEN,15,00-0035663,S,Taylor Rapp,Taylor,Rapp,Personal,,Questionable,,,,2026-12-15
 2026,REG,REG,DEN,15,00-0036952,LB,Jonathon Cooper,Jonathon,Cooper,Ankle,,Questionable,,,,2026-12-13
 2026,REG,REG,DEN,15,00-0040240,TE,Caleb Lohner,Caleb,Lohner,Foot,,Out,,,,2026-12-10
