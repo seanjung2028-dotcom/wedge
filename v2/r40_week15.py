@@ -1,4 +1,4 @@
-"""Round 40 (Tue Dec 15, the scheduled weekly review; times and status note updated Wed Dec 16 at the scheduled Wednesday refresh): the site moves to Week 15 (after every other round, so the rounds that expect Week 14
+"""Round 40 (Tue Dec 15, the scheduled weekly review; times and status note updated Wed Dec 16 at the scheduled Wednesday refresh; Thursday graded Fri Dec 18): the site moves to Week 15 (after every other round, so the rounds that expect Week 14
 labels still find them). Week 14 is closed: every game graded from ESPN and confirmed by nflverse. Kalshi lists player ladders for Thursday's
 SF @ LAC (with receptions) and Saturday's SEA @ PHI and CHI @ BUF (yards, passing, touchdowns); the Sunday and Monday games have game lines only
 until theirs post (usually Wednesday morning). The card prices with Wedge % v7 under rules v3.3.
@@ -18,7 +18,7 @@ def apply(s, js, prev_chk):
     jr("const CERT_WEEK = 'w14';", "const CERT_WEEK = 'w15';", 1)
     jr("{ week: 14, game:", "{ week: 15, game:", 2)
     i = s.index(f'Kalshi prices checked {prev_chk}.'); j = s.index('is closed: every game is graded.', i) + len('is closed: every game is graded.')   # r32's own relabel turned its 'Week 13 is closed' into 'Week 14'
-    s = s[:i] + (f"Kalshi prices checked {CHK}. Week 15: Thursday’s SF @ LAC has its research pass on Tuesday’s practice reports; Saturday, Sunday and Monday games with yardage ladders "
+    s = s[:i] + (f"Kalshi prices checked {CHK}. Week 15: Thursday’s SF @ LAC is graded (finals 3–1, nflverse); Saturday, Sunday and Monday games with yardage ladders "
                  "are early drafts until their research pass on the final designations; NO @ TB, NYJ @ ARI and NE @ KC have game lines only until their player ladders post. Our number is Wedge % v7, at about the market’s own odds. Week 14 is closed: every game is graded and confirmed by nflverse.") + s[j:]
     a = s.index('Injury designations: ESPN, '); b = s.index('lines for players ruled out are off the board.', a)
     s = s[:a] + f"Injury designations: ESPN, {INJ} (Tuesday’s practice reports); " + s[b:]
