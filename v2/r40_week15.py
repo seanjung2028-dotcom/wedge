@@ -4,8 +4,8 @@ SF @ LAC (with receptions) and Saturday's SEA @ PHI and CHI @ BUF (yards, passin
 until theirs post (usually Wednesday morning). The card prices with Wedge % v7 under rules v3.3.
 History stays as written: the record's weeks, the rules' start dates, the v6/v7 dates (KEEP)."""
 import re
-CHK = 'Wed Dec 16 at 7:01 AM CT'
-INJ = 'Wed Dec 16 at 7:05 AM CT'
+CHK = 'Fri Dec 18 at 12:14 PM CT'
+INJ = 'Fri Dec 18 at 12:15 PM CT'
 KEEP = ['Week 14 is closed', 'Since Week 14 Monday (v7)', 'through Week 14 Sunday', 'Week 14 Monday', 'Weeks 1–10, 12, 13, 14', 'Since Week 10 (v6)', 'Weeks 7–11', 'Weeks 7-11',
         'Sunday of Week 12', 'Week 12 Sunday', 'Wednesday–Friday of Week 12', 'Weeks 1–10, 12, 13', 'every 2026 game through Week 13', 'from Week 13 Monday',
         'Week 13 Monday', 'Monday of Week 13']
@@ -18,10 +18,10 @@ def apply(s, js, prev_chk):
     jr("const CERT_WEEK = 'w14';", "const CERT_WEEK = 'w15';", 1)
     jr("{ week: 14, game:", "{ week: 15, game:", 2)
     i = s.index(f'Kalshi prices checked {prev_chk}.'); j = s.index('is closed: every game is graded.', i) + len('is closed: every game is graded.')   # r32's own relabel turned its 'Week 13 is closed' into 'Week 14'
-    s = s[:i] + (f"Kalshi prices checked {CHK}. Week 15: Thursday’s SF @ LAC is graded (finals 3–1, nflverse); Saturday, Sunday and Monday games with yardage ladders "
-                 "are early drafts until their research pass on the final designations; NO @ TB, NYJ @ ARI and NE @ KC have game lines only until their player ladders post. Our number is Wedge % v7, at about the market’s own odds. Week 14 is closed: every game is graded and confirmed by nflverse.") + s[j:]
+    s = s[:i] + (f"Kalshi prices checked {CHK}. Week 15: Thursday’s SF @ LAC is graded (finals 3–1, nflverse); Saturday’s SEA @ PHI and CHI @ BUF have their research pass on the final designations; "
+                 "the Sunday and Monday games are early drafts until their research pass on Friday afternoon’s final designations. Our number is Wedge % v7, at about the market’s own odds. Week 14 is closed: every game is graded and confirmed by nflverse.") + s[j:]
     a = s.index('Injury designations: ESPN, '); b = s.index('lines for players ruled out are off the board.', a)
-    s = s[:a] + f"Injury designations: ESPN, {INJ} (Tuesday’s practice reports); " + s[b:]
+    s = s[:a] + f"Injury designations: ESPN, {INJ} (final designations for Saturday’s games; Sunday’s and Monday’s come Friday afternoon); " + s[b:]
     out = []
     for v in (s, js):
         for i_, k in enumerate(KEEP): v = v.replace(k, f'@@K{i_}@@')

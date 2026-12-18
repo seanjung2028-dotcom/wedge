@@ -172,7 +172,19 @@ class TeamSim:
         def fold(x):
             a, o = x[:n], x[n:].sum()
             return a * (1 + o / a.sum()) if a.sum() > 0 else a
-        return fold(st), fold(sc), cr[:n]
+        def fold_car(x):
+            # Fri Dec 18: an out runner's carries go to the active non-quarterbacks, and an out quarterback's to the active quarterbacks
+            # (before, every active player shared them in proportion, so with Bucky Irving out Baker Mayfield was simulated at 56 rushing
+            # yards, 3.6x Kalshi's median); a group with no active share falls back to everyone
+            a = x[:n].copy(); outs = x[n:]
+            qa = np.array([self.pos[p_] == 'QB' for p_ in self.players[:n]], bool)
+            qo = np.array([self.pos[p_] == 'QB' for p_ in self.players[n:]], bool)
+            for m, o in ((~qa, outs[~qo].sum() if len(outs) else 0.0), (qa, outs[qo].sum() if len(outs) else 0.0)):
+                if o <= 0: continue
+                m = m if a[m].sum() > 0 else np.ones(n, bool)
+                if a[m].sum() > 0: a[m] = a[m] * (1 + o / a[m].sum())
+            return a
+        return fold(st), fold_car(sc), cr[:n]
 
     def draw_yards(self, rng, i, kind, count, gw, factor):
         """sum of `count` per-catch (or per-carry) yards for player i, per simulation; count is an int array (sims,)"""

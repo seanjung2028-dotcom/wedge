@@ -240,3 +240,57 @@ RESEARCH.update({
         'Against it: 15+ in four games (44, 78, 27 and 22) on two to five designed carries; one jet sweep decides it, and a 5-of-9 record is well under the 73¢ price.'],
         [ESPN_W, NFLV, SNAP], 'Pass', 'Under 15 in only 5 of 9 games; one designed carry can clear it, and his role with the shoulder injury is unclear.'),
 })
+
+# ---- Saturday, SEA @ PHI and CHI @ BUF (Fri Dec 18, ~12:30 PM CT, the Friday refresh run by hand): Kalshi at 12:14 PM CT, ESPN injuries at
+# 12:15 PM CT (Thursday's final designations for Saturday: PHI Dallas Goedert and Darius Cooper out; SEA Zach Charbonnet questionable;
+# BUF Keleki Latu out; CHI Colston Loveland out, Cole Kmet on IR), forecast at 12:15 PM CT (Buffalo 29°F, gusts to 29 mph). Logs through Week 14.
+ESPN_F = {'t': 'ESPN NFL injuries, Fri Dec 18 12:15 PM CT', 'u': INJ_URL}
+NFLV15 = {'t': 'nflverse player stats, 2026 Weeks 1–15', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/stats_player'}
+SNAP15 = {'t': 'nflverse snap counts, 2026 Weeks 1–15', 'u': 'https://github.com/nflverse/nflverse-data/releases/tag/snap_counts'}
+WX_F = {'t': 'Open-Meteo kickoff forecast, Fri Dec 18, 12:15 PM CT', 'u': 'https://open-meteo.com/'}
+RESEARCH.update({
+    ('SEA @ PHI', 'Jaxon Smith-Njigba under 9 receptions (No)'): _r([
+        'Under 9 in 9 of 13 games and in each of the last six (6, 7, 8, 7, 2, 7).',
+        'Against it: 9+ four times (9, 10, 12, 9), and 11+ targets in six games; Philadelphia is down two receivers, so Seattle may not need to pass much.'], [ESPN_F, NFLV15]),
+    ('SEA @ PHI', 'AJ Barner under 4 receptions (No)'): _r([
+        'Under 4 in 10 of 13 games, and one catch in each of the last two; he has 6+ targets only twice.',
+        'Against it: 5, 4 and 4 catches in Weeks 3, 7 and 12.'], [ESPN_F, NFLV15]),
+    ('SEA @ PHI', 'Zach Ertz under 20 receiving yards (No)'): _r([
+        'Under 20 in 4 of his 5 games with a catch, on 11–48% of the snaps.',
+        'Against it: Dallas Goedert (shoulder) is out again; in the two games he missed, Ertz had 0 and then 5 catches for 30 on 6 targets, the team high.'],
+        [ESPN_F, NFLV15, SNAP15], 'Pass', 'With Goedert out, Ertz led the team in targets last week (6 for 30 yards); his role is bigger than his season log.'),
+    ('SEA @ PHI', 'DeVonta Smith under 7 receptions (No)'): _r([
+        'Under 7 in 5 of 8 games, with 0 on 4 targets last week.',
+        'Against it: 7+ three times, including 11 for 200 in Week 12; Darius Cooper and Dallas Goedert are both out, which leaves more targets for him.'],
+        [ESPN_F, NFLV15], 'Pass', 'Under 7 in only 5 of 8 games, and two other pass catchers are out.'),
+    ('SEA @ PHI', 'Saquon Barkley 30+ rushing yards (Yes)'): _r([
+        '30+ in 7 of 11 games, with 100 and 43 in the last two.',
+        'Against it: under 10 in four games on 2–5 carries, and he splits the work with Will Shipley (10 carries to Barkley’s 5 in Week 12).'],
+        [ESPN_F, NFLV15, SNAP15], 'Pass', '30+ in only 7 of 11 games; his carries swing with Shipley’s.'),
+    ('CHI @ BUF', 'Kalif Raymond under 5 receptions (No)'): _r([
+        'Under 5 in 10 of 13 games and in each of the last ten (4 or fewer); Buffalo forecast 29°F with gusts to 29 mph.',
+        'Against it: 8, 5 and 6 catches in Weeks 1–3; 7 targets in two of the last six; Colston Loveland is out and Cole Kmet is on IR.'], [ESPN_F, NFLV15, WX_F]),
+    ('CHI @ BUF', "D'Andre Swift under 30 receiving yards (No)"): _r([
+        'Under 30 in 9 of 12 games, and 0 in his last game (Week 13); he missed Week 14 and is not on this week’s report.',
+        'Against it: 54, 30 and 97 yards in three games, the 97 on 7 catches in Week 12.'], [ESPN_F, NFLV15, SNAP15]),
+    ('CHI @ BUF', 'Dalton Kincaid under 60 receiving yards (No)'): _r([
+        'Under 60 in 9 of 12 games and in each of the last six (38, 28, 58, 13, 41, 38); wind gusts near 29 mph in Buffalo.',
+        'Against it: 130, 95 and 86 in three games; backup tight end Keleki Latu is out, which may add snaps.'], [ESPN_F, NFLV15, WX_F]),
+    ('CHI @ BUF', 'Rome Odunze under 90 receiving yards (No)'): _r([
+        'Under 90 in 11 of 13 games, including 63 last week; cold and wind in Buffalo.',
+        'Against it: 94 and 129 (two weeks ago); with Loveland out he could see more targets.'], [ESPN_F, NFLV15, WX_F]),
+    ('CHI @ BUF', 'Zavion Thomas under 20 receiving yards (No)'): _r([
+        'Under 20 in 9 of the 12 games he played, including no catch on 28% of the snaps last week.',
+        'Against it: 56 and 39 in two of his last four games; with Loveland out, Chicago may use more three-receiver sets.'], [ESPN_F, NFLV15, SNAP15]),
+})
+RESEARCH.update({
+    ('SEA @ PHI', 'Joe Milton III under 30 rushing yards (No)'): _r([
+        'Under 30 in 4 of his 5 starts (7, 15, −4, 12 in the last four), on 2–5 carries.',
+        'Against it: 64 on 9 carries in his first start (Week 9); he is a mobile quarterback and Philadelphia is without two pass catchers.'], [ESPN_F, NFLV15, SNAP15]),
+    ('SEA @ PHI', 'Cooper Kupp under 3 receptions (No)'): _r([
+        'Under 3 in 9 of 13 games, and one catch in each of the last two on 37–47% of the snaps.',
+        'Against it: 4, 5, 3 and 4 catches in four games, the last in Week 12.'], [ESPN_F, NFLV15, SNAP15]),
+    ('SEA @ PHI', 'Rashid Shaheed under 3 receptions (No)'): _r([
+        'Under 3 in 9 of 11 games, with 2 or fewer in each of the last five.',
+        'Against it: 3 and 5 catches in Weeks 2 and 6.'], [ESPN_F, NFLV15]),
+})

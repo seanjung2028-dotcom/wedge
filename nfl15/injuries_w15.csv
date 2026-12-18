@@ -4510,199 +4510,251 @@ season,season_type,game_type,team,week,gsis_id,position,full_name,first_name,las
 2026,REG,REG,WAS,14,00-0039910,QB,Jayden Daniels,Jayden,Daniels,,,,Ankle,Hand,Full Participation in Practice,
 2026,REG,REG,WAS,14,00-0040092,T,Esa Pole,Esa,Pole,,,,Not injury related - personal matter,,Did Not Participate In Practice,
 2026,REG,REG,WAS,14,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee,,Out,Knee,,Did Not Participate In Practice,
+2026,REG,REG,ARI,15,00-0041027,RB,Jeremiyah Love,Jeremiyah,Love,Ankle,,Out,,,,2026-12-18
+2026,REG,REG,ARI,15,00-0041370,S,Wydett Williams Jr.,Wydett,Jr.,Knee,,Questionable,,,,2026-12-18
+2026,REG,REG,ARI,15,00-0037157,RB,Bam Knight,Bam,Knight,Back,,Questionable,,,,2026-12-17
+2026,REG,REG,ARI,15,00-0041561,QB,Carson Beck,Carson,Beck,Back,,Questionable,,,,2026-12-16
 2026,REG,REG,ARI,15,00-0040645,LB,Cody Simon,Cody,Simon,Shoulder,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,00-0037157,RB,Bam Knight,Bam,Knight,Back,,Questionable,,,,2026-12-15
 2026,REG,REG,ARI,15,00-0038782,LB,Eku Leota,Eku,Leota,Ribs,,Questionable,,,,2026-12-15
 2026,REG,REG,ARI,15,00-0039807,CB,Max Melton,Max,Melton,Foot,,Questionable,,,,2026-12-15
 2026,REG,REG,ARI,15,00-0038571,G,Jon Gaines II,Jon,II,Ankle,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,00-0041561,QB,Carson Beck,Carson,Beck,Back,,Questionable,,,,2026-12-15
-2026,REG,REG,ARI,15,00-0041027,RB,Jeremiyah Love,Jeremiyah,Love,Ankle,,Out,,,,2026-12-07
-2026,REG,REG,ATL,15,00-0040687,OL,Cameron Williams,Cameron,Williams,Illness,,Questionable,,,,2026-12-15
+2026,REG,REG,ATL,15,00-0036281,CB,C.J. Henderson,C.J.,Henderson,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0041066,LB,Kendal Daniels,Kendal,Daniels,Achilles,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0041044,WR,Zachariah Branch,Zachariah,Branch,Hamstring,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0037746,RB,Brian Robinson Jr.,Brian,Jr.,Hamstring,,Out,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0034801,LB,Josh Woods,Josh,Woods,Back,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0037815,DE,Cameron Thomas,Cameron,Thomas,Groin,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0038628,S,DeMarcco Hellams,DeMarcco,Hellams,Foot,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0038980,DE,Zach Harrison,Zach,Harrison,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0039002,S,Sydney Brown,Sydney,Brown,Calf,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0036970,TE,Kyle Pitts Sr.,Kyle,Sr.,Foot,,Questionable,,,,2026-12-17
+2026,REG,REG,ATL,15,00-0039070,DT,Gervon Dexter Sr.,Gervon,Sr.,Knee,,Questionable,,,,2026-12-16
+2026,REG,REG,ATL,15,00-0039859,DT,Brandon Dorlus,Brandon,Dorlus,Illness,,Questionable,,,,2026-12-16
 2026,REG,REG,ATL,15,00-0036204,DE,LaCale London,LaCale,London,Hip,,Questionable,,,,2026-12-15
 2026,REG,REG,ATL,15,00-0040432,WR,Beaux Collins,Beaux,Collins,Concussion,,Questionable,,,,2026-12-15
 2026,REG,REG,ATL,15,00-0040156,CB,Billy Bowman Jr.,Billy,Jr.,Hamstring,,Questionable,,,,2026-12-15
-2026,REG,REG,ATL,15,00-0039917,QB,Michael Penix Jr.,Michael,Jr.,Shoulder - AC Joint,,Out,,,,2026-12-10
+2026,REG,REG,BAL,15,00-0039064,WR,Zay Flowers,Zay,Flowers,Foot,,Questionable,,,,2026-12-18
+2026,REG,REG,BAL,15,00-0036130,DT,Nnamdi Madubuike,Nnamdi,Madubuike,Hamstring,,Questionable,,,,2026-12-17
+2026,REG,REG,BAL,15,00-0040722,LB,Mike Green,Mike,Green,Foot,,Questionable,,,,2026-12-17
+2026,REG,REG,BAL,15,00-0039792,WR,Devontez Walker,Devontez,Walker,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,BAL,15,00-0039232,CB,Nate Wiggins,Nate,Wiggins,Concussion,,Questionable,,,,2026-12-17
+2026,REG,REG,BAL,15,00-0033935,LB,Trey Hendrickson,Trey,Hendrickson,Elbow,,Questionable,,,,2026-12-17
+2026,REG,REG,BAL,15,00-0040074,PK,Tyler Loop,Tyler,Loop,Groin,,Out,,,,2026-12-16
 2026,REG,REG,BAL,15,00-0034796,QB,Lamar Jackson,Lamar,Jackson,Thumb,,Out,,,,2026-12-16
-2026,REG,REG,BAL,15,00-0040866,G,Olaivavega Ioane,Olaivavega,Ioane,Hand,,Questionable,,,,2026-12-15
-2026,REG,REG,BAL,15,00-0033935,LB,Trey Hendrickson,Trey,Hendrickson,Elbow,,Questionable,,,,2026-12-15
-2026,REG,REG,BAL,15,00-0036550,WR,Rashod Bateman,Rashod,Bateman,Illness,,Questionable,,,,2026-12-15
-2026,REG,REG,BAL,15,00-0039232,CB,Nate Wiggins,Nate,Wiggins,Concussion,,Questionable,,,,2026-12-15
 2026,REG,REG,BAL,15,00-0040636,CB,Keyon Martin,Keyon,Martin,Concussion,,Questionable,,,,2026-12-13
 2026,REG,REG,BAL,15,00-0035698,OT,Chuma Edoga,Chuma,Edoga,Knee,,Questionable,,,,2026-12-13
-2026,REG,REG,BAL,15,00-0039792,WR,Devontez Walker,Devontez,Walker,Knee,,Questionable,,,,2026-12-13
-2026,REG,REG,BAL,15,00-0040074,PK,Tyler Loop,Tyler,Loop,Groin,,Out,,,,2026-12-12
-2026,REG,REG,BAL,15,00-0040073,CB,Bilhal Kone,Bilhal,Kone,Quadriceps,,Out,,,,2026-12-10
-2026,REG,REG,BUF,15,00-0040363,TE,Keleki Latu,Keleki,Latu,Thumb,,Questionable,,,,2026-12-16
-2026,REG,REG,BUF,15,00-0036914,LB,Greg Rousseau,Greg,Rousseau,Knee,,Questionable,,,,2026-12-16
+2026,REG,REG,BUF,15,00-0040363,TE,Keleki Latu,Keleki,Latu,Thumb,,Out,,,,2026-12-17
+2026,REG,REG,BUF,15,00-0036914,LB,Greg Rousseau,Greg,Rousseau,Knee,,Questionable,,,,2026-12-17
 2026,REG,REG,BUF,15,,WR,Joshua Palmer,Joshua,Palmer,Hamstring,,Out,,,,2026-12-15
 2026,REG,REG,BUF,15,00-0037034,CB,Dee Alford,Dee,Alford,Forearm,,Out,,,,2026-12-15
+2026,REG,REG,CAR,15,00-0031610,TE,Darren Waller,Darren,Waller,Knee,,Doubtful,,,,2026-12-18
+2026,REG,REG,CAR,15,00-0037007,LB,Patrick Jones II,Patrick,II,Ankle,,Out,,,,2026-12-18
+2026,REG,REG,CAR,15,00-0036825,TE,Feleipe Franks,Feleipe,Franks,Wrist,,Out,,,,2026-12-18
+2026,REG,REG,CAR,15,00-0036417,G,Damien Lewis,Damien,Lewis,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,CAR,15,00-0037229,OT,Ikem Ekwonu,Ikem,Ekwonu,Knee,,Out,,,,2026-12-17
+2026,REG,REG,CAR,15,00-0039342,WR,Xavier Legette,Xavier,Legette,Knee,,Out,,,,2026-12-17
+2026,REG,REG,CAR,15,00-0036944,CB,Jaycee Horn,Jaycee,Horn,Quadriceps,,Out,,,,2026-12-17
 2026,REG,REG,CAR,15,00-0037244,LB,Devin Lloyd,Devin,Lloyd,Groin,,Out,,,,2026-12-15
-2026,REG,REG,CAR,15,00-0031610,TE,Darren Waller,Darren,Waller,Knee,,Questionable,,,,2026-12-15
-2026,REG,REG,CAR,15,00-0037007,LB,Patrick Jones II,Patrick,II,Ankle,,Questionable,,,,2026-12-15
-2026,REG,REG,CAR,15,00-0036944,CB,Jaycee Horn,Jaycee,Horn,Quadriceps,,Out,,,,2026-12-14
-2026,REG,REG,CAR,15,00-0037229,OT,Ikem Ekwonu,Ikem,Ekwonu,Knee,,Out,,,,2026-12-13
+2026,REG,REG,CHI,15,00-0038136,S,Coby Bryant,Coby,Bryant,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,CHI,15,00-0035357,CB,Cam Lewis,Cam,Lewis,Ankle,,Out,,,,2026-12-17
+2026,REG,REG,CHI,15,00-0040740,OT,Ozzy Trapilo,Ozzy,Trapilo,Foot,,Out,,,,2026-12-17
+2026,REG,REG,CHI,15,00-0041170,TE,Hayden Large,Hayden,Large,Abdomen,,Questionable,,,,2026-12-17
+2026,REG,REG,CHI,15,00-0038568,CB,Clark Phillips III,Clark,III,Knee,,Out,,,,2026-12-17
+2026,REG,REG,CHI,15,00-0039840,DE,Austin Booker,Austin,Booker,Oblique,,Questionable,,,,2026-12-17
 2026,REG,REG,CHI,15,00-0036290,TE,Cole Kmet,Cole,Kmet,Knee,,Out,,,,2026-12-16
-2026,REG,REG,CHI,15,00-0041170,TE,Hayden Large,Hayden,Large,Abdomen,,Out,,,,2026-12-16
-2026,REG,REG,CHI,15,00-0038568,CB,Clark Phillips III,Clark,III,Knee,,Questionable,,,,2026-12-16
-2026,REG,REG,CHI,15,00-0039840,DE,Austin Booker,Austin,Booker,Oblique,,Questionable,,,,2026-12-16
-2026,REG,REG,CHI,15,00-0040740,OT,Ozzy Trapilo,Ozzy,Trapilo,Foot,,Questionable,,,,2026-12-16
 2026,REG,REG,CHI,15,00-0035039,TE,Stephen Carlson,Stephen,Carlson,Knee - ACL,,Out,,,,2026-12-15
 2026,REG,REG,CHI,15,00-0035525,LB,Devin Bush,Devin,Bush,Knee - ACL,,Out,,,,2026-12-15
 2026,REG,REG,CHI,15,00-0040126,TE,Colston Loveland,Colston,Loveland,Knee - MCL,,Out,,,,2026-12-15
-2026,REG,REG,CHI,15,00-0035357,CB,Cam Lewis,Cam,Lewis,Ankle,,Doubtful,,,,2026-12-14
-2026,REG,REG,CLE,15,00-0040784,RB,Quinshon Judkins,Quinshon,Judkins,Concussion,,Questionable,,,,2026-12-15
-2026,REG,REG,CLE,15,00-0041037,WR,Denzel Boston,Denzel,Boston,Concussion,,Doubtful,,,,2026-12-13
-2026,REG,REG,DAL,15,00-0037801,WR,KaVontae Turpin,KaVontae,Turpin,Toe,,Questionable,,,,2026-12-15
+2026,REG,REG,CIN,15,00-0033526,RB,Samaje Perine,Samaje,Perine,Hip,,Questionable,,,,2026-12-18
+2026,REG,REG,CIN,15,00-0034754,LB,Oren Burks,Oren,Burks,Groin,,Out,,,,2026-12-17
+2026,REG,REG,CIN,15,00-0034800,DT,B.J. Hill,B.J.,Hill,Illness,,Questionable,,,,2026-12-16
+2026,REG,REG,CLE,15,00-0041037,WR,Denzel Boston,Denzel,Boston,Concussion,,Questionable,,,,2026-12-18
+2026,REG,REG,CLE,15,00-0040784,RB,Quinshon Judkins,Quinshon,Judkins,Concussion,,Questionable,,,,2026-12-18
+2026,REG,REG,CLE,15,00-0039895,DT,Mike Hall Jr.,Mike,Jr.,Concussion,,Questionable,,,,2026-12-18
+2026,REG,REG,CLE,15,00-0040663,TE,Harold Fannin Jr.,Harold,Jr.,Groin,,Questionable,,,,2026-12-17
+2026,REG,REG,CLE,15,00-0035234,OT,Tytus Howard,Tytus,Howard,Knee,,Questionable,,,,2026-12-16
+2026,REG,REG,CLE,15,00-0035526,C,Elgton Jenkins,Elgton,Jenkins,Knee,,Questionable,,,,2026-12-16
+2026,REG,REG,CLE,15,00-0033131,DT,Maliek Collins,Maliek,Collins,Elbow,,Questionable,,,,2026-12-16
+2026,REG,REG,DAL,15,00-0038041,TE,Jake Ferguson,Jake,Ferguson,Knee - MCL,,Questionable,,,,2026-12-17
+2026,REG,REG,DAL,15,00-0037801,WR,KaVontae Turpin,KaVontae,Turpin,Toe,,Questionable,,,,2026-12-17
 2026,REG,REG,DAL,15,00-0039062,WR,Jonathan Mingo,Jonathan,Mingo,Ankle,,Questionable,,,,2026-12-15
-2026,REG,REG,DAL,15,00-0038041,TE,Jake Ferguson,Jake,Ferguson,Knee - MCL,,Questionable,,,,2026-12-15
-2026,REG,REG,DAL,15,00-0037270,DT,Otito Ogbonnia,Otito,Ogbonnia,Ankle,,Questionable,,,,2026-12-14
-2026,REG,REG,DAL,15,00-0036997,RB,Javonte Williams,Javonte,Williams,Ankle,,Questionable,,,,2026-12-09
-2026,REG,REG,DAL,15,00-0036358,WR,CeeDee Lamb,CeeDee,Lamb,Ankle,,Questionable,,,,2026-12-09
 2026,REG,REG,DAL,15,00-0038731,G,T.J. Bass,T.J.,Bass,Knee,,Out,,,,2026-12-08
 2026,REG,REG,DAL,15,00-0040880,DT,LT Overton,LT,Overton,Shoulder,,Out,,,,2026-12-08
+2026,REG,REG,DEN,15,00-0036952,LB,Jonathon Cooper,Jonathon,Cooper,Ankle,,Questionable,,,,2026-12-17
 2026,REG,REG,DEN,15,00-0035663,S,Taylor Rapp,Taylor,Rapp,Personal,,Questionable,,,,2026-12-15
-2026,REG,REG,DEN,15,00-0036952,LB,Jonathon Cooper,Jonathon,Cooper,Ankle,,Questionable,,,,2026-12-13
 2026,REG,REG,DEN,15,00-0040240,TE,Caleb Lohner,Caleb,Lohner,Foot,,Out,,,,2026-12-10
-2026,REG,REG,DET,15,00-0037414,OT,Devin Cochran,Devin,Cochran,Undisclosed,,Out,,,,2026-12-15
-2026,REG,REG,DET,15,00-0039139,RB,Jahmyr Gibbs,Jahmyr,Gibbs,Ankle,,Questionable,,,,2026-12-15
+2026,REG,REG,DET,15,00-0039139,RB,Jahmyr Gibbs,Jahmyr,Gibbs,Ankle,,Questionable,,,,2026-12-18
+2026,REG,REG,DET,15,00-0039364,RB,Sione Vaki,Sione,Vaki,Concussion,,Questionable,,,,2026-12-17
+2026,REG,REG,DET,15,00-0037197,RB,Isiah Pacheco,Isiah,Pacheco,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,DET,15,00-0039660,S,Thomas Harper,Thomas,Harper,Ankle,,Out,,,,2026-12-17
+2026,REG,REG,DET,15,00-0039362,OT,Giovanni Manu,Giovanni,Manu,Knee,,Out,,,,2026-12-17
+2026,REG,REG,DET,15,00-0037414,OT,Devin Cochran,Devin,Cochran,Knee,,Out,,,,2026-12-17
+2026,REG,REG,DET,15,00-0031763,WR,DeAndre Carter,DeAndre,Carter,Abdomen,,Questionable,,,,2026-12-17
 2026,REG,REG,DET,15,00-0039862,CB,Ennis Rakestraw Jr.,Ennis,Jr.,Shoulder,,Questionable,,,,2026-12-15
 2026,REG,REG,DET,15,00-0038940,DT,Tyler Lacy,Tyler,Lacy,Shoulder,,Questionable,,,,2026-12-15
 2026,REG,REG,DET,15,00-0040374,C,Seth McLaughlin,Seth,McLaughlin,Back,,Questionable,,,,2026-12-15
-2026,REG,REG,DET,15,00-0031763,WR,DeAndre Carter,DeAndre,Carter,Abdomen,,Questionable,,,,2026-12-15
 2026,REG,REG,DET,15,00-0041439,OT,Blake Miller,Blake,Miller,Knee,,Out,,,,2026-12-15
-2026,REG,REG,DET,15,00-0039364,RB,Sione Vaki,Sione,Vaki,Concussion,,Questionable,,,,2026-12-14
 2026,REG,REG,DET,15,00-0035895,LB,Joe Bachie,Joe,Bachie,Knee,,Out,,,,2026-12-13
 2026,REG,REG,DET,15,00-0036880,OT,Penei Sewell,Penei,Sewell,Knee - MCL,,Out,,,,2026-12-12
+2026,REG,REG,GB,15,00-0035700,RB,Josh Jacobs,Josh,Jacobs,Finger,,Questionable,,,,2026-12-18
+2026,REG,REG,GB,15,00-0038398,DT,Karl Brooks,Karl,Brooks,Knee,,Out,,,,2026-12-18
+2026,REG,REG,GB,15,00-0038090,WR,Skyy Moore,Skyy,Moore,Ribs,,Questionable,,,,2026-12-18
+2026,REG,REG,GB,15,00-0038996,TE,Tucker Kraft,Tucker,Kraft,Knee - MCL,,Out,,,,2026-12-17
+2026,REG,REG,GB,15,00-0040016,DT,Warren Brinson,Warren,Brinson,Groin,,Out,,,,2026-12-17
+2026,REG,REG,GB,15,00-0039112,DE,Lukas Van Ness,Lukas,Ness,Toe,,Questionable,,,,2026-12-17
+2026,REG,REG,GB,15,00-0036932,DE,Micah Parsons,Micah,Parsons,Knee,,Questionable,,,,2026-12-17
 2026,REG,REG,GB,15,00-0041470,CB,Brandon Cisse,Brandon,Cisse,Ankle,,Out,,,,2026-12-15
-2026,REG,REG,GB,15,00-0038090,WR,Skyy Moore,Skyy,Moore,Ribs,,Questionable,,,,2026-12-15
 2026,REG,REG,GB,15,00-0036551,G,Aaron Banks,Aaron,Banks,Elbow,,Questionable,,,,2026-12-15
-2026,REG,REG,GB,15,00-0038398,DT,Karl Brooks,Karl,Brooks,Knee,,Doubtful,,,,2026-12-15
 2026,REG,REG,GB,15,00-0038589,TE,Josh Whyle,Josh,Whyle,Concussion,,Out,,,,2026-12-14
-2026,REG,REG,GB,15,00-0038996,TE,Tucker Kraft,Tucker,Kraft,Knee - MCL,,Out,,,,2026-12-14
-2026,REG,REG,GB,15,00-0040012,DE,Collin Oliver,Collin,Oliver,Calf,,Out,,,,2026-12-12
+2026,REG,REG,HOU,15,00-0038599,LB,Henry To'oTo'o,Henry,To'oTo'o,Hand,,Questionable,,,,2026-12-17
+2026,REG,REG,HOU,15,00-0036981,DT,Christian Barmore,Christian,Barmore,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,HOU,15,00-0038618,WR,Xavier Hutchinson,Xavier,Hutchinson,Hip,,Questionable,,,,2026-12-17
+2026,REG,REG,HOU,15,00-0038977,WR,Tank Dell,Tank,Dell,Shoulder,,Questionable,,,,2026-12-17
+2026,REG,REG,HOU,15,00-0041472,TE,Marlin Klein,Marlin,Klein,Concussion,,Questionable,,,,2026-12-17
+2026,REG,REG,HOU,15,00-0036695,DT,Naquan Jones,Naquan,Jones,Hip,,Questionable,,,,2026-12-16
+2026,REG,REG,HOU,15,00-0038127,DE,Logan Hall,Logan,Hall,Knee,,Questionable,,,,2026-12-16
 2026,REG,REG,HOU,15,00-0039857,OT,Blake Fisher,Blake,Fisher,Hamstring,,Out,,,,2026-12-16
 2026,REG,REG,HOU,15,00-0032071,OT,Trent Brown,Trent,Brown,Finger,,Questionable,,,,2026-12-15
 2026,REG,REG,HOU,15,00-0040745,OT,Aireontae Ersery,Aireontae,Ersery,Groin,,Questionable,,,,2026-12-15
 2026,REG,REG,HOU,15,00-0037457,LB,Jake Hansen,Jake,Hansen,Back,,Questionable,,,,2026-12-15
-2026,REG,REG,HOU,15,00-0038608,WR,Kayshon Boutte,Kayshon,Boutte,Hip,,Questionable,,,,2026-12-15
 2026,REG,REG,HOU,15,00-0038131,G,Ed Ingram,Ed,Ingram,Ankle,,Questionable,,,,2026-12-13
-2026,REG,REG,HOU,15,00-0041472,TE,Marlin Klein,Marlin,Klein,Concussion,,Questionable,,,,2026-12-13
-2026,REG,REG,IND,15,00-0034825,DE,Arden Key,Arden,Key,Ankle,,Questionable,,,,2026-12-15
-2026,REG,REG,IND,15,00-0038394,TE,Will Mallory,Will,Mallory,Hamstring,,Questionable,,,,2026-12-15
-2026,REG,REG,IND,15,00-0041125,RB,Seth McGowan,Seth,McGowan,Hamstring,,Questionable,,,,2026-12-15
-2026,REG,REG,IND,15,00-0037190,CB,Sauce Gardner,Sauce,Gardner,Neck,,Out,,,,2026-12-14
-2026,REG,REG,IND,15,00-0035021,WR,Ashton Dulin,Ashton,Dulin,Toe,,Questionable,,,,2026-12-13
+2026,REG,REG,IND,15,,TE,Drew Ogletree,Drew,Ogletree,Knee,,Out,,,,2026-12-18
+2026,REG,REG,IND,15,00-0034825,DE,Arden Key,Arden,Key,Ankle,,Out,,,,2026-12-18
+2026,REG,REG,IND,15,00-0038394,TE,Will Mallory,Will,Mallory,Hamstring,,Out,,,,2026-12-18
+2026,REG,REG,IND,15,00-0037190,CB,Sauce Gardner,Sauce,Gardner,Neck,,Out,,,,2026-12-17
+2026,REG,REG,IND,15,00-0037664,WR,Alec Pierce,Alec,Pierce,Heel,,Out,,,,2026-12-16
 2026,REG,REG,IND,15,00-0038107,DE,Micheal Clemons,Micheal,Clemons,Toe,,Out,,,,2026-12-13
-2026,REG,REG,IND,15,00-0037664,WR,Alec Pierce,Alec,Pierce,Heel,,Out,,,,2026-12-07
+2026,REG,REG,JAX,15,00-0036971,QB,Trevor Lawrence,Trevor,Lawrence,Concussion,,Out,,,,2026-12-18
+2026,REG,REG,JAX,15,00-0040719,RB,Bhayshul Tuten,Bhayshul,Tuten,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,JAX,15,00-0038596,S,Antonio Johnson,Antonio,Johnson,Shoulder,,Questionable,,,,2026-12-16
+2026,REG,REG,JAX,15,00-0034473,LB,Dennis Gardeck,Dennis,Gardeck,Neck,,Questionable,,,,2026-12-16
 2026,REG,REG,JAX,15,00-0040209,LB,Jalen McLeod,Jalen,McLeod,Concussion,,Questionable,,,,2026-12-15
-2026,REG,REG,JAX,15,00-0038606,WR,Parker Washington,Parker,Washington,Shoulder - AC Joint,,Questionable,,,,2026-12-15
-2026,REG,REG,JAX,15,00-0036971,QB,Trevor Lawrence,Trevor,Lawrence,Concussion,,Questionable,,,,2026-12-15
+2026,REG,REG,KC,15,00-0040072,LB,Jeffrey Bassa,Jeffrey,Bassa,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,KC,15,00-0040093,CB,Melvin Smith Jr.,Melvin,Jr.,Hand,,Out,,,,2026-12-17
 2026,REG,REG,KC,15,00-0040748,DT,Omarr Norman-Lott,Omarr,Norman-Lott,Knee,,Questionable,,,,2026-12-15
-2026,REG,REG,KC,15,00-0033873,QB,Patrick Mahomes,Patrick,Mahomes,Hamstring,,Questionable,,,,2026-12-14
 2026,REG,REG,KC,15,00-0036374,CB,L'Jarius Sneed,L'Jarius,Sneed,Knee,,Out,,,,2026-12-11
-2026,REG,REG,LV,15,00-0040199,DT,JJ Pegues,JJ,Pegues,Elbow,,Questionable,,,,2026-12-15
+2026,REG,REG,LV,15,00-0039338,TE,Brock Bowers,Brock,Bowers,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,LV,15,00-0040729,WR,Jack Bech,Jack,Bech,Concussion,,Questionable,,,,2026-12-17
+2026,REG,REG,LV,15,00-0040871,C,Trey Zuhn III,Trey,III,Illness,,Questionable,,,,2026-12-17
+2026,REG,REG,LV,15,00-0037304,FB,Connor Heyward,Connor,Heyward,Illness,,Questionable,,,,2026-12-17
+2026,REG,REG,LV,15,00-0037291,WR,Jalen Nailor,Jalen,Nailor,Knee,,Questionable,,,,2026-12-16
 2026,REG,REG,LV,15,00-0038594,CB,Darrell Luter Jr.,Darrell,Jr.,Hamstring,,Questionable,,,,2026-12-15
 2026,REG,REG,LV,15,00-0037829,G,Spencer Burford,Spencer,Burford,Concussion,,Questionable,,,,2026-12-15
-2026,REG,REG,LV,15,00-0040729,WR,Jack Bech,Jack,Bech,Concussion,,Questionable,,,,2026-12-14
+2026,REG,REG,LAC,15,00-0034356,CB,Donte Jackson,Donte,Jackson,Hamstring,,Questionable,,,,2026-12-18
+2026,REG,REG,LAC,15,00-0040221,S,RJ Mickens,RJ,Mickens,Lower Leg,,Questionable,,,,2026-12-18
+2026,REG,REG,LAC,15,00-0035100,QB,Jake Browning,Jake,Browning,Coach's Decision,,Out,,,,2026-12-18
+2026,REG,REG,LAC,15,00-0040727,WR,Tre' Harris,Tre',Harris,Back,,Out,,,,2026-12-17
+2026,REG,REG,LAC,15,00-0039391,RB,Kimani Vidal,Kimani,Vidal,Knee - MCL,,Out,,,,2026-12-17
+2026,REG,REG,LAC,15,00-0040065,CB,Isas Waxter,Isas,Waxter,Coach's Decision,,Out,,,,2026-12-17
+2026,REG,REG,LAC,15,00-0038381,CB,Kyu Blu Kelly,Kyu,Kelly,Coach's Decision,,Out,,,,2026-12-17
+2026,REG,REG,LAC,15,00-0041107,G,Alex Harkey,Alex,Harkey,Coach's Decision,,Out,,,,2026-12-17
+2026,REG,REG,LAC,15,00-0038553,LB,Daiyan Henley,Daiyan,Henley,Knee,,Out,,,,2026-12-17
 2026,REG,REG,LAC,15,00-0037009,OT,Rashawn Slater,Rashawn,Slater,Ankle,,Out,,,,2026-12-16
-2026,REG,REG,LAC,15,00-0034790,S,Derwin James Jr.,Derwin,Jr.,Hamstring,,Out,,,,2026-12-16
-2026,REG,REG,LAC,15,00-0038553,LB,Daiyan Henley,Daiyan,Henley,Knee,,Questionable,,,,2026-12-16
-2026,REG,REG,LAC,15,00-0039391,RB,Kimani Vidal,Kimani,Vidal,Knee - MCL,,Doubtful,,,,2026-12-16
-2026,REG,REG,LAC,15,00-0033885,TE,David Njoku,David,Njoku,Shoulder,,Questionable,,,,2026-12-16
-2026,REG,REG,LAC,15,00-0040727,WR,Tre' Harris,Tre',Harris,Back,,Questionable,,,,2026-12-16
-2026,REG,REG,LAC,15,00-0038614,FB,Scott Matlock,Scott,Matlock,Illness,,Questionable,,,,2026-12-16
-2026,REG,REG,LAC,15,00-0032103,LB,Denzel Perryman,Denzel,Perryman,Undisclosed,,Out,,,,2026-12-15
-2026,REG,REG,LAC,15,00-0041058,OT,Travis Burke,Travis,Burke,Shoulder,,Questionable,,,,2026-12-14
-2026,REG,REG,LA,15,00-0039774,LB,Omar Speights,Omar,Speights,Knee - MCL,,Doubtful,,,,2026-12-15
-2026,REG,REG,LA,15,00-0039772,CB,Josh Wallace,Josh,Wallace,Hamstring,,Questionable,,,,2026-12-15
-2026,REG,REG,LA,15,00-0039077,OT,Warren McClendon Jr.,Warren,Jr.,Triceps,,Out,,,,2026-12-15
+2026,REG,REG,LA,15,00-0037191,CB,Trent McDuffie,Trent,McDuffie,Ankle,,Questionable,,,,2026-12-18
+2026,REG,REG,LA,15,00-0039077,OT,Warren McClendon Jr.,Warren,Jr.,Triceps,,Out,,,,2026-12-17
+2026,REG,REG,LA,15,00-0039772,CB,Josh Wallace,Josh,Wallace,Hamstring,,Questionable,,,,2026-12-17
+2026,REG,REG,LA,15,00-0039774,LB,Omar Speights,Omar,Speights,Knee - MCL,,Doubtful,,,,2026-12-17
+2026,REG,REG,LA,15,00-0031381,WR,Davante Adams,Davante,Adams,Hamstring,,Out,,,,2026-12-16
+2026,REG,REG,LA,15,00-0033868,DE,Myles Garrett,Myles,Garrett,Knee,,Questionable,,,,2026-12-16
 2026,REG,REG,LA,15,00-0039075,WR,Puka Nacua,Puka,Nacua,Knee - MCL,,Out,,,,2026-12-14
-2026,REG,REG,LA,15,00-0031381,WR,Davante Adams,Davante,Adams,Hamstring,,Out,,,,2026-12-14
-2026,REG,REG,LA,15,00-0039059,P,Ethan Evans,Ethan,Evans,Kneecap,,Out,,,,2026-12-08
-2026,REG,REG,MIA,15,00-0036248,OT,Austin Jackson,Austin,Jackson,Elbow,,Questionable,,,,2026-12-15
-2026,REG,REG,MIA,15,00-0040198,RB,Ollie Gordon II,Ollie,II,Ankle,,Doubtful,,,,2026-12-15
+2026,REG,REG,MIA,15,00-0040198,RB,Ollie Gordon II,Ollie,II,Ankle,,Questionable,,,,2026-12-18
+2026,REG,REG,MIA,15,00-0038128,QB,Malik Willis,Malik,Willis,Groin,,Out,,,,2026-12-17
+2026,REG,REG,MIA,15,00-0040182,S,Dante Trader Jr.,Dante,Jr.,Groin,,Questionable,,,,2026-12-17
+2026,REG,REG,MIA,15,00-0037252,TE,Greg Dulcich,Greg,Dulcich,Ankle,,Questionable,,,,2026-12-16
 2026,REG,REG,MIA,15,00-0039174,OT,Chukwuebuka Godrick,Chukwuebuka,Godrick,Elbow,,Out,,,,2026-12-15
 2026,REG,REG,MIA,15,00-0041533,CB,Chris Johnson,Chris,Johnson,Shoulder,,Out,,,,2026-12-14
 2026,REG,REG,MIA,15,00-0041524,TE,Will Kacmarek,Will,Kacmarek,Ankle,,Questionable,,,,2026-12-14
-2026,REG,REG,MIA,15,00-0038128,QB,Malik Willis,Malik,Willis,Groin,,Out,,,,2026-12-14
-2026,REG,REG,MIA,15,00-0041523,WR,Caleb Douglas,Caleb,Douglas,Quadriceps,,Questionable,,,,2026-12-14
-2026,REG,REG,MIA,15,00-0039383,S,Jaylin Simpson,Jaylin,Simpson,Illness,,Questionable,,,,2026-12-13
+2026,REG,REG,MIN,15,00-0040506,WR,Myles Price,Myles,Price,Groin,,Questionable,,,,2026-12-18
+2026,REG,REG,MIN,15,00-0035229,TE,T.J. Hockenson,T.J.,Hockenson,Illness,,Questionable,,,,2026-12-17
 2026,REG,REG,MIN,15,00-0040215,TE,Gavin Bartholomew,Gavin,Bartholomew,Knee - MCL,,Out,,,,2026-12-15
 2026,REG,REG,MIN,15,00-0035272,LB,Andrew Van Ginkel,Andrew,Ginkel,Shoulder,,Out,,,,2026-12-15
-2026,REG,REG,MIN,15,00-0040506,WR,Myles Price,Myles,Price,Groin,,Questionable,,,,2026-12-15
-2026,REG,REG,MIN,15,00-0036222,CB,Isaiah Rodgers,Isaiah,Rodgers,Thigh,,Questionable,,,,2026-12-15
 2026,REG,REG,MIN,15,00-0035249,TE,Josh Oliver,Josh,Oliver,Biceps,,Out,,,,2026-12-11
+2026,REG,REG,NE,15,00-0038621,WR,DeMario Douglas,DeMario,Douglas,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0036875,RB,Rhamondre Stevenson,Rhamondre,Stevenson,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0034417,OT,Matt Pryor,Matt,Pryor,Thumb,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0039829,LB,Darius Muasau,Darius,Muasau,Shoulder,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0031330,OT,Morgan Moses,Morgan,Moses,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0036187,FB,Reggie Gilliam,Reggie,Gilliam,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0040699,OT,Will Campbell,Will,Campbell,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0038653,DT,Cory Durden,Cory,Durden,Illness,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0038476,QB,Tommy DeVito,Tommy,DeVito,Chest,,Questionable,,,,2026-12-17
+2026,REG,REG,NE,15,00-0040734,RB,TreVeyon Henderson,TreVeyon,Henderson,Illness,,Out,,,,2026-12-17
 2026,REG,REG,NE,15,00-0035676,WR,A.J. Brown,A.J.,Brown,Hamstring,,Out,,,,2026-12-15
-2026,REG,REG,NE,15,00-0040734,RB,TreVeyon Henderson,TreVeyon,Henderson,Illness,,Out,,,,2026-12-15
 2026,REG,REG,NE,15,00-0034828,LB,Harold Landry III,Harold,III,Knee,,Out,,,,2026-12-15
-2026,REG,REG,NE,15,00-0038476,QB,Tommy DeVito,Tommy,DeVito,Ribs,,Questionable,,,,2026-12-15
 2026,REG,REG,NE,15,00-0041541,OT,Caleb Lomu,Caleb,Lomu,Knee,,Doubtful,,,,2026-12-15
 2026,REG,REG,NE,15,00-0039851,QB,Drake Maye,Drake,Maye,Lower Leg,,Out,,,,2026-12-14
-2026,REG,REG,NO,15,,WR,Jalen Moreno-Cropper,Jalen,Moreno-Cropper,Concussion,,Questionable,,,,2026-12-16
+2026,REG,REG,NO,15,,WR,Jalen Moreno-Cropper,Jalen,Moreno-Cropper,Concussion,,Questionable,,,,2026-12-18
+2026,REG,REG,NO,15,00-0040125,OT,Kelvin Banks Jr.,Kelvin,Jr.,Toe,,Questionable,,,,2026-12-18
+2026,REG,REG,NO,15,00-0035316,LB,Kaden Elliss,Kaden,Elliss,Hamstring,,Questionable,,,,2026-12-18
+2026,REG,REG,NO,15,00-0039229,PK,Charlie Smyth,Charlie,Smyth,Hip,,Questionable,,,,2026-12-18
+2026,REG,REG,NO,15,00-0033906,RB,Alvin Kamara,Alvin,Kamara,Illness,,Questionable,,,,2026-12-17
+2026,REG,REG,NO,15,00-0036927,LB,Pete Werner,Pete,Werner,Hamstring,,Questionable,,,,2026-12-17
+2026,REG,REG,NO,15,00-0041099,WR,Barion Brown,Barion,Brown,Knee,,Out,,,,2026-12-17
+2026,REG,REG,NO,15,00-0040166,CB,Quincy Riley,Quincy,Riley,Back,,Questionable,,,,2026-12-16
+2026,REG,REG,NO,15,00-0039622,LB,Isaiah Stalbird,Isaiah,Stalbird,Illness,,Questionable,,,,2026-12-16
+2026,REG,REG,NO,15,00-0040743,QB,Tyler Shough,Tyler,Shough,Shoulder - AC Joint,,Out,,,,2026-12-16
 2026,REG,REG,NO,15,00-0037250,CB,Martin Emerson Jr.,Martin,Jr.,Shin,,Questionable,,,,2026-12-15
-2026,REG,REG,NO,15,00-0041099,WR,Barion Brown,Barion,Brown,Knee,,Out,,,,2026-12-14
-2026,REG,REG,NO,15,00-0040743,QB,Tyler Shough,Tyler,Shough,Shoulder - AC Joint,,Out,,,,2026-12-13
-2026,REG,REG,NO,15,00-0036927,LB,Pete Werner,Pete,Werner,Hamstring,,Questionable,,,,2026-12-13
-2026,REG,REG,NO,15,00-0041326,RB,CJ Donaldson,CJ,Donaldson,Knee,,Out,,,,2026-12-11
-2026,REG,REG,NYG,15,00-0039446,C,Bryan Hudson,Bryan,Hudson,Foot,,Questionable,,,,2026-12-15
-2026,REG,REG,NYG,15,00-0036998,S,Jevon Holland,Jevon,Holland,Shoulder - AC Joint,,Questionable,,,,2026-12-14
-2026,REG,REG,NYG,15,00-0036309,WR,Darnell Mooney,Darnell,Mooney,Knee,,Questionable,,,,2026-12-14
+2026,REG,REG,NYG,15,00-0033290,OT,Jermaine Eluemunor,Jermaine,Eluemunor,Chest,,Questionable,,,,2026-12-18
+2026,REG,REG,NYG,15,00-0039446,C,Bryan Hudson,Bryan,Hudson,Ankle,,Out,,,,2026-12-18
+2026,REG,REG,NYG,15,00-0036998,S,Jevon Holland,Jevon,Holland,Shoulder - AC Joint,,Questionable,,,,2026-12-17
+2026,REG,REG,NYG,15,00-0036309,WR,Darnell Mooney,Darnell,Mooney,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,NYG,15,00-0038496,WR,Xavier Gipson,Xavier,Gipson,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,NYG,15,00-0041505,OT,Francis Mauigoa,Francis,Mauigoa,Shoulder,,Questionable,,,,2026-12-16
 2026,REG,REG,NYG,15,00-0036982,DE,Chauncey Golston,Chauncey,Golston,Neck,,Out,,,,2026-12-13
 2026,REG,REG,NYG,15,00-0040691,QB,Jaxson Dart,Jaxson,Dart,Knee - Meniscus,,Out,,,,2026-12-11
-2026,REG,REG,NYJ,15,00-0039158,OL,Blake Freeland,Blake,Freeland,Back,,Out,,,,2026-12-16
+2026,REG,REG,NYJ,15,00-0040196,DE,Tyler Baron,Tyler,Baron,Knee,,Out,,,,2026-12-17
+2026,REG,REG,NYJ,15,00-0038114,OT,Max Mitchell,Max,Mitchell,Concussion,,Out,,,,2026-12-17
+2026,REG,REG,NYJ,15,00-0034782,DT,Harrison Phillips,Harrison,Phillips,Ankle,,Questionable,,,,2026-12-16
+2026,REG,REG,NYJ,15,00-0039158,OT,Blake Freeland,Blake,Freeland,Back,,Out,,,,2026-12-16
 2026,REG,REG,NYJ,15,00-0041097,G,Anez Cooper,Anez,Cooper,Shoulder,,Out,,,,2026-12-13
-2026,REG,REG,PHI,15,00-0034351,TE,Dallas Goedert,Dallas,Goedert,Shoulder,,Questionable,,,,2026-12-16
+2026,REG,REG,PHI,15,00-0039140,CB,Kelee Ringo,Kelee,Ringo,Hamstring,,Out,,,,2026-12-18
+2026,REG,REG,PHI,15,00-0037079,CB,Riq Woolen,Riq,Woolen,Quadriceps,,Out,,,,2026-12-17
+2026,REG,REG,PHI,15,00-0040024,WR,Darius Cooper,Darius,Cooper,Knee,,Out,,,,2026-12-17
+2026,REG,REG,PHI,15,00-0040071,CB,Mac McWilliams,Mac,McWilliams,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,PHI,15,00-0034351,TE,Dallas Goedert,Dallas,Goedert,Shoulder,,Out,,,,2026-12-17
 2026,REG,REG,PHI,15,00-0032580,CB,Jonathan Jones,Jonathan,Jones,Ankle,,Questionable,,,,2026-12-16
-2026,REG,REG,PHI,15,00-0038386,DT,Jalen Carter,Jalen,Carter,Neck,,Questionable,,,,2026-12-16
-2026,REG,REG,PHI,15,00-0039826,LB,Jeremiah Trotter Jr.,Jeremiah,Jr.,Concussion,,Questionable,,,,2026-12-16
-2026,REG,REG,PHI,15,00-0040708,LB,Jihaad Campbell,Jihaad,Campbell,Knee,,Questionable,,,,2026-12-16
-2026,REG,REG,PHI,15,00-0037079,CB,Riq Woolen,Riq,Woolen,Quadriceps,,Questionable,,,,2026-12-16
-2026,REG,REG,PHI,15,00-0040024,WR,Darius Cooper,Darius,Cooper,Knee,,Questionable,,,,2026-12-16
 2026,REG,REG,PHI,15,00-0040587,C,Drew Kendall,Drew,Kendall,Knee,,Questionable,,,,2026-12-16
 2026,REG,REG,PHI,15,00-0039740,LB,Jalyx Hunt,Jalyx,Hunt,Hand,,Out,,,,2026-12-16
 2026,REG,REG,PHI,15,00-0036224,LB,Jonathan Greenard,Jonathan,Greenard,Ankle,,Out,,,,2026-12-16
-2026,REG,REG,PHI,15,00-0039140,CB,Kelee Ringo,Kelee,Ringo,Hamstring,,Questionable,,,,2026-12-15
-2026,REG,REG,PHI,15,00-0036501,CB,Michael Carter II,Michael,II,Ribs,,Doubtful,,,,2026-12-13
+2026,REG,REG,PIT,15,00-0031136,PK,Chris Boswell,Chris,Boswell,Back,,Questionable,,,,2026-12-17
+2026,REG,REG,PIT,15,00-0039896,C,Zach Frazier,Zach,Frazier,Knee,,Questionable,,,,2026-12-17
+2026,REG,REG,PIT,15,00-0039358,G,Mason McCormick,Mason,McCormick,Ankle,,Out,,,,2026-12-17
+2026,REG,REG,PIT,15,00-0035594,RB,Travis Homer,Travis,Homer,Ankle,,Out,,,,2026-12-16
 2026,REG,REG,PIT,15,00-0040160,LB,Jack Sawyer,Jack,Sawyer,Knee,,Questionable,,,,2026-12-15
-2026,REG,REG,PIT,15,00-0036504,CB,Brandin Echols,Brandin,Echols,Quadriceps,,Questionable,,,,2026-12-15
 2026,REG,REG,PIT,15,00-0035239,CB,Sean Murphy-Bunting,Sean,Murphy-Bunting,Quadriceps,,Questionable,,,,2026-12-15
-2026,REG,REG,PIT,15,00-0035594,RB,Travis Homer,Travis,Homer,Ankle,,Doubtful,,,,2026-12-15
 2026,REG,REG,PIT,15,00-0040232,CB,Donte Kent,Donte,Kent,Knee - ACL,,Out,,,,2026-12-12
-2026,REG,REG,PIT,15,00-0039358,G,Mason McCormick,Mason,McCormick,Ankle,,Out,,,,2026-12-12
-2026,REG,REG,SF,15,00-0036972,QB,Mac Jones,Mac,Jones,Ankle,,Questionable,,,,2026-12-16
-2026,REG,REG,SF,15,00-0036563,CB,Deommodore Lenoir,Deommodore,Lenoir,Knee - MCL,,Questionable,,,,2026-12-15
-2026,REG,REG,SF,15,00-0041035,WR,De'Zhaun Stribling,De'Zhaun,Stribling,Ankle,,Out,,,,2026-12-15
-2026,REG,REG,SF,15,00-0035719,WR,Deebo Samuel Sr.,Deebo,Sr.,Shoulder,,Questionable,,,,2026-12-15
-2026,REG,REG,SF,15,00-0031408,WR,Mike Evans,Mike,Evans,Achilles,,Questionable,,,,2026-12-15
-2026,REG,REG,SF,15,00-0034982,LB,Dre Greenlaw,Dre,Greenlaw,Neck,,Questionable,,,,2026-12-15
-2026,REG,REG,SF,15,00-0039351,G,Dominick Puni,Dominick,Puni,Knee,,Questionable,,,,2026-12-14
-2026,REG,REG,SF,15,00-0040152,CB,Upton Stout,Upton,Stout,Shoulder,,Questionable,,,,2026-12-14
-2026,REG,REG,SF,15,00-0036844,LB,Garret Wallow,Garret,Wallow,Ankle,,Questionable,,,,2026-12-14
-2026,REG,REG,SF,15,00-0034391,S,Siran Neal,Siran,Neal,Knee,,Questionable,,,,2026-12-14
-2026,REG,REG,SF,15,00-0035413,LB,Luke Gifford,Luke,Gifford,Neck,,Questionable,,,,2026-12-14
-2026,REG,REG,SEA,15,00-0037812,OT,Abraham Lucas,Abraham,Lucas,Ankle,,Questionable,,,,2026-12-16
-2026,REG,REG,SEA,15,00-0032387,DT,Jarran Reed,Jarran,Reed,Toe,,Questionable,,,,2026-12-16
-2026,REG,REG,SEA,15,00-0031411,LB,DeMarcus Lawrence,DeMarcus,Lawrence,Shoulder,,Questionable,,,,2026-12-16
-2026,REG,REG,SEA,15,,WR,Irv Charles,Irv,Charles,Concussion,,Questionable,,,,2026-12-16
-2026,REG,REG,SEA,15,00-0034342,G,Quenton Nelson,Quenton,Nelson,Knee,,Questionable,,,,2026-12-16
-2026,REG,REG,SEA,15,00-0037545,WR,Rashid Shaheed,Rashid,Shaheed,Ankle,,Questionable,,,,2026-12-16
-2026,REG,REG,SEA,15,00-0038765,S,Ty Okada,Ty,Okada,Knee,,Out,,,,2026-12-15
-2026,REG,REG,SEA,15,00-0039795,CB,Nehemiah Pritchett,Nehemiah,Pritchett,Hamstring,,Questionable,,,,2026-12-15
+2026,REG,REG,SF,15,00-0035719,WR,Deebo Samuel Sr.,Deebo,Sr.,Shoulder,,Questionable,,,,2026-12-18
+2026,REG,REG,SF,15,00-0031408,WR,Mike Evans,Mike,Evans,Achilles,,Doubtful,,,,2026-12-18
+2026,REG,REG,SF,15,00-0039365,WR,Jacob Cowing,Jacob,Cowing,Coach's Decision,,Out,,,,2026-12-18
+2026,REG,REG,SF,15,00-0031236,WR,Brandin Cooks,Brandin,Cooks,Coach's Decision,,Out,,,,2026-12-17
+2026,REG,REG,SF,15,00-0040589,QB,Kurtis Rourke,Kurtis,Rourke,Coach's Decision,,Out,,,,2026-12-17
+2026,REG,REG,SF,15,00-0036341,DE,Khalid Kareem,Khalid,Kareem,Coach's Decision,,Out,,,,2026-12-17
+2026,REG,REG,SF,15,00-0041090,OT,Enrique Cruz Jr.,Enrique,Jr.,Coach's Decision,,Out,,,,2026-12-17
+2026,REG,REG,SF,15,00-0036563,CB,Deommodore Lenoir,Deommodore,Lenoir,Knee - MCL,,Out,,,,2026-12-17
+2026,REG,REG,SEA,15,00-0039795,CB,Nehemiah Pritchett,Nehemiah,Pritchett,Hamstring,,Out,,,,2026-12-18
+2026,REG,REG,SEA,15,00-0032387,DT,Jarran Reed,Jarran,Reed,Toe,,Questionable,,,,2026-12-18
+2026,REG,REG,SEA,15,00-0031411,LB,DeMarcus Lawrence,DeMarcus,Lawrence,Shoulder,,Out,,,,2026-12-18
+2026,REG,REG,SEA,15,00-0038765,S,Ty Okada,Ty,Okada,Knee,,Out,,,,2026-12-18
+2026,REG,REG,SEA,15,00-0039165,RB,Zach Charbonnet,Zach,Charbonnet,Knee,,Questionable,,,,2026-12-17
 2026,REG,REG,SEA,15,00-0039020,G,Anthony Bradford,Anthony,Bradford,Knee,,Out,,,,2026-12-10
 2026,REG,REG,SEA,15,00-0041512,RB,Jadarian Price,Jadarian,Price,Knee - ACL,,Out,,,,2026-12-09
-2026,REG,REG,TB,15,00-0036411,S,Antoine Winfield Jr.,Antoine,Jr.,Ankle,,Questionable,,,,2026-12-15
-2026,REG,REG,TB,15,00-0034989,OT,Justin Skule,Justin,Skule,Calf,,Questionable,,,,2026-12-15
-2026,REG,REG,TB,15,00-0033921,WR,Chris Godwin Jr.,Chris,Jr.,Shoulder,,Questionable,,,,2026-12-15
-2026,REG,REG,TB,15,00-0033914,LB,Alex Anzalone,Alex,Anzalone,Undisclosed,,Questionable,,,,2026-12-14
-2026,REG,REG,TB,15,00-0036919,RB,Kenny Gainwell,Kenny,Gainwell,Shoulder,,Out,,,,2026-12-02
+2026,REG,REG,TB,15,00-0036411,S,Antoine Winfield Jr.,Antoine,Jr.,Ankle,,Out,,,,2026-12-18
+2026,REG,REG,TB,15,00-0034989,OT,Justin Skule,Justin,Skule,Calf,,Out,,,,2026-12-18
+2026,REG,REG,TB,15,00-0039361,RB,Bucky Irving,Bucky,Irving,Ankle,,Out,,,,2026-12-18
+2026,REG,REG,TB,15,00-0039846,S,Tykee Smith,Tykee,Smith,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,TB,15,00-0033914,LB,Alex Anzalone,Alex,Anzalone,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,TEN,15,00-0035889,P,Tommy Townsend,Tommy,Townsend,Knee,,Out,,,,2026-12-17
+2026,REG,REG,TEN,15,00-0039430,LB,James Williams Sr.,James,Sr.,Groin,,Out,,,,2026-12-17
+2026,REG,REG,TEN,15,00-0039034,G,Peter Skoronski,Peter,Skoronski,Hamstring,,Out,,,,2026-12-17
 2026,REG,REG,TEN,15,00-0038514,DE,Truman Jones,Truman,Jones,Hamstring,,Questionable,,,,2026-12-15
-2026,REG,REG,TEN,15,00-0040503,LB,Dorian Mausi,Dorian,Mausi,Illness,,Questionable,,,,2026-12-15
 2026,REG,REG,TEN,15,00-0036869,OT,Dan Moore Jr.,Dan,Jr.,Biceps,,Questionable,,,,2026-12-15
-2026,REG,REG,TEN,15,00-0037155,S,Tony Adams,Tony,Adams,Hand,,Questionable,,,,2026-12-14
 2026,REG,REG,TEN,15,00-0039731,OT,JC Latham,JC,Latham,Shoulder - AC Joint,,Doubtful,,,,2026-12-13
-2026,REG,REG,TEN,15,00-0040190,G,Jackson Slater,Jackson,Slater,Foot,,Out,,,,2026-12-13
-2026,REG,REG,WAS,15,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee - Meniscus,,Questionable,,,,2026-12-15
+2026,REG,REG,WAS,15,00-0041040,WR,Antonio Williams,Antonio,Williams,Knee - Meniscus,,Questionable,,,,2026-12-18
+2026,REG,REG,WAS,15,00-0036375,CB,Amik Robertson,Amik,Robertson,Ankle,,Questionable,,,,2026-12-17
+2026,REG,REG,WAS,15,00-0039686,TE,Colson Yankoff,Colson,Yankoff,Neck,,Questionable,,,,2026-12-16
+2026,REG,REG,WAS,15,00-0033082,G,Lucas Patrick,Lucas,Patrick,Knee,,Questionable,,,,2026-12-16
+2026,REG,REG,WAS,15,00-0039368,LB,Jordan Magee,Jordan,Magee,Ankle,,Questionable,,,,2026-12-16
+2026,REG,REG,WAS,15,00-0036286,LB,K'Lavon Chaisson,K'Lavon,Chaisson,Knee,,Questionable,,,,2026-12-16
 2026,REG,REG,WAS,15,00-0035279,DE,Charles Omenihu,Charles,Omenihu,Calf,,Questionable,,,,2026-12-15
 2026,REG,REG,WAS,15,00-0036618,G,Sam Cosmi,Sam,Cosmi,Ankle,,Questionable,,,,2026-12-15
 2026,REG,REG,WAS,15,00-0036626,WR,Dyami Brown,Dyami,Brown,Knee,,Out,,,,2026-12-14
-2026,REG,REG,WAS,15,00-0039355,WR,Luke McCaffrey,Luke,McCaffrey,Neck,,Out,,,,2026-12-12

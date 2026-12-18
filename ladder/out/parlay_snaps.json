@@ -2037,5 +2037,325 @@
 ]
 }
 ]
+},
+{
+"week": 15,
+"at": "2026-12-18T18:14:58.654Z",
+"at_label": "Fri Dec 18 at 12:14 PM CT",
+"pull": "pull1218",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4624,
+"cost": 0.3997,
+"payout": 2.502,
+"ev": 0.1569,
+"legs": [
+{
+"id": "L4526",
+"name": "Woody Marks",
+"pid": "00-0040583",
+"team": "HOU",
+"game": "JAX @ HOU",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 25,
+"ask": 73,
+"p": 0.7828,
+"label": "Woody Marks 25+ rushing yards"
+},
+{
+"id": "L3010",
+"name": "Ashton Jeanty",
+"pid": "00-0040122",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7532,
+"label": "Ashton Jeanty 15+ receiving yards"
+},
+{
+"id": "L3258",
+"name": "Fernando Mendoza",
+"pid": "00-0041562",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 73,
+"p": 0.7514,
+"label": "Fernando Mendoza 150+ passing yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4591,
+"cost": 0.4106,
+"payout": 2.435,
+"ev": 0.118,
+"legs": [
+{
+"id": "L4526",
+"name": "Woody Marks",
+"pid": "00-0040583",
+"team": "HOU",
+"game": "JAX @ HOU",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 25,
+"ask": 73,
+"p": 0.7828,
+"label": "Woody Marks 25+ rushing yards"
+},
+{
+"id": "L3145",
+"name": "Mike Washington Jr.",
+"pid": "00-0040878",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7694,
+"label": "Mike Washington Jr. 15+ rushing yards"
+},
+{
+"id": "L749",
+"name": "Rico Dowdle",
+"pid": "00-0036139",
+"team": "PIT",
+"game": "BAL @ PIT",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7622,
+"label": "Rico Dowdle 15+ rushing yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4581,
+"cost": 0.4106,
+"payout": 2.435,
+"ev": 0.1157,
+"legs": [
+{
+"id": "L4526",
+"name": "Woody Marks",
+"pid": "00-0040583",
+"team": "HOU",
+"game": "JAX @ HOU",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 25,
+"ask": 73,
+"p": 0.7828,
+"label": "Woody Marks 25+ rushing yards"
+},
+{
+"id": "L3145",
+"name": "Mike Washington Jr.",
+"pid": "00-0040878",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7694,
+"label": "Mike Washington Jr. 15+ rushing yards"
+},
+{
+"id": "L2265",
+"name": "Tyrone Tracy Jr.",
+"pid": "00-0039384",
+"team": "NYG",
+"game": "CLE @ NYG",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 10,
+"ask": 75,
+"p": 0.7607,
+"label": "Tyrone Tracy Jr. 10+ rushing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.4541,
+"cost": 0.3888,
+"payout": 2.572,
+"ev": 0.1679,
+"legs": [
+{
+"id": "L1578",
+"name": "Tetairoa McMillan",
+"pid": "00-0040124",
+"team": "CAR",
+"game": "CIN @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "rec",
+"side": "Yes",
+"k": 4,
+"ask": 74,
+"p": 0.7484,
+"label": "Tetairoa McMillan 4+ receptions"
+},
+{
+"id": "L1876",
+"name": "Chuba Hubbard",
+"pid": "00-0036555",
+"team": "CAR",
+"game": "CIN @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 10,
+"ask": 74,
+"p": 0.7448,
+"label": "Chuba Hubbard 10+ receiving yards"
+},
+{
+"id": "L2025",
+"name": "Bryce Young",
+"pid": "00-0039150",
+"team": "CAR",
+"game": "CIN @ CAR",
+"kick": "Sun 12:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 225,
+"ask": 71,
+"p": 0.7108,
+"label": "Bryce Young 225+ passing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 2,
+"p": 0.447,
+"cost": 0.4106,
+"payout": 2.435,
+"ev": 0.0887,
+"legs": [
+{
+"id": "L3145",
+"name": "Mike Washington Jr.",
+"pid": "00-0040878",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7694,
+"label": "Mike Washington Jr. 15+ rushing yards"
+},
+{
+"id": "L3010",
+"name": "Ashton Jeanty",
+"pid": "00-0040122",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7532,
+"label": "Ashton Jeanty 15+ receiving yards"
+},
+{
+"id": "L3258",
+"name": "Fernando Mendoza",
+"pid": "00-0041562",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 73,
+"p": 0.7514,
+"label": "Fernando Mendoza 150+ passing yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 3,
+"p": 0.444,
+"cost": 0.3887,
+"payout": 2.573,
+"ev": 0.1422,
+"legs": [
+{
+"id": "L3145",
+"name": "Mike Washington Jr.",
+"pid": "00-0040878",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7694,
+"label": "Mike Washington Jr. 15+ rushing yards"
+},
+{
+"id": "L3029",
+"name": "RJ Harvey",
+"pid": "00-0040730",
+"team": "DEN",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 73,
+"p": 0.7448,
+"label": "RJ Harvey 15+ receiving yards"
+},
+{
+"id": "L3274",
+"name": "Bo Nix",
+"pid": "00-0039732",
+"team": "DEN",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 200,
+"ask": 71,
+"p": 0.7137,
+"label": "Bo Nix 200+ passing yards"
+}
+]
+}
+]
 }
 ]
