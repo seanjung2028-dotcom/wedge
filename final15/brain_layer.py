@@ -294,3 +294,199 @@ RESEARCH.update({
         'Under 3 in 9 of 11 games, with 2 or fewer in each of the last five.',
         'Against it: 3 and 5 catches in Weeks 2 and 6.'], [ESPN_F, NFLV15]),
 })
+
+# ---- Saturday game day for SEA @ PHI and CHI @ BUF, and the Sunday games on Friday's final designations (Sat Dec 19, ~7:30 AM CT, the
+# scheduled Saturday refresh): Kalshi at 7:01 AM CT, ESPN injuries at 7:02 AM CT (Friday's final designations for Sunday: JAX Trevor
+# Lawrence out; DET Sione Vaki and Isiah Pacheco out, Jahmyr Gibbs cleared; TB Bucky Irving out; NYG Darnell Mooney out; CLE Quinshon
+# Judkins out, Denzel Boston questionable; IND Drew Ogletree and Will Mallory out; WSH Dyami Brown out; CAR Feleipe Franks out, Darren
+# Waller doubtful; GB Tucker Kraft out; MIN T.J. Hockenson questionable), forecast at 7:03 AM CT (Green Bay 36°F, 43% chance of snow,
+# gusts to 31 mph). Logs through Week 14. Monday's NE @ KC waits for Saturday's final designations.
+ESPN_S = {'t': 'ESPN NFL injuries, Sat Dec 19 7:02 AM CT', 'u': INJ_URL}
+WX_S = {'t': 'Open-Meteo kickoff forecast, Sat Dec 19, 7:03 AM CT', 'u': 'https://open-meteo.com/'}
+S_ = [ESPN_S, NFLV15, SNAP15]
+def _k(game, line, f, a, src=None): RESEARCH[(game, line)] = _r([f, 'Against it: ' + a], src or S_)
+def _x(game, line, f, a, why, src=None): RESEARCH[(game, line)] = _r([f, 'Against it: ' + a], src or S_, 'Pass', why)
+# Saturday, game day
+_k('SEA @ PHI', 'Eli Stowers under 25 receiving yards (No)', 'Under 25 in 4 of his 5 games with a catch, and 17 and 0 in Weeks 13–14 with Dallas Goedert out, on 23% and 37% of the snaps.',
+   '53 yards in Week 8; Goedert is out again, so he and Zach Ertz share the tight end snaps.')
+_k('SEA @ PHI', 'Elijah Moore under 25 receiving yards (No)', 'Under 25 in 4 of his 5 games with a catch, on 11–39% of the snaps.',
+   '57 in Week 12; with Darius Cooper (knee) out, he may play more snaps than usual.')
+_k('SEA @ PHI', 'Jaxon Smith-Njigba under 9 receptions (No)', 'Under 9 in 9 of 13 games and in each of the last six (6, 7, 8, 7, 2, 7); Seattle is an 11.6-point favorite, which can keep the ball on the ground late.',
+   '9+ four times (9, 10, 12, 9), all before Week 8.')
+_x('SEA @ PHI', 'Makai Lemon under 5 receptions (No)', 'Under 5 in 8 of 13 games, on 83–94% of the snaps.',
+   '5+ in five games, four of them in the last eight (7, 6, 6, 5); Darius Cooper and Dallas Goedert are both out.', 'Under 5 in only 8 of 13 games, and two of Philadelphia’s pass catchers are out.')
+_x('SEA @ PHI', 'Emanuel Wilson under 10 receiving yards (No)', 'Under 10 in 5 of 9 games, with 0 last week.',
+   '39, 11 and 15 in Weeks 4, 5 and 7, when Zach Charbonnet was not playing; Charbonnet is questionable.', 'Under 10 in only 5 of 9 games, and his role grows if Charbonnet sits.')
+_k('CHI @ BUF', 'Tyrell Shavers under 20 receiving yards (No)', 'Under 20 in all four of his games (0, 0, 10, 10), on 28–62% of the snaps; Buffalo forecast 31°F with gusts to 25 mph.',
+   'a small sample; Joshua Palmer is on IR and Keleki Latu is out, so his snaps can rise.', [ESPN_S, NFLV15, SNAP15, WX_S])
+_x('CHI @ BUF', 'Kalif Raymond 15+ receiving yards (Yes)', '15+ in 7 of 13 games, with 55 last week.',
+   'under 15 in six games, three of them in the last six (14, 14, 8); cold and gusty in Buffalo.', '15+ in only 7 of 13 games.', [ESPN_S, NFLV15, WX_S])
+# Sunday, on Friday's final designations
+_k('CIN @ CAR', 'Tommy Tremble 3+ receptions (Yes)', 'Feleipe Franks is out and Darren Waller doubtful; with Waller out in Week 14, Tremble caught 5 on 91% of the snaps, and he has 4 or 5 in four of the last six.',
+   'one catch in five games, all with Waller playing; 3+ in only 8 of 13 overall.')
+_x('CIN @ CAR', "Ja'Marr Chase 6+ receptions (Yes)", '6+ in 8 of 13 games, with 10, 11, 12 and 7 in four of the last six; the 56.1 total is the week’s highest.',
+   '1 catch in Week 12, and 2–5 in four other games.', '6+ in only 8 of 13 games, well under the 74¢ price.')
+_k('CIN @ CAR', 'Tetairoa McMillan under 90 receiving yards (No)', 'Under 90 in 10 of 13 games, and in five of the last six (56, 35, 71, 77, 71).',
+   '101, 192 and 94 in three games; Xavier Legette is on IR, and the 56.1 total is the week’s highest.')
+_k('CIN @ CAR', 'Chuba Hubbard 60+ rushing yards (Yes)', '60+ in 9 of 13 games and in five of the last six (79, 92, 120, 198, 174), on 76–90% of the snaps.',
+   '33, 49, 51 and 53 in four games; Carolina is a 3.2-point underdog.')
+_x('CIN @ CAR', 'Jonathon Brooks under 15 receiving yards (No)', 'Under 15 in 2 of his 4 games (−5 and 4).',
+   '48 and 34 in the other two, including last week.', 'Under 15 in only 2 of 4 games, and 34 last week.')
+_x('MIA @ GB', 'Caleb Douglas under 70 receiving yards (No)', 'Under 70 in 5 of 10 games; Green Bay forecast 36°F with a 43% chance of snow and gusts to 31 mph.',
+   '70 or more in five games (94, 70, 70, 71, 70); Miami is a 13.8-point underdog and will be throwing.', 'Under 70 in only 5 of 10 games, four of the misses at 70–71.', [ESPN_S, NFLV15, WX_S])
+_k('MIA @ GB', 'Greg Dulcich 2+ receptions (Yes)', '2+ in 11 of 12 games, on 56–68% of the snaps; as a 13.8-point underdog Miami will be throwing.',
+   '0 in Week 10, and exactly 2 in three of the last six; snow and gusts to 31 mph in Green Bay.', [ESPN_S, NFLV15, SNAP15, WX_S])
+_x('MIA @ GB', 'Jonnu Smith under 3 receptions (No)', 'Under 3 in all five games with a catch, and 0 on 59% of the snaps last week.',
+   'Tucker Kraft (knee) is out, which makes him the lead tight end; he played 12–36% of the snaps before last week.', 'With Kraft out his role changes, and his log comes from a much smaller one.')
+_k('MIA @ GB', 'Josh Jacobs under 30 receiving yards (No)', 'Under 30 in 4 of his 5 games (13, 0, 8, 15); Green Bay is a 13.8-point favorite in snow and wind, which favors handoffs over throws to him.',
+   '55 in Week 7.', [ESPN_S, NFLV15, WX_S])
+_k('MIA @ GB', 'Christian Watson 4+ receptions (Yes)', '4+ in 10 of 13 games and in five of the last six (8, 7, 4, 4, 6), on 57–87% of the snaps.',
+   'snow and gusts to 31 mph, and as a 13.8-point favorite Green Bay may run late; 3 catches in three games.', [ESPN_S, NFLV15, SNAP15, WX_S])
+_x('JAX @ HOU', 'Marvin Harrison Jr. 2+ receptions (Yes)', '2+ in 6 of 10 games, with 4, 4 and 5 in the last three.',
+   '1 or 0 in four games, on 46–77% of the snaps.', '2+ in only 6 of 10 games.')
+_x('JAX @ HOU', 'Nico Collins 4+ receptions (Yes)', '4+ in 7 of 11 games.',
+   '3 catches in two of the last six, and 2 in Week 7.', '4+ in only 7 of 11 games.')
+_k('JAX @ HOU', 'Tank Dell under 50 receiving yards (No)', 'Under 50 in 5 of 7 games, on 34–47% of the snaps; Jacksonville is without Trevor Lawrence (concussion), so Houston can lean on the run.',
+   '105 and 64 in Weeks 9 and 12.')
+_x('JAX @ HOU', 'Kayshon Boutte under 25 receiving yards (No)', 'Under 25 in 4 of 10 games.',
+   '25+ in six games, and he has not played since Week 11.', 'Under 25 in only 4 of 10 games; his role on his return is unclear.')
+_x('JAX @ HOU', 'C.J. Stroud under 20 rushing yards (No)', 'Under 20 in 8 of 13 games, with 3 and 11 in the last two.',
+   '20 or more in five games, four in a row in Weeks 9–12 (20, 20, 27, 27).', 'Under 20 in only 8 of 13 games.')
+_k('CLE @ NYG', 'Malik Nabers 40+ receiving yards (Yes)', '40+ in 10 of 13 games and in five of the last six (43, 44, 55, 77, 66); Darnell Mooney (knee) is out.',
+   '1, 26 and 27 in three games; Jaxson Dart is on IR, so a backup is throwing.')
+_k('CLE @ NYG', 'Dylan Sampson 15+ receiving yards (Yes)', '15+ in 6 of 8 games, with 56 last week; Quinshon Judkins (concussion) is out, which leaves more of the backfield to him.',
+   '6 in Week 13 and 0 in Week 1, on 32–58% of the snaps.')
+_x('CLE @ NYG', 'Xavier Gipson under 15 receiving yards (No)', 'Under 15 in 3 of his 4 games with a catch.',
+   '20 yards on 20% of the snaps last week, and Darnell Mooney (knee) is out, which should give him more snaps.', 'His role grows with Mooney out, and his log comes from 1–20% of the snaps.')
+_k('CLE @ NYG', 'Cam Skattebo under 15 receiving yards (No)', 'Under 15 in 7 of 10 games and in five of the last six (12, −3, 14, 10, 7).',
+   '19, 40 and 44 in three games.')
+_k('CLE @ NYG', 'KC Concepcion Jr. under 6 receptions (No)', 'Under 6 in 10 of 13 games, and in five of the last six (3, 4, 3, 5, 3).',
+   '9 catches last week and 8 in Week 7; Denzel Boston (concussion/quadriceps) is questionable, and his absence would send more targets his way.')
+_k('BAL @ PIT', 'Jaylen Warren 40+ rushing yards (Yes)', '40+ in 11 of 13 games, and in each of the last three (46, 63, 42); Travis Homer is on IR.',
+   '15 and 28 in Weeks 10–11; Baltimore allows 3.57 yards a carry (5th fewest).')
+_k('BAL @ PIT', 'Mark Andrews under 30 receiving yards (No)', 'Under 30 in 10 of 13 games and in five of the last six (14, 19, 14, 20, 19).',
+   '82 in Week 10 and 49 in each of Weeks 1–2; Devontez Walker (knee) is out.')
+_k('BAL @ PIT', 'Rashod Bateman under 3 receptions (No)', 'Under 3 in 9 of 12 games and in five of his last six; he returns after missing Weeks 13–14.',
+   '7 and 5 catches in Weeks 2 and 5; Devontez Walker (knee) is out.')
+_k('BAL @ PIT', 'Rico Dowdle under 60 rush + rec yards (No)', 'Under 60 in 8 of 10 games, on 11–46% of the snaps; Baltimore allows 3.57 yards a carry (5th fewest).',
+   '86 and 74 in Weeks 7 and 12; Travis Homer is on IR, which can add touches.')
+_k('BAL @ PIT', 'Pat Freiermuth under 40 receiving yards (No)', 'Under 40 in 10 of 13 games.',
+   '52 last week on 79% of the snaps, and 44 and 46 in two others.')
+_k('NO @ TB', 'Jordyn Tyson under 50 receiving yards (No)', 'Under 50 in 5 of 6 games (30, 6, 38, 38, 26), with Spencer Rattler starting for the injured Tyler Shough.',
+   '80 in Week 10; Barion Brown (knee) is out.')
+_k('NO @ TB', 'Baker Mayfield under 25 rushing yards (No)', 'Under 25 in 7 of 10 games, with 20, 20 and 0 in the last three.',
+   '36, 30 and 29 in three games; Bucky Irving (ankle) is out.')
+_k('NO @ TB', 'Devaughn Vele 15+ receiving yards (Yes)', '15+ in 12 of 13 games, on 86–93% of the snaps; Barion Brown (knee) is out.',
+   '14 in Week 10 and 17 in Week 9; Spencer Rattler is starting.')
+_k('NO @ TB', 'Spencer Rattler 10+ rushing yards (Yes)', '25 and 18 in his two starts (Weeks 13–14), with Tyler Shough (shoulder) still out.',
+   'only two starts, and 0 in Week 12 on 10% of the snaps.')
+_k('NO @ TB', 'Cade Otton under 5 receptions (No)', 'Under 5 in 9 of 12 games, on 83–97% of the snaps.',
+   '9 catches last week and 5 in two others; with Bucky Irving out, more short throws can go to him.')
+_k('IND @ TEN', 'Daniel Bellinger under 20 receiving yards (No)', 'Under 20 in 11 of 13 games and in four of the last five (6, 5, −1, 3).',
+   '36 and 23 in Weeks 8 and 13.')
+_x('IND @ TEN', 'Jonathan Taylor under 130 rush + rec yards (No)', 'Under 130 in 9 of 13 games.',
+   '179 and 135 in two of his last three, and 132 and 151 earlier.', 'Under 130 in only 9 of 13 games, and over it in two of the last three.')
+_x('IND @ TEN', 'Laquon Treadwell 15+ receiving yards (Yes)', '15+ in 9 of 13 games, with 56 last week.',
+   '0 in three games, two of them in the last six, and 12 in Week 12.', '15+ in 9 of 13, and missed three of the last six.')
+_k('IND @ TEN', 'Tony Pollard under 30 receiving yards (No)', 'Under 30 in 12 of 13 games, on 80–96% of the snaps.',
+   '66 in Week 10; the game is about even, with a 48.1 total.')
+_x('IND @ TEN', 'Tyler Warren 25+ receiving yards (Yes)', '25+ in 6 of 11 games; Drew Ogletree and Will Mallory are both out, which leaves more of the tight end work to him.',
+   'under 25 in five games, including 1 and 22 in Weeks 10–11.', '25+ in only 6 of 11 games.')
+_k('ATL @ WSH', 'Bijan Robinson 60+ rushing yards (Yes)', '60+ in 11 of 13 games, on 71–86% of the snaps.',
+   '18 and 31 in the last two weeks; Washington is a 5.6-point favorite, and a deficit can cut his carries.')
+_k('ATL @ WSH', 'Austin Ekeler under 30 rushing yards (No)', 'Under 30 in 7 of 10 games, on 26–36% of the snaps.',
+   '36, 41 and 30 in three games; Washington is a 5.6-point favorite, and a lead adds late carries.')
+_x('ATL @ WSH', 'Jayden Daniels under 40 rushing yards (No)', 'Under 40 in 7 of 11 games.',
+   '75 last week, and 55, 69 and 103 in three others.', 'Under 40 in only 7 of 11 games, and 75 last week.')
+_x('ATL @ WSH', 'Chig Okonkwo 25+ receiving yards (Yes)', '25+ in 6 of 11 games; Dyami Brown (knee) is out and Antonio Williams questionable.',
+   '12 in each of the last two weeks.', '25+ in only 6 of 11 games, and 12 in each of the last two.')
+_k('ATL @ WSH', 'Kyle Pitts Sr. under 50 receiving yards (No)', 'Under 50 in 11 of 13 games and in five of the last six.',
+   '60 and 50 in Weeks 6 and 10.')
+_k('NYJ @ ARI', 'Breece Hall 10+ receiving yards (Yes)', '10+ in 7 of 8 games.',
+   '0 in Week 12 on 35% of the snaps; he shares the backfield with Braelon Allen.')
+_k('NYJ @ ARI', 'Mason Taylor 2+ receptions (Yes)', '2+ in 9 of 10 games, on 65–83% of the snaps.',
+   '1 catch in Week 9.')
+_k('NYJ @ ARI', 'Braelon Allen 40+ rushing yards (Yes)', '40+ in 10 of 13 games and in five of the last six (147, 40, 75, 54, 62); the Jets are 5.1-point favorites.',
+   '33 in Week 9, and 7 and 14 early in the season.')
+_x('NYJ @ ARI', 'Kenyon Sadiq under 3 receptions (No)', 'Under 3 in 9 of 13 games.',
+   '3+ in four games, two of them in the last six (4 and 3), on 41–58% of the snaps.', 'Under 3 in only 9 of 13 games.')
+_x('NYJ @ ARI', 'Adonai Mitchell under 60 receiving yards (No)', 'Under 60 in 5 of 9 games.',
+   '142, 65, 63 and 60 in four games.', 'Under 60 in only 5 of 9 games.')
+_k('DAL @ LAR', 'Kyren Williams under 4 receptions (No)', 'Under 4 in 9 of 13 games and in five of the last six (1, 3, 2, 1, 0).',
+   '6, 10 and 6 in Weeks 3–5 and 4 in Week 12; Davante Adams (hamstring) and Puka Nacua (IR) are out.')
+_k('DAL @ LAR', 'Max Klare under 2 receptions (No)', 'One catch in Weeks 13 and 14 and none in Weeks 10 and 12, on 5–55% of the snaps.',
+   'a small sample, and the Rams are short of receivers.')
+_k('DAL @ LAR', 'George Pickens under 90 receiving yards (No)', 'Under 90 in 9 of 12 games.',
+   '130, 145 and 102 in three games; the 51.7 total is the week’s third highest, and Jake Ferguson is questionable.')
+_x('DAL @ LAR', 'Javonte Williams under 20 receiving yards (No)', 'Under 20 in 7 of 13 games.',
+   '20–24 in three of his last six.', 'Under 20 in only 7 of 13 games, and 20+ in three of the last six.')
+_k('DAL @ LAR', 'CJ Daniels under 25 receiving yards (No)', 'Under 25 in all three games with a catch (22, 0, 20), on 19–61% of the snaps.',
+   'with Davante Adams and Puka Nacua out he may run more routes, and 22 and 20 left little room.')
+_k('DEN @ LV', 'Mike Washington Jr. 15+ rushing yards (Yes)', '15+ in 10 of 13 games and in five of the last six (83, 23, 42, 19, 58).',
+   '−3 in Week 9, on 21–33% of the snaps; Denver averages 6.70 defenders in the box on runs (9th most).')
+_k('DEN @ LV', 'Fernando Mendoza under 30 rushing yards (No)', 'Under 30 in all five of his games (3, 22, 22, 10, 19).',
+   'Las Vegas is a 6.8-point underdog, and a quarterback under pressure can scramble more.')
+_k('DEN @ LV', 'Jaylen Waddle 3+ receptions (Yes)', '3+ in 9 of 13 games and in five of the last six (3, 3, 5, 5, 4).',
+   '1 catch in Week 9 and 1–2 in three early games, on 43–68% of the snaps.')
+_x('DEN @ LV', 'Ashton Jeanty under 100 rush + rec yards (No)', 'Under 100 in 9 of 13 games.',
+   '169 and 108 in Weeks 11–12, and 147 and 126 earlier.', 'Under 100 in only 9 of 13 games.')
+_k('DEN @ LV', 'Pat Bryant 3+ receptions (Yes)', '3+ in 7 of 9 games and in each of the last six (3, 4, 3, 4, 8, 4), on 55–78% of the snaps.',
+   '0 and 2 in Weeks 2–3.')
+_k('DET @ MIN', 'Aaron Jones Sr. under 50 rushing yards (No)', 'Under 50 in five of the last six (16, 47, 30, 40, 34), on 39–51% of the snaps.',
+   '58–113 in four games early in the season, when he was the lead back, and 56 in Week 13; under 50 in only 8 of 13 overall.')
+_x('DET @ MIN', 'Jahmyr Gibbs under 40 receiving yards (No)', 'Under 40 in 6 of 12 games.',
+   '99, 47 and 91 in three of the last four, and Sione Vaki and Isiah Pacheco are out.', 'Under 40 in only 6 of 12 games, and his load grows with two backs out.')
+_x('DET @ MIN', 'Cody White under 15 receiving yards (No)', 'Under 15 in 7 of 11 games, and 0 in each of the last three.',
+   '22–44 in four games; T.J. Hockenson is questionable and two other tight ends are on IR, which can mean more three-receiver sets.', 'Under 15 in only 7 of 11 games, and his snaps can grow.')
+_k('DET @ MIN', 'Amon-Ra St. Brown under 100 receiving yards (No)', 'Under 100 in 10 of 13 games, on 79–86% of the snaps.',
+   '142, 153 and 146 in three games, and 98 and 92 in two of the last six.')
+_x('DET @ MIN', 'Jameson Williams 3+ receptions (Yes)', '3+ in 9 of 13 games.',
+   '1 catch in two of the last six.', '3+ in only 9 of 13, and one catch twice in the last six.')
+# Saturday Dec 19, second round: the lines that moved up once the passes above came off
+_k('SEA @ PHI', 'Makai Lemon 15+ receiving yards (Yes)', '15+ in 10 of 13 games and in five of the last six (57, 61, 51, 21, 47), on 83–94% of the snaps; Darius Cooper and Dallas Goedert are out.',
+   'Seattle allows the fewest receiver yards in the league (101.2 a game), and he had 3 in Week 11.')
+_k('CHI @ BUF', 'Kyle Monangai under 15 receiving yards (No)', 'Under 15 in 7 of 8 games, including 10 on 82% of the snaps in Week 14 with D’Andre Swift out; Swift is back.',
+   '24 in Week 1, and 13 and 14 in two of the last three.')
+_x('CIN @ CAR', "Ja'Marr Chase 70+ receiving yards (Yes)", '70+ in 8 of 13 games, with 155, 231, 172 and 80 in four of the last six; the 56.1 total is the week’s highest.',
+   'under 70 in five games, including 31 and 15 in Weeks 11–12.', '70+ in only 8 of 13 games.')
+_k('CIN @ CAR', 'Jack Endries under 20 receiving yards (No)', 'Under 20 in 5 of 7 games, with 4 and 14 in the last two, on 26–41% of the snaps.',
+   '33 and 45 in Weeks 11–12; Carolina allows 52.8 tight end yards a game (15th most), and the total is 56.1.')
+_k('JAX @ HOU', 'Nico Collins under 90 receiving yards (No)', 'Under 90 in 8 of 11 games; Jacksonville is without Trevor Lawrence (concussion), so Houston may not need to throw much.',
+   '118, 94 and 102 in three games, two of them in the last six.')
+_k('JAX @ HOU', 'Marvin Harrison Jr. 15+ receiving yards (Yes)', '15+ in 7 of 10 games and in each of the last four (20, 63, 48, 38); Jacksonville allows 168.4 receiver yards a game (4th most).',
+   '0, 12 and 6 in three games, on 46–77% of the snaps.')
+_k('JAX @ HOU', 'Woody Marks 25+ rushing yards (Yes)', '25+ in five of the last six (66, 70, 50, 45, 40), on 44–53% of the snaps; Houston is a 3.7-point favorite against a team without its starting quarterback.',
+   '13 in Week 12, and 8, 15 and 22 early in the season; 25+ in 8 of 12 overall.')
+_k('JAX @ HOU', 'Bhayshul Tuten under 3 receptions (No)', 'Under 3 in 8 of 11 games, with 0 last week.',
+   '3 or 4 catches in three games, two of them in Weeks 10–11; a backup quarterback can lean on short throws to the backs.')
+_k('CLE @ NYG', 'Harold Fannin Jr. under 70 receiving yards (No)', 'Under 70 in 10 of 13 games and in each of the last four (52, 61, 45 and 42).',
+   '154 and 91 twice in Weeks 7–10, on 82–87% of the snaps; Denzel Boston is questionable.')
+_x('IND @ TEN', 'Laquon Treadwell 2+ receptions (Yes)', '2+ in 7 of 13 games, with 5 last week.',
+   '0 or 1 catch in six games, five of them in the last seven.', '2+ in only 7 of 13 games.')
+_k('IND @ TEN', 'Elic Ayomanor under 4 receptions (No)', 'Under 4 in 11 of 13 games.',
+   '5 in Week 10 and 4 last week, on 79% of the snaps.')
+_k('ATL @ WSH', 'Jacory Croskey-Merritt under 80 rushing yards (No)', 'Under 80 in 7 of 9 games, on 41–57% of the snaps; Austin Ekeler shares the carries.',
+   '130 last week and 82 in Week 5; Washington is a 5.6-point favorite.')
+_k('ATL @ WSH', 'Jahan Dotson under 3 receptions (No)', 'Under 3 in 9 of 11 games and in four of the last six (1, 2, 2, 1).',
+   '3 catches in Weeks 6 and 10, on 72–93% of the snaps.')
+_x('NYJ @ ARI', 'Garrett Wilson under 80 receiving yards (No)', 'Under 80 in 7 of 12 games.',
+   '83–107 in five games, three of them in the last six.', 'Under 80 in only 7 of 12 games.')
+_k('NYJ @ ARI', 'Harrison Wallace III 25+ receiving yards (Yes)', '25+ in 3 of his 4 games (57, 29, 114), on 33–73% of the snaps.',
+   'a small sample; 9 in Week 10 on 14% of the snaps; the Jets allow 120.1 receiver yards a game (3rd fewest), and Carson Beck (back) is questionable.')
+_x('DAL @ LAR', 'Javonte Williams under 100 rush + rec yards (No)', 'Under 100 in 9 of 13 games.',
+   '124 and 123 in two of the last six, and 103 and 155 earlier.', 'Under 100 in only 9 of 13 games, and over it twice in the last six.')
+_k('DEN @ LV', 'Ashton Jeanty under 60 rushing yards (No)', 'Under 60 in 11 of 13 games and in five of the last six (9, 25, 18, 42, 54).',
+   '102 in Week 1 and 79 in Week 11; Denver allows 4.27 yards a carry (12th most).')
+_k('DET @ MIN', 'Jameson Williams 30+ receiving yards (Yes)', '30+ in 12 of 13 games, with 132 last week, on 72–93% of the snaps.',
+   '28 in Week 13 and 31 in Week 9, close calls.')
+_k('DET @ MIN', 'Jordan Addison under 5 receptions (No)', 'Under 5 in 8 of 9 games and in each of the last six (4, 2, 3, 2, 4, 4).',
+   '5 in Week 3; T.J. Hockenson is questionable and two tight ends are on IR, which can send more throws to the receivers.')
+_k('DET @ MIN', 'Sam LaPorta 3+ receptions (Yes)', '3+ in 11 of 13 games, on 82–94% of the snaps.',
+   '1 catch in Weeks 7 and 10, and exactly 3 in three of the last six.')
+# Saturday Dec 19, third round
+_x('CIN @ CAR', 'Andrei Iosivas under 20 receiving yards (No)', 'Under 20 in 2 of his 4 games with a catch (12 and 7).',
+   '51 and 45 in Weeks 12–13, on 61–88% of the snaps.', 'Under 20 in only 2 of 4 games, and 45+ in two of the last three.')
+_x('NYJ @ ARI', 'Trey McBride under 9 receptions (No)', 'Under 9 in 8 of 13 games, with 6 and 3 in his last two.',
+   '9 or 10 catches in five games, on 80–94% of the snaps.', 'Under 9 in only 8 of 13 games.')
+_k('DAL @ LAR', 'CeeDee Lamb 6+ receptions (Yes)', '6+ in 9 of 13 games and in five of the last six (7, 10, 7, 11, 7); Jake Ferguson is questionable.',
+   'the Rams allow 9.5 receiver catches a game (3rd fewest); 5 in Week 13, and 2 and 5 in two others.')

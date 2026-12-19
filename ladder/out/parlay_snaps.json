@@ -2357,5 +2357,325 @@
 ]
 }
 ]
+},
+{
+"week": 15,
+"at": "2026-12-19T13:01:52.730Z",
+"at_label": "Sat Dec 19 at 7:01 AM CT",
+"pull": "pull1219",
+"parlays": [
+{
+"scope": "cross",
+"rank": 1,
+"p": 0.4689,
+"cost": 0.3942,
+"payout": 2.537,
+"ev": 0.1894,
+"legs": [
+{
+"id": "L4914",
+"name": "Woody Marks",
+"pid": "00-0040583",
+"team": "HOU",
+"game": "JAX @ HOU",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 25,
+"ask": 72,
+"p": 0.771,
+"label": "Woody Marks 25+ rushing yards"
+},
+{
+"id": "L7218",
+"name": "Joe Milton III",
+"pid": "00-0039398",
+"team": "PHI",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 125,
+"ask": 75,
+"p": 0.7695,
+"label": "Joe Milton III 125+ passing yards"
+},
+{
+"id": "L6938",
+"name": "Makai Lemon",
+"pid": "00-0040867",
+"team": "PHI",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 73,
+"p": 0.7579,
+"label": "Makai Lemon 15+ receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 2,
+"p": 0.4677,
+"cost": 0.4106,
+"payout": 2.435,
+"ev": 0.139,
+"legs": [
+{
+"id": "L7218",
+"name": "Joe Milton III",
+"pid": "00-0039398",
+"team": "PHI",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 125,
+"ask": 75,
+"p": 0.7695,
+"label": "Joe Milton III 125+ passing yards"
+},
+{
+"id": "L3353",
+"name": "Mike Washington Jr.",
+"pid": "00-0040878",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7691,
+"label": "Mike Washington Jr. 15+ rushing yards"
+},
+{
+"id": "L6938",
+"name": "Makai Lemon",
+"pid": "00-0040867",
+"team": "PHI",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 73,
+"p": 0.7579,
+"label": "Makai Lemon 15+ receiving yards"
+}
+]
+},
+{
+"scope": "cross",
+"rank": 3,
+"p": 0.4663,
+"cost": 0.3996,
+"payout": 2.503,
+"ev": 0.167,
+"legs": [
+{
+"id": "L4914",
+"name": "Woody Marks",
+"pid": "00-0040583",
+"team": "HOU",
+"game": "JAX @ HOU",
+"kick": "Sun 12:00 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 25,
+"ask": 72,
+"p": 0.771,
+"label": "Woody Marks 25+ rushing yards"
+},
+{
+"id": "L3466",
+"name": "Fernando Mendoza",
+"pid": "00-0041562",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 74,
+"p": 0.7639,
+"label": "Fernando Mendoza 150+ passing yards"
+},
+{
+"id": "L3219",
+"name": "Ashton Jeanty",
+"pid": "00-0040122",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7576,
+"label": "Ashton Jeanty 15+ receiving yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 1,
+"p": 0.4763,
+"cost": 0.3942,
+"payout": 2.537,
+"ev": 0.2083,
+"legs": [
+{
+"id": "L7218",
+"name": "Joe Milton III",
+"pid": "00-0039398",
+"team": "PHI",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 125,
+"ask": 75,
+"p": 0.7695,
+"label": "Joe Milton III 125+ passing yards"
+},
+{
+"id": "L6938",
+"name": "Makai Lemon",
+"pid": "00-0040867",
+"team": "PHI",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 73,
+"p": 0.7579,
+"label": "Makai Lemon 15+ receiving yards"
+},
+{
+"id": "L6854",
+"name": "DeVonta Smith",
+"pid": "00-0036912",
+"team": "PHI",
+"game": "SEA @ PHI",
+"kick": "Sat 4:00 PM CT",
+"stat": "rec",
+"side": "Yes",
+"k": 4,
+"ask": 72,
+"p": 0.7427,
+"label": "DeVonta Smith 4+ receptions"
+}
+]
+},
+{
+"scope": "same",
+"rank": 2,
+"p": 0.4615,
+"cost": 0.4051,
+"payout": 2.468,
+"ev": 0.1391,
+"legs": [
+{
+"id": "L3466",
+"name": "Fernando Mendoza",
+"pid": "00-0041562",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 74,
+"p": 0.7639,
+"label": "Fernando Mendoza 150+ passing yards"
+},
+{
+"id": "L3219",
+"name": "Ashton Jeanty",
+"pid": "00-0040122",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7576,
+"label": "Ashton Jeanty 15+ receiving yards"
+},
+{
+"id": "L3157",
+"name": "Tre Tucker",
+"pid": "00-0038563",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 73,
+"p": 0.7361,
+"label": "Tre Tucker 15+ receiving yards"
+}
+]
+},
+{
+"scope": "same",
+"rank": 3,
+"p": 0.4592,
+"cost": 0.4162,
+"payout": 2.402,
+"ev": 0.1033,
+"legs": [
+{
+"id": "L3353",
+"name": "Mike Washington Jr.",
+"pid": "00-0040878",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "rushyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7691,
+"label": "Mike Washington Jr. 15+ rushing yards"
+},
+{
+"id": "L3466",
+"name": "Fernando Mendoza",
+"pid": "00-0041562",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "passyd",
+"side": "Yes",
+"k": 150,
+"ask": 74,
+"p": 0.7639,
+"label": "Fernando Mendoza 150+ passing yards"
+},
+{
+"id": "L3219",
+"name": "Ashton Jeanty",
+"pid": "00-0040122",
+"team": "LV",
+"game": "DEN @ LV",
+"kick": "Sun 3:25 PM CT",
+"stat": "recyd",
+"side": "Yes",
+"k": 15,
+"ask": 75,
+"p": 0.7576,
+"label": "Ashton Jeanty 15+ receiving yards"
+}
+]
+}
+]
 }
 ]
