@@ -557,8 +557,11 @@ _sp40 = _ilu.spec_from_file_location('r40_week15', V + 'r40_week15.py'); _r40 = 
 s, js = _r40.apply(s, js, _r32.CHK)
 # round 41 (Sat Dec 19): the front page from the owner's notes (top bar spread across, a minimal landing screen, Recent Hits as
 # the record on the left third and one game card at a time on the right)
-_sp41 = _ilu.spec_from_file_location('r41_front', V + 'r41_front.py'); _r41 = _ilu.module_from_spec(_sp41); _sp41.loader.exec_module(_r41)
-s, js = _r41.apply(s, js)
+# Turned off Fri Dec 18, 10:06 PM HST (owner: "Go back to this conception of the home page", with a screenshot of the round-26 home page);
+# r41_front.py is kept, unused.
+if False:
+    _sp41 = _ilu.spec_from_file_location('r41_front', V + 'r41_front.py'); _r41 = _ilu.module_from_spec(_sp41); _sp41.loader.exec_module(_r41)
+    s, js = _r41.apply(s, js)
 s = s.replace('@@JS@@', '<script>' + js + '</script>')
 s = s.replace('<title>Wedge', '<title>Wedge')
 open(V + 'index_full.html', 'w').write(s)
