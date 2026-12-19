@@ -562,6 +562,10 @@ s, js = _r40.apply(s, js, _r32.CHK)
 if False:
     _sp41 = _ilu.spec_from_file_location('r41_front', V + 'r41_front.py'); _r41 = _ilu.module_from_spec(_sp41); _sp41.loader.exec_module(_r41)
     s, js = _r41.apply(s, js)
+# round 42 (Sat Dec 19): the home page's scroll and design after marble.studio and semiconbio.com (owner's references): a pinned
+# hero stage, numbered chapters, lighter statements that rise into place, a grey Why Wedge chapter and a turning football
+_sp42 = _ilu.spec_from_file_location('r42_scroll', V + 'r42_scroll.py'); _r42 = _ilu.module_from_spec(_sp42); _sp42.loader.exec_module(_r42)
+s, js = _r42.apply(s, js)
 s = s.replace('@@JS@@', '<script>' + js + '</script>')
 s = s.replace('<title>Wedge', '<title>Wedge')
 open(V + 'index_full.html', 'w').write(s)
