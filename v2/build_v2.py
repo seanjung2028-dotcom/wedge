@@ -566,6 +566,11 @@ if False:
 # hero stage, numbered chapters, lighter statements that rise into place, a grey Why Wedge chapter and a turning football
 _sp42 = _ilu.spec_from_file_location('r42_scroll', V + 'r42_scroll.py'); _r42 = _ilu.module_from_spec(_sp42); _sp42.loader.exec_module(_r42)
 s, js = _r42.apply(s, js)
+# round 43 (Sat Dec 19): the home page's design across the whole site; the top bar evenly spread on frosted glass; the footer
+# wordmark smaller with a moving triangle (owner, Sat Dec 19, 12:07 and 12:11 AM HST). Set to `if False:` to go back to round 42 alone.
+if True:
+    _sp43 = _ilu.spec_from_file_location('r43_site', V + 'r43_site.py'); _r43 = _ilu.module_from_spec(_sp43); _sp43.loader.exec_module(_r43)
+    s, js = _r43.apply(s, js)
 s = s.replace('@@JS@@', '<script>' + js + '</script>')
 s = s.replace('<title>Wedge', '<title>Wedge')
 open(V + 'index_full.html', 'w').write(s)

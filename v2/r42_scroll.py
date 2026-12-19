@@ -139,7 +139,7 @@ html.bx-rv-on .bx [data-bx-rv].is-in { opacity: 1; transform: none; }
 .bx .bx-hx .bx-rc-sum span { font: 400 11.5px/1.3 var(--bx-mono); letter-spacing: .08em; color: rgba(255, 255, 255, .62); }
 .bx .bx-hx .bx-rc-sum .bx-u { color: #fff; font-style: normal; }
 .bx .bx-hx .bx-rc-game { order: 2; border: 0; padding-top: clamp(28px, 4vh, 40px); padding-bottom: 8px; font: 500 clamp(26px, 2.3vw, 36px)/1 var(--bx-sans); letter-spacing: -.035em; gap: 10px; }
-.bx .bx-hx .bx-rc-game b { color: #fff !important; font-weight: 500; }
+.bx .bx-hx .bx-rc-game b { font-weight: 500; }
 .bx .bx-hx .bx-rc-game i { color: rgba(255, 255, 255, .5); }
 .bx .bx-hx .bx-rc-sub { order: 3; border: 0; padding-top: 0; padding-bottom: 22px; color: rgba(255, 255, 255, .55); }
 .bx .bx-hx .bx-rc ol { order: 4; border-top: 1px solid rgba(255, 255, 255, .16); }
@@ -255,6 +255,65 @@ html:has(.bx-fp[open]) { overflow: hidden; }
 .bx .bx-lad-tip b { display: block; font-weight: 600; margin-bottom: 4px; }
 .bx .bx-lad-tip span { display: block; }
 .bx .bx-lad figcaption { margin-top: 16px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .8); max-width: 52em; }
+
+/* ---------------- third pass (owner, Sat Dec 19, 12:07 AM HST) ---------------- */
+/* the photos end cleanly: a solid band at the foot of the stage hides the last row of the fixed photo */
+.bx .bx-hero.bx-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: #0B0B0B; pointer-events: none; }
+/* and the chapter below overlaps the stage by a pixel, so the fixed photo's clipped edge never shows as a hairline */
+.bx .bx-home > .bx-stage + .bx-chap { position: relative; z-index: 1; margin-top: -1px !important; }
+/* chapter rows keep their ground while their words rise in (a dark row never flashes the page behind it) */
+html.bx-rv-on .bx .bx-chap[data-bx-rv] { opacity: 1; transform: none; }
+html.bx-rv-on .bx .bx-chap[data-bx-rv] > span { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+html.bx-rv-on .bx .bx-chap[data-bx-rv]:not(.is-in) > span { opacity: 0; transform: translateY(14px); }
+/* one photo per visit, chosen at random, held still */
+.bx .bx-stage .bx-hero-slide { animation: none !important; transform: none !important; opacity: 0; transition: opacity .9s ease; }
+.bx .bx-stage .bx-hero-media:not(.has-pick) .bx-hero-slide:first-child, .bx .bx-stage .bx-hero-media .bx-hero-slide.is-pick { opacity: 1; }
+.bx .bx-stage .bx-hero-media.has-pick .bx-hero-slide:not(.is-pick) { opacity: 0; }
+
+/* Subscription: black on light grounds, white on dark ones, green on hover */
+.bx .bx-sub { background: #0B0B0B; border-color: #0B0B0B; color: #fff; min-height: 52px; padding: 0 26px; }
+.bx .bx-sub:hover { background: var(--bx-g); border-color: var(--bx-g); color: #fff; }
+.bx .bx-dk .bx-sub { background: #fff; border-color: #fff; color: #0B0B0B; }
+.bx .bx-dk .bx-sub:hover { background: var(--bx-g); border-color: var(--bx-g); color: #fff; }
+.bx .bx-sub:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bx .bx-why > .bx-col:first-child { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; }
+.bx .bx-ap-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+.bx .bx-rx-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: clamp(36px, 5vh, 56px) var(--bx-pad) clamp(48px, 8vh, 88px); }
+.bx .bx-rx .bx-rx-cta .bx-btn-block { display: inline-flex; width: auto; min-height: 52px; padding: 0 26px; gap: 14px; margin: 0; border: 1px solid var(--bx-g); }
+.bx .bx-fp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+/* Membership, in the home page's manner: a light-grey chapter, the statement beside its line, open plan columns */
+.bx .bx-chap-mx { background: #EDEDED; }
+.bx .bx-mx { background: #EDEDED; border-bottom: 0; }
+.bx .bx-mx > .bx-sec-h { border-bottom: 1px solid #000; }
+.bx .bx-mx > .bx-sec-h > div + div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px var(--bx-pad); align-items: end; padding: clamp(44px, 7vh, 88px) var(--bx-pad) clamp(40px, 6vh, 64px); }
+.bx .bx-mx .bx-h2 { font: 500 clamp(48px, 6.6vw, 112px)/.92 var(--bx-sans) !important; letter-spacing: -.05em !important; margin: 0; }
+.bx .bx-mx > .bx-sec-h .bx-p { margin: 0; max-width: 26em; }
+.bx .bx-mx .bx-plan { padding: clamp(28px, 4vh, 44px) var(--bx-pad) clamp(28px, 4vh, 40px); border-right-color: rgba(0, 0, 0, .35); }
+.wg-paper.wg-paper.bx .bx-mx .bx-plan h3 { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 12px; border: 1px solid rgba(0, 0, 0, .4); margin: 0 0 clamp(28px, 4vh, 44px); }
+.wg-paper.wg-paper.bx .bx-mx .bx-plan h3::before { content: ''; width: 6px; height: 6px; background: var(--bx-g); flex: none; }
+.bx .bx-mx .bx-plan .bx-plan-p { font: 400 clamp(48px, 5vw, 84px)/.9 var(--bx-sans); letter-spacing: -.055em; margin: 0 0 14px; }
+.bx .bx-mx .bx-plan .bx-plan-p.is-soon { font-size: clamp(30px, 2.8vw, 44px); letter-spacing: -.04em; }
+.bx .bx-mx .bx-plan p:not(.bx-plan-p) { margin: 0 0 28px; color: #3A3A3A; }
+.bx .bx-mx .bx-plan .bx-btn { margin: auto 0 0; align-self: flex-start; min-height: 52px; padding: 0 22px; gap: 14px; border: 1px solid var(--bx-g); justify-content: center; }
+.bx .bx-mx .bx-benefits { grid-template-columns: 1fr; border-bottom: 1px solid #000; }
+.bx .bx-mx .bx-benefits > div { padding: clamp(28px, 4vh, 44px) var(--bx-pad); }
+.bx .bx-mx .bx-benefits ul { columns: 3; column-gap: 40px; }
+.bx .bx-mx .bx-benefits .bx-ck path { stroke: var(--bx-g); }
+.bx .bx-mem-in { margin: 0; padding: 20px var(--bx-pad) clamp(40px, 7vh, 72px); }
+@media (max-width: 1100px) { .bx .bx-mx .bx-benefits ul { columns: 2; } }
+@media (max-width: 860px) { .bx .bx-mx > .bx-sec-h > div + div { grid-template-columns: 1fr; } .bx .bx-mx .bx-benefits ul { columns: 1; } }
+
+/* descriptions and captions in the typewriter face (the kicker's), headings and buttons stay in the sans */
+.bx .bx-home .bx-p, .bx .bx-home .bx-fine, .bx .bx-stage-cols p, .bx .bx-why > .bx-col p, .bx .bx-approach li p, .bx .bx-hx .bx-rc li span,
+.bx .bx-pick p, .bx .bx-mail .bx-p, .bx .bx-rs-body, .bx .bx-rs-body p, .bx .bx-lad figcaption, .bx .bx-lad-key, .bx .bx-lad-tip,
+.bx .bx-mx .bx-plan p:not(.bx-plan-p), .bx .bx-benefits li, .bx .bx-mem-in, .bx .bx-mail-msg {
+  font-family: var(--bx-mono) !important; font-weight: 400; letter-spacing: 0; }
+.bx .bx-home .bx-p, .bx .bx-stage-cols p, .bx .bx-why > .bx-col p, .bx .bx-approach li p, .bx .bx-pick p, .bx .bx-rs-body p, .bx .bx-lad figcaption,
+.bx .bx-benefits li { font-size: clamp(13.5px, 1vw, 15px) !important; line-height: 1.62 !important; }
+.bx .bx-hx-top .bx-p, .bx .bx-rx > .bx-sec-h .bx-p, .bx .bx-mx > .bx-sec-h .bx-p { font-size: clamp(14px, 1.1vw, 16px) !important; }
+.bx .bx-hx .bx-rc li span, .bx .bx-mx .bx-plan p:not(.bx-plan-p), .bx .bx-mem-in, .bx .bx-lad-key, .bx .bx-lad-tip { font-size: 13px; line-height: 1.5; }
+.bx .bx-rs-body td, .bx .bx-rs-body th { font-family: var(--bx-sans); }
 '''
 
 JS = r'''
@@ -419,11 +478,20 @@ JS = r'''
   function init() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     counters(reduce); dialog(); ladder(reduce);
-    var paper = document.querySelector('.wg-paper.bx'), dk = document.querySelectorAll('.bx .bx-dk, .bx .bx-chap-dk');
+    (function () {   // one hero photo per visit, at random (never the same one twice running), held still
+      var media = document.querySelector('.bx-stage .bx-hero-media'); if (!media) return;
+      var sl = media.querySelectorAll('.bx-hero-slide'); if (!sl.length) return;
+      var last = -1; try { last = parseInt(localStorage.getItem('bx-hero-last'), 10); } catch (e) {}
+      var i = Math.floor(Math.random() * sl.length);
+      if (sl.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (sl.length - 1))) % sl.length;
+      try { localStorage.setItem('bx-hero-last', String(i)); } catch (e) {}
+      sl[i].classList.add('is-pick'); media.classList.add('has-pick');
+    })();
+    var paper = document.querySelector('.wg-paper.bx'), dk = document.querySelectorAll('.bx .bx-dk, .bx .bx-chap-dk, .bx .bx-stage');
     if (paper && dk.length) {
       var tk = false, chk = function () {
         tk = false; var y = 40, on = false;
-        for (var i = 0; i < dk.length && !on; i++) { if (!dk[i].offsetParent) continue; var r = dk[i].getBoundingClientRect(); on = r.top <= y && r.bottom > y; }
+        for (var i = 0; i < dk.length && !on; i++) { if (!dk[i].offsetParent) continue; var r = dk[i].getBoundingClientRect(); on = r.top <= y && r.bottom > y; }   // the dark section behind the bar
         paper.classList.toggle('bx-ondk', on);
       };
       window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(chk); } }, { passive: true }); window.addEventListener('resize', chk); document.addEventListener('click', function () { setTimeout(chk, 80); }); chk();
@@ -437,6 +505,38 @@ JS = r'''
 XSVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
 
+# Team colors on the dark Recent hits chapter: the primary color when it reads on near-black at large size (3:1), else the
+# team's own secondary (PIT gold, CHI orange, LV silver ...), else the primary lightened until it reads.
+TEAM2 = {'ARI': ['#97233F', '#FFB612'], 'ATL': ['#A71930', '#A5ACAF'], 'BAL': ['#241773', '#9E7C0C'], 'BUF': ['#00338D', '#C60C30'],
+         'CAR': ['#0085CA', '#BFC0BF'], 'CHI': ['#0B162A', '#C83803'], 'CIN': ['#FB4F14'], 'CLE': ['#311D00', '#FF3C00'], 'DAL': ['#003594', '#869397'],
+         'DEN': ['#FB4F14'], 'DET': ['#0076B6', '#B0B7BC'], 'GB': ['#203731', '#FFB612'], 'HOU': ['#03202F', '#A71930'], 'IND': ['#002C5F', '#A2AAAD'],
+         'JAX': ['#006778', '#D7A22A'], 'KC': ['#E31837', '#FFB81C'], 'LV': ['#000000', '#A5ACAF'], 'LAC': ['#0080C6', '#FFC20E'], 'LAR': ['#003594', '#FFA300'],
+         'MIA': ['#008E97', '#FC4C02'], 'MIN': ['#4F2683', '#FFC62F'], 'NE': ['#002244', '#C60C30'], 'NO': ['#101820', '#D3BC8D'], 'NYG': ['#0B2265', '#A71930'],
+         'NYJ': ['#125740', '#FFFFFF'], 'PHI': ['#004C54', '#A5ACAF'], 'PIT': ['#101820', '#FFB612'], 'SF': ['#AA0000', '#B3995D'], 'SEA': ['#002244', '#69BE28'],
+         'TB': ['#D50A0A', '#FF7900'], 'TEN': ['#4B92DB', '#C8102E'], 'WSH': ['#5A1414', '#FFB612']}
+
+
+def _lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+
+
+def dark_ink(team, primary):
+    bg = _lum('#0B0B0B')
+    ok = lambda h: (_lum(h) + .05) / (bg + .05) >= 3
+    for h in [primary] + TEAM2.get(team, [])[1:]:
+        if ok(h): return h
+    r, g, b = (int(primary[i:i + 2], 16) for i in (1, 3, 5))
+    for t in range(1, 21):
+        h = '#%02X%02X%02X' % tuple(round(v + (255 - v) * t / 20) for v in (r, g, b))
+        if ok(h): return h
+    return '#FFFFFF'
+
+
+SUB = '<button type="button" class="bx-btn bx-sub" data-go="subscribe">Subscription <span class="bx-arr">↗</span></button>'
+
+
 def one(pat, txt, what):
     m = re.search(pat, txt, re.S); assert m, f'r42: {what}'; return m
 
@@ -448,13 +548,14 @@ def hits_html(sec):
     rec = re.findall(r'<div><dt>([^<]*)</dt><dd>([^<]*)</dd></div>', sec); assert len(rec) == 3, 'r42: hits record'
     arts = re.findall(r'<article class="bx-col bx-rc".*?</article>', sec, re.S); assert arts, 'r42: hits games'
     arts = ''.join(x.replace('<article class="bx-col bx-rc"', f'<article class="bx-col bx-rc" data-bx-rv style="--rv-i:{i}"', 1) for i, x in enumerate(arts))
+    arts = re.sub(r'<b style="color:(#[0-9A-Fa-f]{6})">([A-Z]{2,3})</b>', lambda m: f'<b style="color:{dark_ink(m.group(2), m.group(1).upper())}">{m.group(2)}</b>', arts)
     recs = ''.join(f'<div data-bx-rv style="--rv-i:{i}"><dt><i class="k{i + 1}" aria-hidden="true"></i>{dt}</dt><dd data-bx-count>{dd}</dd></div>' for i, (dt, dd) in enumerate(rec))
     return (chap(1, 'Recent hits', meta, 'bx-chap-dk') +
             '<section class="bx-hits bx-hx bx-dk" id="bx-hits" aria-labelledby="bx-hits-h">'
             '<div class="bx-hx-top"><h2 class="bx-h2" id="bx-hits-h">Recent hits<span class="bx-sq" aria-hidden="true"></span></h2>'
             f'<div><p class="bx-p">{para}</p><div class="bx-hx-cta">'
             '<button type="button" class="bx-btn bx-btn-g" data-bx-fp aria-haspopup="dialog" aria-controls="bx-fp">Unlock a Free Pick <span class="bx-arr">↗</span></button>'
-            f'<button type="button" class="bx-ring" data-go="results">View full results <i>{ARROW}</i></button></div></div></div>'
+            f'{SUB}</div></div></div>'
             f'<dl class="bx-hx-rec">{recs}</dl><div class="bx-hx-games">{arts}</div><p class="bx-fine bx-hx-fine">{fine}</p></section>')
 
 
@@ -467,7 +568,7 @@ def free_dialog(sec):
     return ('<dialog class="bx-fp" id="bx-fp" aria-labelledby="bx-fp-h">'
             f'<div class="bx-fp-top"><p class="bx-meta">{meta}</p><button type="button" class="bx-fp-x" data-bx-fp-close aria-label="Close">{XSVG}</button></div>'
             f'<div class="bx-fp-head"><h2 class="bx-fp-h" id="bx-fp-h">This week’s free picks.</h2><p class="bx-p">{para}</p></div>'
-            f'<div class="bx-fp-body">{picks}{mail}</div><div class="bx-fp-foot">{guide}</div></dialog>')
+            f'<div class="bx-fp-body">{picks}{mail}</div><div class="bx-fp-foot">{SUB}{guide}</div></dialog>')
 
 
 def research_html(sec):
@@ -498,7 +599,9 @@ def research_html(sec):
            f'<div class="bx-lad-top"><p class="bx-lad-cap">{who}’s rushing ladder · Week {wk} · {game}</p>'
            '<ul class="bx-lad-key"><li><i class="k-o"></i>Our number</li><li><i class="k-n"></i>What the price needs</li><li><i class="k-b"></i>70% bar</li></ul></div>'
            f'<div class="bx-lad-plot"><div class="bx-lad-tip" hidden></div></div><figcaption>{cap}</figcaption></figure>')
-    return sec.replace('<div class="bx-rs-grid">', fig + '<div class="bx-rs-grid">', 1)
+    sec = sec.replace('<div class="bx-rs-grid">', fig + '<div class="bx-rs-grid">', 1)
+    m = one(r'<button type="button" class="bx-btn bx-btn-g bx-btn-block" data-go="thesis">.*?</button>', sec, 'research button')
+    return sec.replace(m.group(0), f'<div class="bx-rx-cta">{m.group(0)}{SUB}</div>', 1)
 
 
 def apply(s, js):
@@ -510,7 +613,7 @@ def apply(s, js):
     sr('      <div class="bx-hero-copy">', '      <div class="bx-stage-s1">\n      <div class="bx-hero-copy">')
     sr('        <p class="bx-hero-sub">A deeper perspective on the sport you thought you knew.</p>\n', '')
     strip = '<div class="bx-strip"><span>Wedge Research Division</span><span>Est. 2026</span><span>Vol. 001</span><span></span></div>'
-    s2 = (f'{strip}\n      </div>\n      <div class="bx-stage-s2">'
+    s2 = ('\n      </div>\n      <div class="bx-stage-s2">'
           f'<h2 class="bx-stmt" data-bx-rv>A deeper perspective on the sport you thought you knew.</h2>'
           f'<div class="bx-stage-cols" data-bx-rv style="--rv-i:1"><p>{STMT_COL_1}</p><p>{STMT_COL_2}</p></div>'
           f'<button type="button" class="bx-ring" data-go="about" data-bx-rv style="--rv-i:2">Read our philosophy <i>{ARROW}</i></button></div>')
@@ -525,14 +628,21 @@ def apply(s, js):
     sr('<section class="bx-approach" id="bx-approach"', chap(3, 'Our approach', 'Tactical · Statistical · Human · Critical') + '<section class="bx-approach" id="bx-approach"')
     a = s.index('<section class="bx-research" id="bx-research"'); b = s.index('</section>', a) + len('</section>')
     s = s[:a] + chap(4, 'Research', 'One graded line, opened up', 'bx-chap-dk') + research_html(s[a:b]) + s[b:]
-    sr('<section class="bx-member" id="bx-member"', chap(5, 'Membership', 'One membership, four ways to pay') + '<section class="bx-member" id="bx-member"')
+    sr('<section class="bx-member" id="bx-member"', chap(5, 'Membership', 'One membership, four ways to pay', 'bx-chap-mx') + '<section class="bx-member" id="bx-member"')
+    sr('<h2 class="bx-h2" id="bx-why-h">More than a pick<span class="bx-sq" aria-hidden="true"></span></h2></div>',
+       '<h2 class="bx-h2" id="bx-why-h">More than a pick<span class="bx-sq" aria-hidden="true"></span></h2>' + SUB + '</div>')
+    a = s.index('<section class="bx-member" id="bx-member"'); b = s.index('</section>', a)
+    m = re.search(r'<div><p class="bx-meta">Renewal and cancellation</p>.*?(<p class="bx-terms">Already a member\? .*?</p>)</div>', s[a:b], re.S); assert m, 'r42: renewal block'
+    s = s[:a] + s[a:b].replace(m.group(0), '', 1).replace('<div class="bx-benefits">', '<div class="bx-benefits">', 1) + \
+        f'<p class="bx-mem-in">{m.group(1)[len("<p class=\"bx-terms\">"):-4]}</p>' + s[b:]
+    s = s.replace('<section class="bx-member" id="bx-member"', '<section class="bx-member bx-mx" id="bx-member"', 1)
     # Why Wedge: squares instead of 01-03
     for i in (1, 2, 3):
         sr(f'<div class="bx-col"><span class="bx-n">0{i}</span>', f'<div class="bx-col" data-bx-rv style="--rv-i:{i - 1}"><span class="bx-dot bx-dot-{i}" aria-hidden="true"></span>')
     # Our approach: its paragraph moved up to the stage; the football under the heading
     sr('<p class="bx-p">Every line starts with the game, not the price. We read it four ways, and we publish the case against our own call next to the case for it.</p>\n        ', '')
     sr('<button type="button" class="bx-link" data-go="about">Read our philosophy</button></div>',
-       '<button type="button" class="bx-link" data-go="about">Read our philosophy</button>'
+       '<div class="bx-ap-cta">' + SUB + '<button type="button" class="bx-link" data-go="about">Read our philosophy</button></div>'
        '<figure class="bx-ball" aria-hidden="true"><svg id="bx-ball" viewBox="0 0 460 280" focusable="false"></svg></figure></div>')
     # statements rise into place: every section heading on the home page
     a = s.index('<div class="rs-page wg-lobby wg-play bx-home" id="lobby">'); b = s.index('<div class="bx-legacy" hidden>', a)
